@@ -2,6 +2,16 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.7.2, 2026-12-02
+
+- Added the tool `ProgrammaticToolCallingTool` (type `ProgrammaticToolCallingToolType`, value `ProgrammaticToolCallingToolTypeProgrammaticToolCalling`) and the `Tool` union methods `AsProgrammaticToolCallingTool`, `FromProgrammaticToolCallingTool` and `MergeProgrammaticToolCallingTool`.
+- Added the field `AllowedCallers` (`*AllowedToolCallers`) to `FetchUrlTool`, `FinanceSearchTool`, `FunctionTool`, `ImageSearchTool`, `McpTool`, `PeopleSearchTool`, `SandboxTool` and `WebSearchTool`. The type `AllowedToolCallers` is a `[]string` that takes `direct` or `programmatic`. `programmatic` needs the `programmatic_tool_calling` tool in the request.
+- Added the field `OutputSchema` to `FunctionTool`.
+- Added the field `Caller` (`*ProgramToolCaller`) to `FunctionCallInput`, `FunctionCallOutputInput` and `FunctionCallOutputItem`. It names the Code Mode program that issued the call. Added `ProgramToolCaller`, `ProgramToolCallerType` and `ProgramToolCallerTypeProgram`.
+- Added the output items `ProgramOutputItem` and `ProgramResultOutputItem`, with `ProgramOutputItemType`, `ProgramOutputItemTypeProgram`, `ProgramResultOutputItemType`, `ProgramResultOutputItemTypeProgramOutput`, `ProgramResultOutputItemStatus`, `ProgramResultOutputItemStatusCompleted` and `ProgramResultOutputItemStatusIncomplete`.
+- Added the `As`, `From` and `Merge` methods for `ProgramOutputItem` and `ProgramResultOutputItem` on `InputItem` and `OutputItem`.
+- No exported identifier was removed or changed.
+
 ## v0.7.1, 2026-11-26
 
 - Added the field `Filters` to `FetchUrlTool`, an anonymous struct with the optional field `SnapshotAsOf` (`*string`). It fetches each page as of an RFC 3339 time that is not in the future or more than 365 days ago.

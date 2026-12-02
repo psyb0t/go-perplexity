@@ -5099,6 +5099,84 @@ func (e ProfileReferenceType) Valid() bool {
 	}
 }
 
+// Defines values for ProgramOutputItemType.
+const (
+	ProgramOutputItemTypeProgram ProgramOutputItemType = "program"
+)
+
+// Valid indicates whether the value is a known member of the ProgramOutputItemType enum.
+func (e ProgramOutputItemType) Valid() bool {
+	switch e {
+	case ProgramOutputItemTypeProgram:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ProgramResultOutputItemStatus.
+const (
+	ProgramResultOutputItemStatusCompleted  ProgramResultOutputItemStatus = "completed"
+	ProgramResultOutputItemStatusIncomplete ProgramResultOutputItemStatus = "incomplete"
+)
+
+// Valid indicates whether the value is a known member of the ProgramResultOutputItemStatus enum.
+func (e ProgramResultOutputItemStatus) Valid() bool {
+	switch e {
+	case ProgramResultOutputItemStatusCompleted:
+		return true
+	case ProgramResultOutputItemStatusIncomplete:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ProgramResultOutputItemType.
+const (
+	ProgramResultOutputItemTypeProgramOutput ProgramResultOutputItemType = "program_output"
+)
+
+// Valid indicates whether the value is a known member of the ProgramResultOutputItemType enum.
+func (e ProgramResultOutputItemType) Valid() bool {
+	switch e {
+	case ProgramResultOutputItemTypeProgramOutput:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ProgramToolCallerType.
+const (
+	ProgramToolCallerTypeProgram ProgramToolCallerType = "program"
+)
+
+// Valid indicates whether the value is a known member of the ProgramToolCallerType enum.
+func (e ProgramToolCallerType) Valid() bool {
+	switch e {
+	case ProgramToolCallerTypeProgram:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ProgrammaticToolCallingToolType.
+const (
+	ProgrammaticToolCallingToolTypeProgrammaticToolCalling ProgrammaticToolCallingToolType = "programmatic_tool_calling"
+)
+
+// Valid indicates whether the value is a known member of the ProgrammaticToolCallingToolType enum.
+func (e ProgrammaticToolCallingToolType) Valid() bool {
+	switch e {
+	case ProgrammaticToolCallingToolTypeProgrammaticToolCalling:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PromptCacheBreakpointMode.
 const (
 	PromptCacheBreakpointModeExplicit PromptCacheBreakpointMode = "explicit"
@@ -5758,6 +5836,9 @@ type AdminApiErrorResponse struct {
 		Type    string `json:"type"`
 	} `json:"error"`
 }
+
+// AllowedToolCallers How the model can call the tool. `direct` lets the model call the tool directly. `programmatic` lets a Code Mode program call the tool, and the request must also have the `programmatic_tool_calling` tool. When omitted, the model calls the tool directly.
+type AllowedToolCallers = []string
 
 // AnalyticsErrorResponse defines model for AnalyticsErrorResponse.
 type AnalyticsErrorResponse struct {
@@ -7332,7 +7413,9 @@ type FetchUrlResultsOutputItemType string
 
 // FetchUrlTool defines model for FetchUrlTool.
 type FetchUrlTool struct {
-	Filters *struct {
+	// AllowedCallers How the model can call the tool. `direct` lets the model call the tool directly. `programmatic` lets a Code Mode program call the tool, and the request must also have the `programmatic_tool_calling` tool. When omitted, the model calls the tool directly.
+	AllowedCallers *AllowedToolCallers `json:"allowed_callers,omitempty"`
+	Filters        *struct {
 		// SnapshotAsOf Fetch each page as of this RFC 3339 time with a time zone, such as 2026-11-01T00:00:00Z. It must not be in the future or more than 365 days ago.
 		SnapshotAsOf *string `json:"snapshot_as_of,omitempty"`
 	} `json:"filters,omitempty"`
@@ -7378,6 +7461,9 @@ type FinanceResultsOutputItemType string
 
 // FinanceSearchTool Finance search tool configuration for the Agent API
 type FinanceSearchTool struct {
+	// AllowedCallers How the model can call the tool. `direct` lets the model call the tool directly. `programmatic` lets a Code Mode program call the tool, and the request must also have the `programmatic_tool_calling` tool. When omitted, the model calls the tool directly.
+	AllowedCallers *AllowedToolCallers `json:"allowed_callers,omitempty"`
+
 	// Type Tool type identifier
 	Type FinanceSearchToolType `json:"type"`
 }
@@ -7392,6 +7478,9 @@ type FunctionCallInput struct {
 
 	// CallId The call_id that correlates with function_call_output
 	CallId string `json:"call_id"`
+
+	// Caller Identifies the Code Mode program that issued a function call.
+	Caller *ProgramToolCaller `json:"caller,omitempty"`
 
 	// Name The function name
 	Name string `json:"name"`
@@ -7424,6 +7513,9 @@ type FunctionCallOutputImagePartType string
 type FunctionCallOutputInput struct {
 	// CallId The call_id from function_call output
 	CallId string `json:"call_id"`
+
+	// Caller Identifies the Code Mode program that issued a function call.
+	Caller *ProgramToolCaller `json:"caller,omitempty"`
 
 	// Id Replay metadata populated when this item was returned by the API.
 	Id *string `json:"id,omitempty"`
@@ -7471,8 +7563,11 @@ type FunctionCallOutputItem struct {
 
 	// CallId Correlates with function_call_output input
 	CallId string `json:"call_id"`
-	Id     string `json:"id"`
-	Name   string `json:"name"`
+
+	// Caller Identifies the Code Mode program that issued a function call.
+	Caller *ProgramToolCaller `json:"caller,omitempty"`
+	Id     string             `json:"id"`
+	Name   string             `json:"name"`
 
 	// Status Status of a response or output item
 	Status Status `json:"status"`
@@ -7496,11 +7591,17 @@ type FunctionCallOutputTextPartType string
 
 // FunctionTool defines model for FunctionTool.
 type FunctionTool struct {
+	// AllowedCallers How the model can call the tool. `direct` lets the model call the tool directly. `programmatic` lets a Code Mode program call the tool, and the request must also have the `programmatic_tool_calling` tool. When omitted, the model calls the tool directly.
+	AllowedCallers *AllowedToolCallers `json:"allowed_callers,omitempty"`
+
 	// Description A description of what the function does
 	Description *string `json:"description,omitempty"`
 
 	// Name The name of the function
 	Name string `json:"name"`
+
+	// OutputSchema JSON Schema describing the function result available to JavaScript programs
+	OutputSchema *map[string]interface{} `json:"output_schema,omitempty"`
 
 	// Parameters JSON Schema defining the function's parameters
 	Parameters *map[string]interface{} `json:"parameters,omitempty"`
@@ -7585,9 +7686,11 @@ type ImageSearchResultsOutputItemType string
 
 // ImageSearchTool defines model for ImageSearchTool.
 type ImageSearchTool struct {
-	Filters    *ImageSearchFilters `json:"filters,omitempty"`
-	MaxResults *int32              `json:"max_results,omitempty"`
-	Type       ImageSearchToolType `json:"type"`
+	// AllowedCallers How the model can call the tool. `direct` lets the model call the tool directly. `programmatic` lets a Code Mode program call the tool, and the request must also have the `programmatic_tool_calling` tool. When omitted, the model calls the tool directly.
+	AllowedCallers *AllowedToolCallers `json:"allowed_callers,omitempty"`
+	Filters        *ImageSearchFilters `json:"filters,omitempty"`
+	MaxResults     *int32              `json:"max_results,omitempty"`
+	Type           ImageSearchToolType `json:"type"`
 }
 
 // ImageSearchToolType defines model for ImageSearchTool.Type.
@@ -7913,6 +8016,9 @@ type McpListToolsOutputItemType string
 
 // McpTool Connects a user-supplied remote MCP server. Agent API discovers the server's tools when the request starts and calls them like native tools. `defer_loading: true` keeps discovered definitions out of the initial model context and lets the model search, inspect, and call them as needed. The `require_approval` contract pauses gated calls for an application decision.
 type McpTool struct {
+	// AllowedCallers How the model can call the tool. `direct` lets the model call the tool directly. `programmatic` lets a Code Mode program call the tool, and the request must also have the `programmatic_tool_calling` tool. When omitted, the model calls the tool directly.
+	AllowedCallers *AllowedToolCallers `json:"allowed_callers,omitempty"`
+
 	// AllowedTools Optional allowlist of tool names. Empty exposes all discovered tools.
 	AllowedTools *[]string `json:"allowed_tools,omitempty"`
 
@@ -12070,6 +12176,9 @@ type PeopleSearchResultsOutputItemType string
 
 // PeopleSearchTool People search tool configuration for the Agent API
 type PeopleSearchTool struct {
+	// AllowedCallers How the model can call the tool. `direct` lets the model call the tool directly. `programmatic` lets a Code Mode program call the tool, and the request must also have the `programmatic_tool_calling` tool. When omitted, the model calls the tool directly.
+	AllowedCallers *AllowedToolCallers `json:"allowed_callers,omitempty"`
+
 	// MaxTokens Maximum total tokens for search context
 	MaxTokens *int32 `json:"max_tokens,omitempty"`
 
@@ -12094,6 +12203,62 @@ type ProfileReference struct {
 
 // ProfileReferenceType defines model for ProfileReference.Type.
 type ProfileReferenceType string
+
+// ProgramOutputItem A JavaScript program that the model wrote in Code Mode.
+type ProgramOutputItem struct {
+	// CallId Connects the program to its `program_output` item
+	CallId string `json:"call_id"`
+
+	// Code JavaScript source of the program
+	Code string `json:"code"`
+
+	// Fingerprint Opaque value. Send it back unchanged when you send the item in `input`.
+	Fingerprint string                `json:"fingerprint"`
+	Id          string                `json:"id"`
+	Type        ProgramOutputItemType `json:"type"`
+}
+
+// ProgramOutputItemType defines model for ProgramOutputItem.Type.
+type ProgramOutputItemType string
+
+// ProgramResultOutputItem The output of a Code Mode program.
+type ProgramResultOutputItem struct {
+	// CallId The `call_id` of the `program` item
+	CallId string `json:"call_id"`
+	Id     string `json:"id"`
+
+	// Result JSON string. The parsed object has `format`. It can also have `output`, an array of the text objects that the program sent, and `error`, the error that stopped the program.
+	Result string `json:"result"`
+
+	// Status `incomplete` when the program stops because of an error
+	Status ProgramResultOutputItemStatus `json:"status"`
+	Type   ProgramResultOutputItemType   `json:"type"`
+}
+
+// ProgramResultOutputItemStatus `incomplete` when the program stops because of an error
+type ProgramResultOutputItemStatus string
+
+// ProgramResultOutputItemType defines model for ProgramResultOutputItem.Type.
+type ProgramResultOutputItemType string
+
+// ProgramToolCaller Identifies the Code Mode program that issued a function call.
+type ProgramToolCaller struct {
+	// CallerId The `call_id` of the `program` item that issued this call
+	CallerId string                `json:"caller_id"`
+	Type     ProgramToolCallerType `json:"type"`
+}
+
+// ProgramToolCallerType defines model for ProgramToolCaller.Type.
+type ProgramToolCallerType string
+
+// ProgrammaticToolCallingTool Turns on Code Mode. The model can write JavaScript programs that call the tools that have `programmatic` in `allowed_callers`.
+type ProgrammaticToolCallingTool struct {
+	// Type Tool type identifier
+	Type ProgrammaticToolCallingToolType `json:"type"`
+}
+
+// ProgrammaticToolCallingToolType Tool type identifier
+type ProgrammaticToolCallingToolType string
 
 // PromptCacheBreakpoint Marks the end of a reusable prompt prefix on an `input_text` part. Marks replace the default cache breakpoints. A request allows up to 4 marks in `explicit` mode and up to 3 in `implicit` mode; more marks, or a mark on another part type, return HTTP 400.
 type PromptCacheBreakpoint struct {
@@ -12521,6 +12686,9 @@ type SandboxResultsOutputItemType string
 
 // SandboxTool Sandbox tool configuration for the Responses API. Executes code in an isolated container during an Agent API request.
 type SandboxTool struct {
+	// AllowedCallers How the model can call the tool. `direct` lets the model call the tool directly. `programmatic` lets a Code Mode program call the tool, and the request must also have the `programmatic_tool_calling` tool. When omitted, the model calls the tool directly.
+	AllowedCallers *AllowedToolCallers `json:"allowed_callers,omitempty"`
+
 	// Type Tool type identifier
 	Type SandboxToolType `json:"type"`
 }
@@ -13079,6 +13247,9 @@ type WebSearchOptionsSearchType string
 
 // WebSearchTool Web search tool configuration for the Responses API
 type WebSearchTool struct {
+	// AllowedCallers How the model can call the tool. `direct` lets the model call the tool directly. `programmatic` lets a Code Mode program call the tool, and the request must also have the `programmatic_tool_calling` tool. When omitted, the model calls the tool directly.
+	AllowedCallers *AllowedToolCallers `json:"allowed_callers,omitempty"`
+
 	// Filters Domain and date filters for search results
 	Filters *WebSearchFilters `json:"filters,omitempty"`
 
@@ -15864,6 +16035,74 @@ func (t *InputItem) MergeMcpListToolsInput(v McpListToolsInput) error {
 	return err
 }
 
+// AsProgramOutputItem returns the union data inside the InputItem as a ProgramOutputItem
+func (t InputItem) AsProgramOutputItem() (ProgramOutputItem, error) {
+	var body ProgramOutputItem
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromProgramOutputItem overwrites any union data inside the InputItem as the provided ProgramOutputItem
+func (t *InputItem) FromProgramOutputItem(v ProgramOutputItem) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"program"}`))
+	t.union = b
+	return err
+}
+
+// MergeProgramOutputItem performs a merge with any union data inside the InputItem, using the provided ProgramOutputItem
+func (t *InputItem) MergeProgramOutputItem(v ProgramOutputItem) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"program"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsProgramResultOutputItem returns the union data inside the InputItem as a ProgramResultOutputItem
+func (t InputItem) AsProgramResultOutputItem() (ProgramResultOutputItem, error) {
+	var body ProgramResultOutputItem
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromProgramResultOutputItem overwrites any union data inside the InputItem as the provided ProgramResultOutputItem
+func (t *InputItem) FromProgramResultOutputItem(v ProgramResultOutputItem) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"program_output"}`))
+	t.union = b
+	return err
+}
+
+// MergeProgramResultOutputItem performs a merge with any union data inside the InputItem, using the provided ProgramResultOutputItem
+func (t *InputItem) MergeProgramResultOutputItem(v ProgramResultOutputItem) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"program_output"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t InputItem) Discriminator() (string, error) {
 	var discriminator struct {
 		Discriminator string `json:"type"`
@@ -15892,6 +16131,10 @@ func (t InputItem) ValueByDiscriminator() (interface{}, error) {
 		return t.AsMcpListToolsInput()
 	case "message":
 		return t.AsInputMessage()
+	case "program":
+		return t.AsProgramOutputItem()
+	case "program_output":
+		return t.AsProgramResultOutputItem()
 	default:
 		return nil, errors.New("unknown discriminator value: " + discriminator)
 	}
@@ -25763,6 +26006,74 @@ func (t *OutputItem) MergeToolSearchOutputItem(v ToolSearchOutputItem) error {
 	return err
 }
 
+// AsProgramOutputItem returns the union data inside the OutputItem as a ProgramOutputItem
+func (t OutputItem) AsProgramOutputItem() (ProgramOutputItem, error) {
+	var body ProgramOutputItem
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromProgramOutputItem overwrites any union data inside the OutputItem as the provided ProgramOutputItem
+func (t *OutputItem) FromProgramOutputItem(v ProgramOutputItem) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"program"}`))
+	t.union = b
+	return err
+}
+
+// MergeProgramOutputItem performs a merge with any union data inside the OutputItem, using the provided ProgramOutputItem
+func (t *OutputItem) MergeProgramOutputItem(v ProgramOutputItem) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"program"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsProgramResultOutputItem returns the union data inside the OutputItem as a ProgramResultOutputItem
+func (t OutputItem) AsProgramResultOutputItem() (ProgramResultOutputItem, error) {
+	var body ProgramResultOutputItem
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromProgramResultOutputItem overwrites any union data inside the OutputItem as the provided ProgramResultOutputItem
+func (t *OutputItem) FromProgramResultOutputItem(v ProgramResultOutputItem) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"program_output"}`))
+	t.union = b
+	return err
+}
+
+// MergeProgramResultOutputItem performs a merge with any union data inside the OutputItem, using the provided ProgramResultOutputItem
+func (t *OutputItem) MergeProgramResultOutputItem(v ProgramResultOutputItem) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"program_output"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t OutputItem) Discriminator() (string, error) {
 	var discriminator struct {
 		Discriminator string `json:"type"`
@@ -25795,6 +26106,10 @@ func (t OutputItem) ValueByDiscriminator() (interface{}, error) {
 		return t.AsMessageOutputItem()
 	case "people_search_results":
 		return t.AsPeopleSearchResultsOutputItem()
+	case "program":
+		return t.AsProgramOutputItem()
+	case "program_output":
+		return t.AsProgramResultOutputItem()
 	case "sandbox_read_file":
 		return t.AsSandboxReadFileOutputItem()
 	case "sandbox_results":
@@ -27371,6 +27686,40 @@ func (t *Tool) MergeConnectorTool(v ConnectorTool) error {
 	return err
 }
 
+// AsProgrammaticToolCallingTool returns the union data inside the Tool as a ProgrammaticToolCallingTool
+func (t Tool) AsProgrammaticToolCallingTool() (ProgrammaticToolCallingTool, error) {
+	var body ProgrammaticToolCallingTool
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromProgrammaticToolCallingTool overwrites any union data inside the Tool as the provided ProgrammaticToolCallingTool
+func (t *Tool) FromProgrammaticToolCallingTool(v ProgrammaticToolCallingTool) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"programmatic_tool_calling"}`))
+	t.union = b
+	return err
+}
+
+// MergeProgrammaticToolCallingTool performs a merge with any union data inside the Tool, using the provided ProgrammaticToolCallingTool
+func (t *Tool) MergeProgrammaticToolCallingTool(v ProgrammaticToolCallingTool) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"programmatic_tool_calling"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t Tool) Discriminator() (string, error) {
 	var discriminator struct {
 		Discriminator string `json:"type"`
@@ -27399,6 +27748,8 @@ func (t Tool) ValueByDiscriminator() (interface{}, error) {
 		return t.AsMcpTool()
 	case "people_search":
 		return t.AsPeopleSearchTool()
+	case "programmatic_tool_calling":
+		return t.AsProgrammaticToolCallingTool()
 	case "sandbox":
 		return t.AsSandboxTool()
 	case "web_search":
