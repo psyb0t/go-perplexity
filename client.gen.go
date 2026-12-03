@@ -9420,7 +9420,7 @@ type OrchestratorChatCreateChatCompletionRequest struct {
 	// SafetyIdentifier Accepted for SDK compatibility; not forwarded to the model.
 	SafetyIdentifier *string `json:"safety_identifier,omitempty"`
 
-	// ServiceTier Processing tier for the request. `flex` halves token rates on supported models; `auto` and `default` are equivalent.
+	// ServiceTier Processing tier for the request. `flex` halves token rates on supported OpenAI models. Google Gemini Flash models accept `flex` at the listed rates, with no discount, and a `flex` request on these models can take longer than a default request. `auto` and `default` are equivalent.
 	ServiceTier *OrchestratorChatServiceTier `json:"service_tier,omitempty"`
 
 	// Stop One stop string, or an array of at most 4. On models that honor stop sequences, output ends at the first match. Some models accept the field without applying it.
@@ -9571,7 +9571,7 @@ type OrchestratorChatCreateModelResponseProperties struct {
 	// SafetyIdentifier Accepted for SDK compatibility; not forwarded to the model.
 	SafetyIdentifier *string `json:"safety_identifier,omitempty"`
 
-	// ServiceTier Processing tier for the request. `flex` halves token rates on supported models; `auto` and `default` are equivalent.
+	// ServiceTier Processing tier for the request. `flex` halves token rates on supported OpenAI models. Google Gemini Flash models accept `flex` at the listed rates, with no discount, and a `flex` request on these models can take longer than a default request. `auto` and `default` are equivalent.
 	ServiceTier *OrchestratorChatServiceTier `json:"service_tier,omitempty"`
 
 	// Temperature Controls randomness in token selection. Anthropic models accept 0 to 1; other models accept 0 to 2. Higher values produce more varied output. Some models reject requests that set both `temperature` and `top_p`.
@@ -9707,7 +9707,7 @@ type OrchestratorChatModelResponseProperties struct {
 	// SafetyIdentifier Accepted for SDK compatibility; not forwarded to the model.
 	SafetyIdentifier *string `json:"safety_identifier,omitempty"`
 
-	// ServiceTier Processing tier for the request. `flex` halves token rates on supported models; `auto` and `default` are equivalent.
+	// ServiceTier Processing tier for the request. `flex` halves token rates on supported OpenAI models. Google Gemini Flash models accept `flex` at the listed rates, with no discount, and a `flex` request on these models can take longer than a default request. `auto` and `default` are equivalent.
 	ServiceTier *OrchestratorChatServiceTier `json:"service_tier,omitempty"`
 
 	// Temperature Controls randomness in token selection. Anthropic models accept 0 to 1; other models accept 0 to 2. Higher values produce more varied output. Some models reject requests that set both `temperature` and `top_p`.
@@ -12227,7 +12227,7 @@ type ProgramResultOutputItem struct {
 	CallId string `json:"call_id"`
 	Id     string `json:"id"`
 
-	// Result JSON string. The parsed object has `format`. It can also have `output`, an array of the text objects that the program sent, and `error`, the error that stopped the program.
+	// Result JSON string. The parsed object has `format`. It can also have `output`, an array of the text objects that the program sent, and `error`, the error that stopped the program. When the program is still running after 10 seconds, the parsed object has `cell_id` and `status` with the value `running`.
 	Result string `json:"result"`
 
 	// Status `incomplete` when the program stops because of an error

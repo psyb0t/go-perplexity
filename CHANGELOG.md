@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.7.3, 2026-12-03
+
+- Updated the doc comment for `ServiceTier` on `OrchestratorChatCreateChatCompletionRequest`, `OrchestratorChatCreateModelResponseProperties` and `OrchestratorChatModelResponseProperties`: `flex` halves token rates on supported OpenAI models. Google Gemini Flash models accept `flex` at the listed rates with no discount, and a `flex` request can take longer than a default request.
+- Updated the doc comment for `ProgramResultOutputItem.Result`: when the program is still running after 10 seconds, the parsed object has `cell_id` and `status` with the value `running`.
+- No exported identifier was removed or changed.
+
 ## v0.7.2, 2026-12-02
 
 - Added the tool `ProgrammaticToolCallingTool` (type `ProgrammaticToolCallingToolType`, value `ProgrammaticToolCallingToolTypeProgrammaticToolCalling`) and the `Tool` union methods `AsProgrammaticToolCallingTool`, `FromProgrammaticToolCallingTool` and `MergeProgrammaticToolCallingTool`.
