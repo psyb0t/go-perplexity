@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.7.4, 2026-12-05
+
+- Updated the doc comment for `MonitorAgentTargetRequest.Effort`: it now lists `xhigh` and `ultra` as values.
+- Updated the doc comment for `WebSearchFilters.SnapshotAsOf`: it is not supported when Code Mode is on.
+- Updated the doc comments for `GatewayCreateResponse` and `GatewayCreateResponseWithBody` (and the `WithResponse` variants) on the client interfaces and implementations: a `stream: true` response ends after the terminal `response.completed`, `response.incomplete` or `response.failed` event, with no `data: [DONE]` line.
+- No exported identifier was removed or changed.
+
 ## v0.7.3, 2026-12-03
 
 - Updated the doc comment for `ServiceTier` on `OrchestratorChatCreateChatCompletionRequest`, `OrchestratorChatCreateModelResponseProperties` and `OrchestratorChatModelResponseProperties`: `flex` halves token rates on supported OpenAI models. Google Gemini Flash models accept `flex` at the listed rates with no discount, and a `flex` request can take longer than a default request.

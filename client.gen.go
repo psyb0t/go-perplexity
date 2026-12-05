@@ -8218,6 +8218,8 @@ type MonitorAgentTargetRequest struct {
 	// - `low`
 	// - `medium`
 	// - `high`
+	// - `xhigh`
+	// - `ultra`
 	//
 	// You can add `@latest` or `@<version>` to any value. If you omit `effort` and `profile`, the service uses `low`. Do not send both `effort` and `profile`.
 	Effort *string `json:"effort,omitempty"`
@@ -13222,7 +13224,7 @@ type WebSearchFilters struct {
 	// SearchRecencyFilter Filter by publication recency (hour/day/week/month/year)
 	SearchRecencyFilter *SearchRecencyFilter `json:"search_recency_filter,omitempty"`
 
-	// SnapshotAsOf Search the web as of this RFC 3339 time with a time zone, such as 2026-11-01T00:00:00Z. It must not be in the future or more than 365 days ago. Cannot be combined with search_recency_filter, the publication date filters, or the last updated filters.
+	// SnapshotAsOf Search the web as of this RFC 3339 time with a time zone, such as 2026-11-01T00:00:00Z. It must not be in the future or more than 365 days ago. Cannot be combined with search_recency_filter, the publication date filters, or the last updated filters. Not supported when Code Mode is on.
 	SnapshotAsOf *string `json:"snapshot_as_of,omitempty"`
 }
 
@@ -28143,7 +28145,7 @@ type ClientInterface interface {
 
 	// GatewayCreateResponseWithBody Create Response
 	//
-	// Generate a model response using the OpenAI Responses schema. Set `stream: true` to receive typed server-sent events followed by `data: [DONE]`.
+	// Generate a model response using the OpenAI Responses schema. Set `stream: true` to receive typed server-sent events. The stream ends after the terminal `response.completed`, `response.incomplete`, or `response.failed` event, with no `data: [DONE]` line.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -28152,7 +28154,7 @@ type ClientInterface interface {
 
 	// GatewayCreateResponse Create Response
 	//
-	// Generate a model response using the OpenAI Responses schema. Set `stream: true` to receive typed server-sent events followed by `data: [DONE]`.
+	// Generate a model response using the OpenAI Responses schema. Set `stream: true` to receive typed server-sent events. The stream ends after the terminal `response.completed`, `response.incomplete`, or `response.failed` event, with no `data: [DONE]` line.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -28777,7 +28779,7 @@ func (c *Client) GatewayRetrieveModel(ctx context.Context, model string, reqEdit
 
 // GatewayCreateResponseWithBody Create Response
 //
-// Generate a model response using the OpenAI Responses schema. Set `stream: true` to receive typed server-sent events followed by `data: [DONE]`.
+// Generate a model response using the OpenAI Responses schema. Set `stream: true` to receive typed server-sent events. The stream ends after the terminal `response.completed`, `response.incomplete`, or `response.failed` event, with no `data: [DONE]` line.
 //
 // Takes any type of body and a specified content type.
 //
@@ -28796,7 +28798,7 @@ func (c *Client) GatewayCreateResponseWithBody(ctx context.Context, contentType 
 
 // GatewayCreateResponse Create Response
 //
-// Generate a model response using the OpenAI Responses schema. Set `stream: true` to receive typed server-sent events followed by `data: [DONE]`.
+// Generate a model response using the OpenAI Responses schema. Set `stream: true` to receive typed server-sent events. The stream ends after the terminal `response.completed`, `response.incomplete`, or `response.failed` event, with no `data: [DONE]` line.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -32346,7 +32348,7 @@ type ClientWithResponsesInterface interface {
 
 	// GatewayCreateResponseWithBodyWithResponse Create Response
 	//
-	// Generate a model response using the OpenAI Responses schema. Set `stream: true` to receive typed server-sent events followed by `data: [DONE]`.
+	// Generate a model response using the OpenAI Responses schema. Set `stream: true` to receive typed server-sent events. The stream ends after the terminal `response.completed`, `response.incomplete`, or `response.failed` event, with no `data: [DONE]` line.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -32355,7 +32357,7 @@ type ClientWithResponsesInterface interface {
 
 	// GatewayCreateResponseWithResponse Create Response
 	//
-	// Generate a model response using the OpenAI Responses schema. Set `stream: true` to receive typed server-sent events followed by `data: [DONE]`.
+	// Generate a model response using the OpenAI Responses schema. Set `stream: true` to receive typed server-sent events. The stream ends after the terminal `response.completed`, `response.incomplete`, or `response.failed` event, with no `data: [DONE]` line.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36568,7 +36570,7 @@ func (c *ClientWithResponses) GatewayRetrieveModelWithResponse(ctx context.Conte
 
 // GatewayCreateResponseWithBodyWithResponse Create Response
 //
-// Generate a model response using the OpenAI Responses schema. Set `stream: true` to receive typed server-sent events followed by `data: [DONE]`.
+// Generate a model response using the OpenAI Responses schema. Set `stream: true` to receive typed server-sent events. The stream ends after the terminal `response.completed`, `response.incomplete`, or `response.failed` event, with no `data: [DONE]` line.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -36583,7 +36585,7 @@ func (c *ClientWithResponses) GatewayCreateResponseWithBodyWithResponse(ctx cont
 
 // GatewayCreateResponseWithResponse Create Response
 //
-// Generate a model response using the OpenAI Responses schema. Set `stream: true` to receive typed server-sent events followed by `data: [DONE]`.
+// Generate a model response using the OpenAI Responses schema. Set `stream: true` to receive typed server-sent events. The stream ends after the terminal `response.completed`, `response.incomplete`, or `response.failed` event, with no `data: [DONE]` line.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
