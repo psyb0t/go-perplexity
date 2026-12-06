@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.8.0, 2026-12-06
+
+- Breaking: removed the field `CriteriaError` (`*ContextDocumentCriteriaError`) from `ContextDocument`, and the type `ContextDocumentCriteriaError` with its constants `ContextDocumentCriteriaErrorError`, `ContextDocumentCriteriaErrorOverloaded` and `ContextDocumentCriteriaErrorTimeout`. A page whose criteria scoring failed now has status type `transient_error`.
+- Added the `ContextStatusType` values `ContextStatusTypeTransientError` (the page could not be read or checked against `snapshot_as_of`, or its highlights or criteria could not be produced; retry later) and `ContextStatusTypePersistentError` (the page cannot be returned; a retry gives the same result). `Valid` accepts both.
+- Updated the doc comment for `ContextRequest.TimeoutMs`: it is the budget for the whole request, including highlights and criteria, and a value too short for them is rejected with a 400.
+- Updated the doc comment for `ContextRequest.SnapshotAsOf`: when the page is known to be published at or before that time, its earliest stored copy is returned if it has no later content.
+- Updated the doc comments for `ContextCriteriaUsage.InputTokens`, `ContextMetadata` and `ContextStatus.Type`.
+
 ## v0.7.4, 2026-12-05
 
 - Updated the doc comment for `MonitorAgentTargetRequest.Effort`: it now lists `xhigh` and `ultra` as values.

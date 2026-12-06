@@ -605,27 +605,6 @@ func (e ContextDecisionNoulAnswerType) Valid() bool {
 	}
 }
 
-// Defines values for ContextDocumentCriteriaError.
-const (
-	ContextDocumentCriteriaErrorError      ContextDocumentCriteriaError = "error"
-	ContextDocumentCriteriaErrorOverloaded ContextDocumentCriteriaError = "overloaded"
-	ContextDocumentCriteriaErrorTimeout    ContextDocumentCriteriaError = "timeout"
-)
-
-// Valid indicates whether the value is a known member of the ContextDocumentCriteriaError enum.
-func (e ContextDocumentCriteriaError) Valid() bool {
-	switch e {
-	case ContextDocumentCriteriaErrorError:
-		return true
-	case ContextDocumentCriteriaErrorOverloaded:
-		return true
-	case ContextDocumentCriteriaErrorTimeout:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for ContextErrorResponseErrorType.
 const (
 	ContextErrorResponseErrorTypeApiProductNotAllowed     ContextErrorResponseErrorType = "api_product_not_allowed"
@@ -730,16 +709,18 @@ func (e ContextRequestFormats) Valid() bool {
 
 // Defines values for ContextStatusType.
 const (
-	ContextStatusTypeBlocked       ContextStatusType = "blocked"
-	ContextStatusTypeBotChallenge  ContextStatusType = "bot_challenge"
-	ContextStatusTypeCrawlFailed   ContextStatusType = "crawl_failed"
-	ContextStatusTypeCrawlTimeout  ContextStatusType = "crawl_timeout"
-	ContextStatusTypeInternalError ContextStatusType = "internal_error"
-	ContextStatusTypeInvalidUrl    ContextStatusType = "invalid_url"
-	ContextStatusTypeNoContent     ContextStatusType = "no_content"
-	ContextStatusTypeNoText        ContextStatusType = "no_text"
-	ContextStatusTypeNotModified   ContextStatusType = "not_modified"
-	ContextStatusTypeOk            ContextStatusType = "ok"
+	ContextStatusTypeBlocked         ContextStatusType = "blocked"
+	ContextStatusTypeBotChallenge    ContextStatusType = "bot_challenge"
+	ContextStatusTypeCrawlFailed     ContextStatusType = "crawl_failed"
+	ContextStatusTypeCrawlTimeout    ContextStatusType = "crawl_timeout"
+	ContextStatusTypeInternalError   ContextStatusType = "internal_error"
+	ContextStatusTypeInvalidUrl      ContextStatusType = "invalid_url"
+	ContextStatusTypeNoContent       ContextStatusType = "no_content"
+	ContextStatusTypeNoText          ContextStatusType = "no_text"
+	ContextStatusTypeNotModified     ContextStatusType = "not_modified"
+	ContextStatusTypeOk              ContextStatusType = "ok"
+	ContextStatusTypePersistentError ContextStatusType = "persistent_error"
+	ContextStatusTypeTransientError  ContextStatusType = "transient_error"
 )
 
 // Valid indicates whether the value is a known member of the ContextStatusType enum.
@@ -764,6 +745,10 @@ func (e ContextStatusType) Valid() bool {
 	case ContextStatusTypeNotModified:
 		return true
 	case ContextStatusTypeOk:
+		return true
+	case ContextStatusTypePersistentError:
+		return true
+	case ContextStatusTypeTransientError:
 		return true
 	default:
 		return false
@@ -6765,7 +6750,7 @@ type ContextCriteriaQuestionType string
 
 // ContextCriteriaUsage Token usage for criteria scoring. Present only when the request has criteria and scoring usage was reported.
 type ContextCriteriaUsage struct {
-	// InputTokens The tokens the decision model read to score the pages (page text plus the questions), billed as Decisions API input tokens.
+	// InputTokens The tokens the decision model read to score the pages whose status.type is ok (page text plus the questions), billed as Decisions API input tokens.
 	InputTokens int64 `json:"input_tokens"`
 }
 
@@ -6786,11 +6771,8 @@ type ContextDecisionNoulAnswerType string
 
 // ContextDocument No field is ever null: a field without a value is omitted. markdown, html, links, and highlights appear only when requested and status.type is ok. metadata appears when status.type is ok or not_modified. A failed result has only url and status.
 type ContextDocument struct {
-	// Criteria The answer to each criteria question, keyed by question ID. Only when the request has criteria and status.type is ok; omitted when the page was not scored, and then criteria_error says why if scoring failed.
+	// Criteria The answer to each criteria question, keyed by question ID. Only when the request has criteria and status.type is ok; omitted when the page was not scored. A page whose scoring failed is not ok: it has status.type transient_error.
 	Criteria *map[string]ContextDecisionNoulAnswer `json:"criteria,omitempty"`
-
-	// CriteriaError Why scoring failed. Only when the request has criteria, status.type is ok, and criteria is omitted; absent when the page had no text to score. timeout: scoring ran out of time. overloaded: the scoring service was at capacity. error: scoring failed for another reason.
-	CriteriaError *ContextDocumentCriteriaError `json:"criteria_error,omitempty"`
 
 	// Highlights The passages of the page most relevant to highlights.query, as one string of extracted page text. Omitted when no passage was returned within max_tokens_per_url.
 	Highlights *string `json:"highlights,omitempty"`
@@ -6804,7 +6786,7 @@ type ContextDocument struct {
 	// Markdown The page content as Markdown.
 	Markdown *string `json:"markdown,omitempty"`
 
-	// Metadata Returned when status.type is ok or not_modified, whatever formats asks for. A field without a value is omitted. Other meta tags in the page's head (name, property, or itemprop) with a non-empty name and value are returned under their lowercased name, such as og:title: a string, or an array of the distinct values in page order when the page repeats the tag.
+	// Metadata Returned when status.type is ok or not_modified, whatever formats asks for. A field without a value is omitted. Other meta tags in the page's head (name, property, or itemprop) with a non-empty name and value are returned under their lowercased name, such as og:title: a string, or an array of the distinct values in page order when the page repeats the tag. title, description, and author use the page's meta tag of the same name when no other value is found. With snapshot_as_of, no other meta tags are returned, and title, description, and author have no such fallback.
 	Metadata *ContextMetadata `json:"metadata,omitempty"`
 
 	// Status What happened to this URL.
@@ -6813,9 +6795,6 @@ type ContextDocument struct {
 	// Url The URL exactly as you sent it.
 	Url string `json:"url"`
 }
-
-// ContextDocumentCriteriaError Why scoring failed. Only when the request has criteria, status.type is ok, and criteria is omitted; absent when the page had no text to score. timeout: scoring ran out of time. overloaded: the scoring service was at capacity. error: scoring failed for another reason.
-type ContextDocumentCriteriaError string
 
 // ContextErrorResponse defines model for ContextErrorResponse.
 type ContextErrorResponse struct {
@@ -6847,7 +6826,7 @@ type ContextHighlights struct {
 	Query string `json:"query"`
 }
 
-// ContextMetadata Returned when status.type is ok or not_modified, whatever formats asks for. A field without a value is omitted. Other meta tags in the page's head (name, property, or itemprop) with a non-empty name and value are returned under their lowercased name, such as og:title: a string, or an array of the distinct values in page order when the page repeats the tag.
+// ContextMetadata Returned when status.type is ok or not_modified, whatever formats asks for. A field without a value is omitted. Other meta tags in the page's head (name, property, or itemprop) with a non-empty name and value are returned under their lowercased name, such as og:title: a string, or an array of the distinct values in page order when the page repeats the tag. title, description, and author use the page's meta tag of the same name when no other value is found. With snapshot_as_of, no other meta tags are returned, and title, description, and author have no such fallback.
 type ContextMetadata struct {
 	// Author Page author.
 	Author *string `json:"author,omitempty"`
@@ -6915,10 +6894,10 @@ type ContextRequest struct {
 	// MaxAgeSeconds Maximum age of a stored copy to accept, up to 63072000 (two years). 0 always fetches the page live. Cannot be combined with snapshot_as_of.
 	MaxAgeSeconds *int `json:"max_age_seconds,omitempty"`
 
-	// SnapshotAsOf Return each URL as stored at or before this RFC 3339 time with a time zone, such as 2026-11-01T00:00:00Z. It must not be in the future or more than 365 days ago. Never fetches live: a URL with no stored copy from before that time has status.type no_content. Cannot be combined with max_age_seconds, cache_only, if_modified_since, or the html and links formats.
+	// SnapshotAsOf Return each URL as stored at or before this RFC 3339 time with a time zone, such as 2026-11-01T00:00:00Z. It must not be in the future or more than 365 days ago. Never fetches live. A URL with no copy stored by that time has status.type no_content, with one exception: when the page is known to be published at or before that time, its earliest stored copy is checked for content later than that time and returned when none is found. Cannot be combined with max_age_seconds, cache_only, if_modified_since, or the html and links formats.
 	SnapshotAsOf *string `json:"snapshot_as_of,omitempty"`
 
-	// TimeoutMs Time budget for fetching the pages. URLs are fetched in parallel, and a URL that does not finish in time has status.type crawl_timeout while the rest keep their content. The response can take slightly longer than this budget. With criteria, scoring may add up to 15 seconds.
+	// TimeoutMs Time budget for the whole request, including highlights and criteria. URLs are fetched in parallel, and a URL that is not fetched in time has status.type crawl_timeout while the rest keep their content. A value too short for the requested highlights, criteria, or snapshot_as_of is rejected with a 400. The response can take slightly longer than this budget.
 	TimeoutMs *int `json:"timeout_ms,omitempty"`
 
 	// Urls 1 to 50 http or https URLs. Your usage tier can lower the maximum. A string that is not an absolute http or https URL does not fail the request: its result has status.type invalid_url.
@@ -6948,11 +6927,11 @@ type ContextStatus struct {
 	// StatusCode The site's own HTTP status, on ok, not_modified, bot_challenge, and crawl_failed, when the site answered.
 	StatusCode *int `json:"status_code,omitempty"`
 
-	// Type ok: the fetch succeeded; the result has metadata and the requested formats that are available. not_modified: unchanged since if_modified_since. invalid_url: not an absolute http or https URL. blocked: the URL is blocked and was not fetched. bot_challenge: the site answered with a bot challenge. crawl_failed: the fetch failed. crawl_timeout: fetching the page timed out. no_text: the page has no text, and formats has markdown. no_content: no content was found for the URL. internal_error: the URL could not be read; retry later.
+	// Type ok: the fetch succeeded; the result has metadata and the requested formats that are available. not_modified: unchanged since if_modified_since. invalid_url: not an absolute http or https URL. blocked: the URL is blocked and was not fetched. bot_challenge: the site answered with a bot challenge. crawl_failed: the fetch failed. crawl_timeout: fetching the page timed out. no_text: the page has no text, and the request asks for markdown, highlights, or criteria. no_content: no content was found for the URL. transient_error: the page could not be read or checked against snapshot_as_of, or its highlights or criteria could not be produced; retry later. persistent_error: the page cannot be returned; a retry gives the same result. internal_error: the page could not be returned because of an error on our side.
 	Type ContextStatusType `json:"type"`
 }
 
-// ContextStatusType ok: the fetch succeeded; the result has metadata and the requested formats that are available. not_modified: unchanged since if_modified_since. invalid_url: not an absolute http or https URL. blocked: the URL is blocked and was not fetched. bot_challenge: the site answered with a bot challenge. crawl_failed: the fetch failed. crawl_timeout: fetching the page timed out. no_text: the page has no text, and formats has markdown. no_content: no content was found for the URL. internal_error: the URL could not be read; retry later.
+// ContextStatusType ok: the fetch succeeded; the result has metadata and the requested formats that are available. not_modified: unchanged since if_modified_since. invalid_url: not an absolute http or https URL. blocked: the URL is blocked and was not fetched. bot_challenge: the site answered with a bot challenge. crawl_failed: the fetch failed. crawl_timeout: fetching the page timed out. no_text: the page has no text, and the request asks for markdown, highlights, or criteria. no_content: no content was found for the URL. transient_error: the page could not be read or checked against snapshot_as_of, or its highlights or criteria could not be produced; retry later. persistent_error: the page cannot be returned; a retry gives the same result. internal_error: the page could not be returned because of an error on our side.
 type ContextStatusType string
 
 // ContextUsage The number of billed URLs in this request, the criteria scoring tokens when the request has criteria, and the cost at list price.
