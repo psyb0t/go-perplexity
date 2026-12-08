@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.8.1, 2026-12-08
+
+- Added the field `MaxTokensPerPage` (`*int`) to `ApiSearchRequest`. It caps the tokens of page text in each result `snippet`, from 1 to 1,000,000. It does not change the price.
+- Added the field `Subqueries` (`*[]string`) to `ContextHighlights`. It takes up to 4 more things to find in each page. The query and all subqueries share `max_tokens_per_url`.
+- No exported identifier was removed or changed. The regenerated client matches the upstream spec (version 1.0.0).
+
 ## v0.8.0, 2026-12-06
 
 - Breaking: removed the field `CriteriaError` (`*ContextDocumentCriteriaError`) from `ContextDocument`, and the type `ContextDocumentCriteriaError` with its constants `ContextDocumentCriteriaErrorError`, `ContextDocumentCriteriaErrorOverloaded` and `ContextDocumentCriteriaErrorTimeout`. A page whose criteria scoring failed now has status type `transient_error`.

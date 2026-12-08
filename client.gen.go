@@ -6059,6 +6059,9 @@ type ApiSearchRequest struct {
 	// MaxResults Maximum number of results in the response, across all queries in the request. 1 to 20 for `web` and `fast`, 1 to 50 for `people`.
 	MaxResults *int `json:"max_results,omitempty"`
 
+	// MaxTokensPerPage Maximum tokens of page text in each result's `snippet`, 1 to 1,000,000. Lower values return shorter snippets. When omitted, a default applies. Does not change the price.
+	MaxTokensPerPage *int `json:"max_tokens_per_page,omitempty"`
+
 	// Query One search query, or an array of 1 to 5 queries. Each query is 1 to 8192 bytes of UTF-8; the limit counts bytes, not characters. `max_results` applies to the combined results of all queries.
 	Query ApiSearchRequest_Query `json:"query"`
 
@@ -6824,6 +6827,9 @@ type ContextHighlights struct {
 
 	// Query What to look for in each page, 1 to 1024 characters. It must contain a non-whitespace character.
 	Query string `json:"query"`
+
+	// Subqueries Up to 4 more things to find, each 1 to 1024 characters with a non-whitespace character. query still picks the parts of each page that highlights come from; subqueries only help choose the passages kept inside those parts. The query and all subqueries share max_tokens_per_url. [] is the same as omitting subqueries.
+	Subqueries *[]string `json:"subqueries,omitempty"`
 }
 
 // ContextMetadata Returned when status.type is ok or not_modified, whatever formats asks for. A field without a value is omitted. Other meta tags in the page's head (name, property, or itemprop) with a non-empty name and value are returned under their lowercased name, such as og:title: a string, or an array of the distinct values in page order when the page repeats the tag. title, description, and author use the page's meta tag of the same name when no other value is found. With snapshot_as_of, no other meta tags are returned, and title, description, and author have no such fallback.
