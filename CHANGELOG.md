@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.8.2, 2026-12-09
+
+- Added the type `ContextMarkdownOptions` with the field `InlineLinks` (`*bool`). When true, markdown links are written as `[text](absolute URL)` instead of only their text.
+- Added the field `Markdown` (`*ContextMarkdownOptions`) to `ContextRequest`. It is allowed only when `formats` includes markdown or is omitted.
+- Updated the doc comment for `ContextRequest.SnapshotAsOf`: it cannot be combined with `markdown.inline_links`.
+- No exported identifier was removed or changed.
+
 ## v0.8.1, 2026-12-08
 
 - Added the field `MaxTokensPerPage` (`*int`) to `ApiSearchRequest`. It caps the tokens of page text in each result `snippet`, from 1 to 1,000,000. It does not change the price.

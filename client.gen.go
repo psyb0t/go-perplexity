@@ -6832,6 +6832,12 @@ type ContextHighlights struct {
 	Subqueries *[]string `json:"subqueries,omitempty"`
 }
 
+// ContextMarkdownOptions Markdown settings. Allowed only when formats includes markdown or is omitted.
+type ContextMarkdownOptions struct {
+	// InlineLinks When true, links in markdown are written as [text](absolute URL) instead of only their text. The option does not change highlights, criteria, or the rest of markdown. Some links stay plain text, such as links inside code, links without text, links whose text spans more than one line, and links to a #fragment of the same page. A page that is not HTML gets no inline links. A URL that contains ( or ) is written in angle brackets. A | in a URL is written as %7C, so that URL differs from its entry in links. Cannot be combined with snapshot_as_of.
+	InlineLinks *bool `json:"inline_links,omitempty"`
+}
+
 // ContextMetadata Returned when status.type is ok or not_modified, whatever formats asks for. A field without a value is omitted. Other meta tags in the page's head (name, property, or itemprop) with a non-empty name and value are returned under their lowercased name, such as og:title: a string, or an array of the distinct values in page order when the page repeats the tag. title, description, and author use the page's meta tag of the same name when no other value is found. With snapshot_as_of, no other meta tags are returned, and title, description, and author have no such fallback.
 type ContextMetadata struct {
 	// Author Page author.
@@ -6897,10 +6903,13 @@ type ContextRequest struct {
 	// IfModifiedSince A metadata.last_modified value from an earlier response, in IMF-fixdate form such as Thu, 03 Dec 1992 08:37:20 GMT. Requires exactly one URL and max_age_seconds 0. If the page has not changed since then, its result has status.type not_modified and no content, so keep the content you already have.
 	IfModifiedSince *string `json:"if_modified_since,omitempty"`
 
+	// Markdown Markdown settings. Allowed only when formats includes markdown or is omitted.
+	Markdown *ContextMarkdownOptions `json:"markdown,omitempty"`
+
 	// MaxAgeSeconds Maximum age of a stored copy to accept, up to 63072000 (two years). 0 always fetches the page live. Cannot be combined with snapshot_as_of.
 	MaxAgeSeconds *int `json:"max_age_seconds,omitempty"`
 
-	// SnapshotAsOf Return each URL as stored at or before this RFC 3339 time with a time zone, such as 2026-11-01T00:00:00Z. It must not be in the future or more than 365 days ago. Never fetches live. A URL with no copy stored by that time has status.type no_content, with one exception: when the page is known to be published at or before that time, its earliest stored copy is checked for content later than that time and returned when none is found. Cannot be combined with max_age_seconds, cache_only, if_modified_since, or the html and links formats.
+	// SnapshotAsOf Return each URL as stored at or before this RFC 3339 time with a time zone, such as 2026-11-01T00:00:00Z. It must not be in the future or more than 365 days ago. Never fetches live. A URL with no copy stored by that time has status.type no_content, with one exception: when the page is known to be published at or before that time, its earliest stored copy is checked for content later than that time and returned when none is found. Cannot be combined with max_age_seconds, cache_only, if_modified_since, markdown.inline_links, or the html and links formats.
 	SnapshotAsOf *string `json:"snapshot_as_of,omitempty"`
 
 	// TimeoutMs Time budget for the whole request, including highlights and criteria. URLs are fetched in parallel, and a URL that is not fetched in time has status.type crawl_timeout while the rest keep their content. A value too short for the requested highlights, criteria, or snapshot_as_of is rejected with a 400. The response can take slightly longer than this budget.
