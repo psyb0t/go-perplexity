@@ -341,6 +341,21 @@ func (e BatchStatus) Valid() bool {
 	}
 }
 
+// Defines values for BrowserToolType.
+const (
+	BrowserToolTypeBrowser BrowserToolType = "browser"
+)
+
+// Valid indicates whether the value is a known member of the BrowserToolType enum.
+func (e BrowserToolType) Valid() bool {
+	switch e {
+	case BrowserToolTypeBrowser:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for BuiltinSkillName.
 const (
 	BuiltinSkillNameOffice     BuiltinSkillName = "office"
@@ -6356,6 +6371,18 @@ type BatchUsage struct {
 	} `json:"output_tokens_details"`
 	TotalTokens int64 `json:"total_tokens"`
 }
+
+// BrowserTool Gives the model a web browser. The model can open pages, read them, click, type, take screenshots, and download files.
+type BrowserTool struct {
+	// AllowedCallers How the model can call the tool. `direct` lets the model call the tool directly. `programmatic` lets a Code Mode program call the tool, and the request must also have the `programmatic_tool_calling` tool. When omitted, the model calls the tool directly.
+	AllowedCallers *AllowedToolCallers `json:"allowed_callers,omitempty"`
+
+	// Type Tool type identifier
+	Type BrowserToolType `json:"type"`
+}
+
+// BrowserToolType Tool type identifier
+type BrowserToolType string
 
 // BuiltinSkill defines model for BuiltinSkill.
 type BuiltinSkill struct {
@@ -27716,6 +27743,40 @@ func (t *Tool) MergeProgrammaticToolCallingTool(v ProgrammaticToolCallingTool) e
 	return err
 }
 
+// AsBrowserTool returns the union data inside the Tool as a BrowserTool
+func (t Tool) AsBrowserTool() (BrowserTool, error) {
+	var body BrowserTool
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserTool overwrites any union data inside the Tool as the provided BrowserTool
+func (t *Tool) FromBrowserTool(v BrowserTool) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"browser"}`))
+	t.union = b
+	return err
+}
+
+// MergeBrowserTool performs a merge with any union data inside the Tool, using the provided BrowserTool
+func (t *Tool) MergeBrowserTool(v BrowserTool) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"browser"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t Tool) Discriminator() (string, error) {
 	var discriminator struct {
 		Discriminator string `json:"type"`
@@ -27730,6 +27791,8 @@ func (t Tool) ValueByDiscriminator() (interface{}, error) {
 		return nil, err
 	}
 	switch discriminator {
+	case "browser":
+		return t.AsBrowserTool()
 	case "connector":
 		return t.AsConnectorTool()
 	case "fetch_url":

@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.8.3, 2026-12-11
+
+- Added the type `BrowserTool` with the field `AllowedCallers` (`*AllowedToolCallers`) and the field `Type` (`BrowserToolType`). It gives the model a web browser.
+- Added the type `BrowserToolType` and the constant `BrowserToolTypeBrowser`, with a `Valid` method.
+- Added the methods `(*Tool).FromBrowserTool`, `(*Tool).MergeBrowserTool` and `Tool.AsBrowserTool`. `Tool.ValueByDiscriminator` now returns a `BrowserTool` for the type `browser`.
+- Raised the minimum Go version in `go.mod` from 1.26.11 to 1.26.12, because Go 1.26.11 has three `net/http` vulnerabilities found by govulncheck (GO-2026-7049, GO-2026-7051, GO-2026-7052). The development image uses the Go 1.26.12 toolchain.
+- No exported identifier was removed or changed.
+
 ## v0.8.2, 2026-12-09
 
 - Added the type `ContextMarkdownOptions` with the field `InlineLinks` (`*bool`). When true, markdown links are written as `[text](absolute URL)` instead of only their text.
