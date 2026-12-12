@@ -6670,6 +6670,9 @@ type ComputerUsageResponse struct {
 
 	// NextPage Opaque cursor for the next page. Pass it as page and keep the other query parameters unchanged to continue the same report.
 	NextPage *string `json:"next_page,omitempty"`
+
+	// ProjectNames Current names of the Projects in this page's `Project ID` breakdowns, keyed by Project ID. Returned as an empty object when the page has no `Project ID` breakdown or no names are available. `__unattributed__` never has an entry. Show a Project ID that has no entry by its ID.
+	ProjectNames *map[string]string `json:"project_names,omitempty"`
 }
 
 // ComputerUsageV2Bucket defines model for ComputerUsageV2Bucket.
@@ -6697,6 +6700,9 @@ type ComputerUsageV2Response struct {
 
 	// NextPage Opaque cursor for the next page. Pass it as page and keep the other query parameters unchanged to continue the same report.
 	NextPage *string `json:"next_page,omitempty"`
+
+	// ProjectNames Current names of the Projects in this page's `Project ID` breakdowns across all member rows, keyed by Project ID. Returned as an empty object when the page has no `Project ID` breakdown or no names are available. `__unattributed__` never has an entry. Show a Project ID that has no entry by its ID.
+	ProjectNames *map[string]string `json:"project_names,omitempty"`
 }
 
 // ComputerUsageV2Result One member's usage for the selected dataset for a single day.
@@ -28718,7 +28724,7 @@ type ClientInterface interface {
 
 	// GetComputerUsageAnalyticsV2 Usage Analytics per Member
 	//
-	// Returns your organization's Perplexity usage broken down per member, as daily buckets. Each day lists one row per member with usage that day, keyed by email. credit_usage returns each member's total credits and a Model breakdown; query_volume carries Feature, Project and Comet. Read the available axes from categories to determine which breakdowns are available. Uses the same organization analytics API key as v1. Only complete UTC days are returned; the in-progress day is never included.
+	// Returns your organization's Perplexity usage broken down per member, as daily buckets. Each day lists one row per member with usage that day, keyed by email. credit_usage returns each member's total credits with Model and Project ID breakdowns; query_volume carries Feature, Project and Comet. Read the available axes from categories to determine which breakdowns are available. Uses the same organization analytics API key as v1. Only complete UTC days are returned; the in-progress day is never included.
 	//
 	// Corresponds with GET /v2/analytics/computer/usage (the `GetComputerUsageAnalyticsV2` operationId).
 	GetComputerUsageAnalyticsV2(ctx context.Context, params *GetComputerUsageAnalyticsV2Params, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -29922,7 +29928,7 @@ func (c *Client) ChatCompletionsChatCompletionsPost(ctx context.Context, body Ch
 
 // GetComputerUsageAnalyticsV2 Usage Analytics per Member
 //
-// Returns your organization's Perplexity usage broken down per member, as daily buckets. Each day lists one row per member with usage that day, keyed by email. credit_usage returns each member's total credits and a Model breakdown; query_volume carries Feature, Project and Comet. Read the available axes from categories to determine which breakdowns are available. Uses the same organization analytics API key as v1. Only complete UTC days are returned; the in-progress day is never included.
+// Returns your organization's Perplexity usage broken down per member, as daily buckets. Each day lists one row per member with usage that day, keyed by email. credit_usage returns each member's total credits with Model and Project ID breakdowns; query_volume carries Feature, Project and Comet. Read the available axes from categories to determine which breakdowns are available. Uses the same organization analytics API key as v1. Only complete UTC days are returned; the in-progress day is never included.
 //
 // Corresponds with GET /v2/analytics/computer/usage (the `GetComputerUsageAnalyticsV2` operationId).
 func (c *Client) GetComputerUsageAnalyticsV2(ctx context.Context, params *GetComputerUsageAnalyticsV2Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -32981,7 +32987,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetComputerUsageAnalyticsV2WithResponse Usage Analytics per Member
 	//
-	// Returns your organization's Perplexity usage broken down per member, as daily buckets. Each day lists one row per member with usage that day, keyed by email. credit_usage returns each member's total credits and a Model breakdown; query_volume carries Feature, Project and Comet. Read the available axes from categories to determine which breakdowns are available. Uses the same organization analytics API key as v1. Only complete UTC days are returned; the in-progress day is never included.
+	// Returns your organization's Perplexity usage broken down per member, as daily buckets. Each day lists one row per member with usage that day, keyed by email. credit_usage returns each member's total credits with Model and Project ID breakdowns; query_volume carries Feature, Project and Comet. Read the available axes from categories to determine which breakdowns are available. Uses the same organization analytics API key as v1. Only complete UTC days are returned; the in-progress day is never included.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -37545,7 +37551,7 @@ func (c *ClientWithResponses) ChatCompletionsChatCompletionsPostWithResponse(ctx
 
 // GetComputerUsageAnalyticsV2WithResponse Usage Analytics per Member
 //
-// Returns your organization's Perplexity usage broken down per member, as daily buckets. Each day lists one row per member with usage that day, keyed by email. credit_usage returns each member's total credits and a Model breakdown; query_volume carries Feature, Project and Comet. Read the available axes from categories to determine which breakdowns are available. Uses the same organization analytics API key as v1. Only complete UTC days are returned; the in-progress day is never included.
+// Returns your organization's Perplexity usage broken down per member, as daily buckets. Each day lists one row per member with usage that day, keyed by email. credit_usage returns each member's total credits with Model and Project ID breakdowns; query_volume carries Feature, Project and Comet. Read the available axes from categories to determine which breakdowns are available. Uses the same organization analytics API key as v1. Only complete UTC days are returned; the in-progress day is never included.
 //
 // Returns a wrapper object for the known response body format(s).
 //

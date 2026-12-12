@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.8.4, 2026-12-12
+
+- Added the field `ProjectNames` (`*map[string]string`) to `ComputerUsageResponse` and `ComputerUsageV2Response`. It maps each Project ID in the page's `Project ID` breakdowns to the Project's current name. It is an empty object when the page has no such breakdown or no names are available, and `__unattributed__` never has an entry.
+- Updated the doc comments for `GetComputerUsageAnalyticsV2` and `GetComputerUsageAnalyticsV2WithResponse`: `credit_usage` now returns Model and Project ID breakdowns.
+- No exported identifier was removed or changed.
+
 ## v0.8.3, 2026-12-11
 
 - Added the type `BrowserTool` with the field `AllowedCallers` (`*AllowedToolCallers`) and the field `Type` (`BrowserToolType`). It gives the model a web browser.
