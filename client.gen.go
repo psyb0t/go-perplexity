@@ -1106,6 +1106,54 @@ func (e FetchUrlToolType) Valid() bool {
 	}
 }
 
+// Defines values for FileSearchCallOutputItemType.
+const (
+	FileSearchCallOutputItemTypeFileSearchCall FileSearchCallOutputItemType = "file_search_call"
+)
+
+// Valid indicates whether the value is a known member of the FileSearchCallOutputItemType enum.
+func (e FileSearchCallOutputItemType) Valid() bool {
+	switch e {
+	case FileSearchCallOutputItemTypeFileSearchCall:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FileSearchPermission.
+const (
+	FileSearchPermissionRead      FileSearchPermission = "read"
+	FileSearchPermissionReadWrite FileSearchPermission = "read_write"
+)
+
+// Valid indicates whether the value is a known member of the FileSearchPermission enum.
+func (e FileSearchPermission) Valid() bool {
+	switch e {
+	case FileSearchPermissionRead:
+		return true
+	case FileSearchPermissionReadWrite:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FileSearchToolType.
+const (
+	FileSearchToolTypeFileSearch FileSearchToolType = "file_search"
+)
+
+// Valid indicates whether the value is a known member of the FileSearchToolType enum.
+func (e FileSearchToolType) Valid() bool {
+	switch e {
+	case FileSearchToolTypeFileSearch:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FinanceResultsOutputItemType.
 const (
 	FinanceResultsOutputItemTypeFinanceResults FinanceResultsOutputItemType = "finance_results"
@@ -5303,6 +5351,21 @@ func (e ResponseFormatTextType) Valid() bool {
 	}
 }
 
+// Defines values for ResponseIncludable.
+const (
+	ResponseIncludableFileSearchCallResults ResponseIncludable = "file_search_call.results"
+)
+
+// Valid indicates whether the value is a known member of the ResponseIncludable enum.
+func (e ResponseIncludable) Valid() bool {
+	switch e {
+	case ResponseIncludableFileSearchCallResults:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ResponsesObjectType.
 const (
 	ResponsesObjectTypeResponse ResponsesObjectType = "response"
@@ -7089,6 +7152,9 @@ type CreateBatchRequestEndpoint string
 
 // CreateMonitorRequest Use a single target type for the monitor. An Agent monitor takes exactly one Agent target.
 type CreateMonitorRequest struct {
+	// AllowBackfill Search targets only. When `true`, the first run searches without a time window and reports the best matches of any age. Later runs use the normal window.
+	AllowBackfill *bool `json:"allow_backfill,omitempty"`
+
 	// Goal Describe the changes you want the monitor to report. The goal is separate from the Search query or Agent task.
 	Goal *string `json:"goal,omitempty"`
 
@@ -7454,6 +7520,171 @@ type FetchUrlTool struct {
 
 // FetchUrlToolType defines model for FetchUrlTool.Type.
 type FetchUrlToolType string
+
+// FileSearchCallAnswer defines model for FileSearchCallAnswer.
+type FileSearchCallAnswer struct {
+	// Answer Files API count or group-by response, or for get one file's chunks in order (`file_id`, `filename`, `title`, `chunks` with `chunk_position`, `text`, `page_numbers` and `row`, and `next_start`, null at the end of the file). For put and status, `files` with one item for each file in the call (`index`, `file_id`, `status` of `processing`, `ready` or `failed`, and for a failed file `reason`, `error` and `retryable`); status also returns the Files API's `filename` and `warnings`. Includes truncation indicators when present.
+	Answer    map[string]interface{} `json:"answer"`
+	Namespace string                 `json:"namespace"`
+}
+
+// FileSearchCallError Why the query or schema lookup of one namespace failed, or for put and status why one file failed (`type` is `file_failed`), with the Files API's error names.
+type FileSearchCallError struct {
+	Message   string  `json:"message"`
+	Namespace string  `json:"namespace"`
+	Reason    *string `json:"reason,omitempty"`
+	Type      string  `json:"type"`
+}
+
+// FileSearchCallOutputItem One file_search tool call, matching OpenAI's file_search_call
+// item. `results` and metadata `answers` are set only when the request includes
+// `file_search_call.results`. `filters`, `errors`, `action`, `arguments`, `answers`
+// and `error` are fields OpenAI's item does not have.
+type FileSearchCallOutputItem struct {
+	// Action `query` for a count or group-by call, `schema` for metadata discovery, `get` to read one file's chunks in order, `put` to add files to a private namespace, `status` to read their indexing status. Omitted for passage searches.
+	Action *string `json:"action,omitempty"`
+
+	// Answers Successful query, schema, get, put or status answers by namespace. Included only with `file_search_call.results`; errors remain visible without it.
+	Answers *[]FileSearchCallAnswer `json:"answers,omitempty"`
+
+	// Arguments Original model arguments as JSON for a query, schema, get or status call, before normalization. Omitted for put, whose per-file results are in `answers`. Caller namespace and filter restrictions still apply.
+	Arguments *string `json:"arguments,omitempty"`
+
+	// Error Call-level failure of any action (search, query, schema, get, put or status), including invalid arguments, saying what went wrong. A get that starts past the end of the file completes with an error that says so. A put or status call where some files failed is `incomplete` and says how many failed.
+	Error *string `json:"error,omitempty"`
+
+	// Errors One entry for each namespace whose query or schema lookup failed, and for put and status one entry for each file that failed. Omitted when none failed.
+	Errors *[]FileSearchCallError `json:"errors,omitempty"`
+
+	// Filters The attribute filter the model added to this search, in the same shape as `tools[].filters`. Omitted when the model added none.
+	Filters *map[string]interface{} `json:"filters,omitempty"`
+	Id      string                  `json:"id"`
+	Queries []string                `json:"queries"`
+	Results *[]FileSearchCallResult `json:"results,omitempty"`
+
+	// Status `in_progress`, `searching`, `completed`, `incomplete` or `failed`.
+	Status string                       `json:"status"`
+	Type   FileSearchCallOutputItemType `json:"type"`
+}
+
+// FileSearchCallOutputItemType defines model for FileSearchCallOutputItem.Type.
+type FileSearchCallOutputItemType string
+
+// FileSearchCallResult One hit, with OpenAI's result fields plus `title`, `page_numbers` and `namespace`.
+// `text` is cut at 8 KB. `score` is the scaled rank score described at
+// `ranking_options.score_threshold`. `attributes` is the file's Universal Platform
+// metadata, so unlike OpenAI's it can hold lists and more than 16 keys.
+type FileSearchCallResult struct {
+	Attributes *map[string]interface{} `json:"attributes,omitempty"`
+	FileId     string                  `json:"file_id"`
+	Filename   string                  `json:"filename"`
+
+	// Namespace The id of the namespace the hit came from, as the request named it.
+	Namespace *string `json:"namespace,omitempty"`
+
+	// PageNumbers Pages the passage comes from, counted from 1; absent for Markdown, plain text or a DOCX without page-break markers, and [1] for files indexed before page numbers until they are uploaded again.
+	PageNumbers *[]int  `json:"page_numbers,omitempty"`
+	Score       float64 `json:"score"`
+	Text        string  `json:"text"`
+
+	// Title The file's title, or its filename when the file has no title.
+	Title *string `json:"title,omitempty"`
+}
+
+// FileSearchHybridSearch Turns on hybrid (dense + lexical) retrieval. The weights are Universal
+// Platform weighted_rrf weights, sent as is. When this is absent the
+// search uses Universal Platform's default retrieval. Both weights are
+// required. Each weight takes its name or its OpenAI-compatible alias, not both.
+// Unlike OpenAI, neither weight can be 0.
+type FileSearchHybridSearch struct {
+	// DenseWeight Weight of the dense (embedding) ranking. Above 0, at most 100.
+	DenseWeight *float64 `json:"dense_weight,omitempty"`
+
+	// EmbeddingWeight OpenAI-compatible alias of `dense_weight`. Prefer `dense_weight`.
+	EmbeddingWeight *float64 `json:"embedding_weight,omitempty"`
+
+	// LexicalWeight Weight of the lexical (keyword) ranking. Above 0, at most 100.
+	LexicalWeight *float64 `json:"lexical_weight,omitempty"`
+
+	// TextWeight OpenAI-compatible alias of `lexical_weight`. Prefer `lexical_weight`.
+	TextWeight *float64 `json:"text_weight,omitempty"`
+}
+
+// FileSearchNamespace A namespace id, or an object that also sets its permission.
+type FileSearchNamespace struct {
+	union json.RawMessage
+}
+
+// FileSearchNamespace0 defines model for FileSearchNamespace.0.
+type FileSearchNamespace0 = string
+
+// FileSearchNamespaceObject defines model for FileSearchNamespaceObject.
+type FileSearchNamespaceObject struct {
+	// Namespace A namespace id.
+	Namespace string `json:"namespace"`
+
+	// Permission What the model may do in the namespace. `read` allows search, schema, query and get.
+	// `read_write` also allows put and status; put still needs a key with namespaces:add_content.
+	// The default is `read`, so set `read_write` to let the model add files.
+	Permission *FileSearchPermission `json:"permission,omitempty"`
+}
+
+// FileSearchPermission What the model may do in the namespace. `read` allows search, schema, query and get.
+// `read_write` also allows put and status; put still needs a key with namespaces:add_content.
+// The default is `read`, so set `read_write` to let the model add files.
+type FileSearchPermission string
+
+// FileSearchRankingOptions defines model for FileSearchRankingOptions.
+type FileSearchRankingOptions struct {
+	// HybridSearch Turns on hybrid (dense + lexical) retrieval. The weights are Universal
+	// Platform weighted_rrf weights, sent as is. When this is absent the
+	// search uses Universal Platform's default retrieval. Both weights are
+	// required. Each weight takes its name or its OpenAI-compatible alias, not both.
+	// Unlike OpenAI, neither weight can be 0.
+	HybridSearch *FileSearchHybridSearch `json:"hybrid_search,omitempty"`
+
+	// Ranker `auto` (rerank on) or `none` (rerank off). The default is `auto`, also when `ranking_options` is absent. `default-2024-11-15` is an OpenAI-compatible alias of `auto`. Other values are rejected.
+	Ranker *string `json:"ranker,omitempty"`
+
+	// ScoreThreshold Hits scoring below this, 0 to 1, are dropped. Unlike OpenAI's similarity score, the score is the Universal Platform fused rank (RRF) score scaled to 0 to 1, where a top hit for any one query scores 1.
+	ScoreThreshold *float64 `json:"score_threshold,omitempty"`
+}
+
+// FileSearchTool Searches the Universal Platform namespaces of the org of the API key.
+// The key needs namespaces scopes. Zero data retention orgs get a 400.
+// Set exactly one of `namespaces` or its OpenAI-compatible alias `vector_store_ids`.
+// Limits that differ from OpenAI's file_search:
+//   - Namespaces per tool: we allow 1 to 4. OpenAI documents no limit for `vector_store_ids`.
+//   - Tools per request: we allow several file_search tools, with at most 8 namespaces
+//     across all of them, each listed once, and the same `allowed_callers` on each.
+//     OpenAI documents no limit.
+//   - `file_citation` annotations: OpenAI adds them to the answer text. We don't yet.
+type FileSearchTool struct {
+	// AllowedCallers How the model can call the tool. `direct` lets the model call the tool directly. `programmatic` lets a Code Mode program call the tool, and the request must also have the `programmatic_tool_calling` tool. When omitted, the model calls the tool directly.
+	AllowedCallers *AllowedToolCallers `json:"allowed_callers,omitempty"`
+
+	// Filters OpenAI file_search attribute filter. A comparison is
+	// `{"type": "eq|ne|gt|gte|lt|lte|in|nin", "key": "...", "value": ...}`.
+	// A comparison without `type` is `eq`.
+	// A compound is `{"type": "and|or", "filters": [...]}`.
+	// Limits OpenAI does not have: at most 4 levels and 32 nodes, keys of
+	// 1 to 128 characters, and `in`/`nin` lists of 1 to 100 items.
+	Filters *map[string]interface{} `json:"filters,omitempty"`
+
+	// MaxNumResults Most hits returned to the model per search, 1 to 50. The model may ask for fewer on a single search, never more. When not set, the default is 10 and the model can ask for 1 to 100.
+	MaxNumResults *int32 `json:"max_num_results,omitempty"`
+
+	// Namespaces 1 to 4 entries, each listed once. An entry is a namespace id, or an object that also sets its permission. A plain id is read-only; set `permission` to `read_write` to let the model add files.
+	Namespaces     *[]FileSearchNamespace    `json:"namespaces,omitempty"`
+	RankingOptions *FileSearchRankingOptions `json:"ranking_options,omitempty"`
+	Type           FileSearchToolType        `json:"type"`
+
+	// VectorStoreIds OpenAI-compatible alias of `namespaces`, for OpenAI SDK clients. Prefer `namespaces`. 1 to 4 namespace ids, each read-only (`read`).
+	VectorStoreIds *[]string `json:"vector_store_ids,omitempty"`
+}
+
+// FileSearchToolType defines model for FileSearchTool.Type.
+type FileSearchToolType string
 
 // FinanceResult A single structured finance result returned by the finance_search tool.
 type FinanceResult struct {
@@ -8126,6 +8357,9 @@ type ModelObject string
 // Monitor Fields that do not apply are omitted, never null: `webhook`,
 // `pause_reason`, `current_run_id`, `next_run_at` and `last_run`.
 type Monitor struct {
+	// AllowBackfill Present and `true` when the monitor was created with `allow_backfill`.
+	AllowBackfill *bool `json:"allow_backfill,omitempty"`
+
 	// CreatedAt RFC 3339 in UTC with whole seconds, for example `2026-11-12T09:00:41Z`.
 	CreatedAt MonitorTimestamp `json:"created_at"`
 
@@ -8733,7 +8967,7 @@ type MonitorSearchTarget struct {
 	// Judge Judging settings for this target. Present only when the monitor overrides the default threshold.
 	Judge *MonitorJudge `json:"judge,omitempty"`
 
-	// MaxResults Maximum search results considered per query; the run can keep fewer.
+	// MaxResults Most new results a run reports, from 1 to 100.
 	MaxResults int32                   `json:"max_results"`
 	Query      string                  `json:"query"`
 	Type       MonitorSearchTargetType `json:"type"`
@@ -8749,7 +8983,7 @@ type MonitorSearchTargetRequest struct {
 	// Judge Judging settings for this target.
 	Judge *MonitorJudgeRequest `json:"judge,omitempty"`
 
-	// MaxResults Maximum search results considered per query; the run can keep fewer.
+	// MaxResults Most new results a run reports, from 1 to 100.
 	MaxResults *int32 `json:"max_results,omitempty"`
 
 	// Query Search query to run on each run
@@ -12463,6 +12697,9 @@ type ResponseInProgressEvent struct {
 	Type EventType `json:"type"`
 }
 
+// ResponseIncludable Extra output data to include in the response. `file_search_call.results` adds `results`, and metadata `answers`, to each `file_search_call` output item; without it those fields are left out.
+type ResponseIncludable string
+
 // ResponseStreamEvent SSE stream event. Discriminate by the `type` field:
 // - `response.created`: Initial response object
 // - `response.in_progress`: Response processing started
@@ -12528,6 +12765,9 @@ type ResponsesRequest struct {
 	// Versions are opaque: do not parse, order, or calculate them.
 	// Required if model is not provided.
 	Effort *string `json:"effort,omitempty"`
+
+	// Include Extra output data to include in the response.
+	Include *[]ResponseIncludable `json:"include,omitempty"`
 
 	// Input Input content - either a string or array of input items
 	Input Input `json:"input"`
@@ -15535,6 +15775,68 @@ func (t Error_Code) MarshalJSON() ([]byte, error) {
 }
 
 func (t *Error_Code) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsFileSearchNamespace0 returns the union data inside the FileSearchNamespace as a FileSearchNamespace0
+func (t FileSearchNamespace) AsFileSearchNamespace0() (FileSearchNamespace0, error) {
+	var body FileSearchNamespace0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFileSearchNamespace0 overwrites any union data inside the FileSearchNamespace as the provided FileSearchNamespace0
+func (t *FileSearchNamespace) FromFileSearchNamespace0(v FileSearchNamespace0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFileSearchNamespace0 performs a merge with any union data inside the FileSearchNamespace, using the provided FileSearchNamespace0
+func (t *FileSearchNamespace) MergeFileSearchNamespace0(v FileSearchNamespace0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFileSearchNamespaceObject returns the union data inside the FileSearchNamespace as a FileSearchNamespaceObject
+func (t FileSearchNamespace) AsFileSearchNamespaceObject() (FileSearchNamespaceObject, error) {
+	var body FileSearchNamespaceObject
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFileSearchNamespaceObject overwrites any union data inside the FileSearchNamespace as the provided FileSearchNamespaceObject
+func (t *FileSearchNamespace) FromFileSearchNamespaceObject(v FileSearchNamespaceObject) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFileSearchNamespaceObject performs a merge with any union data inside the FileSearchNamespace, using the provided FileSearchNamespaceObject
+func (t *FileSearchNamespace) MergeFileSearchNamespaceObject(v FileSearchNamespaceObject) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t FileSearchNamespace) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *FileSearchNamespace) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -26103,6 +26405,40 @@ func (t *OutputItem) MergeProgramResultOutputItem(v ProgramResultOutputItem) err
 	return err
 }
 
+// AsFileSearchCallOutputItem returns the union data inside the OutputItem as a FileSearchCallOutputItem
+func (t OutputItem) AsFileSearchCallOutputItem() (FileSearchCallOutputItem, error) {
+	var body FileSearchCallOutputItem
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFileSearchCallOutputItem overwrites any union data inside the OutputItem as the provided FileSearchCallOutputItem
+func (t *OutputItem) FromFileSearchCallOutputItem(v FileSearchCallOutputItem) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"file_search_call"}`))
+	t.union = b
+	return err
+}
+
+// MergeFileSearchCallOutputItem performs a merge with any union data inside the OutputItem, using the provided FileSearchCallOutputItem
+func (t *OutputItem) MergeFileSearchCallOutputItem(v FileSearchCallOutputItem) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"file_search_call"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t OutputItem) Discriminator() (string, error) {
 	var discriminator struct {
 		Discriminator string `json:"type"`
@@ -26119,6 +26455,8 @@ func (t OutputItem) ValueByDiscriminator() (interface{}, error) {
 	switch discriminator {
 	case "fetch_url_results":
 		return t.AsFetchUrlResultsOutputItem()
+	case "file_search_call":
+		return t.AsFileSearchCallOutputItem()
 	case "finance_results":
 		return t.AsFinanceResultsOutputItem()
 	case "function_call":
@@ -27783,6 +28121,40 @@ func (t *Tool) MergeBrowserTool(v BrowserTool) error {
 	return err
 }
 
+// AsFileSearchTool returns the union data inside the Tool as a FileSearchTool
+func (t Tool) AsFileSearchTool() (FileSearchTool, error) {
+	var body FileSearchTool
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFileSearchTool overwrites any union data inside the Tool as the provided FileSearchTool
+func (t *Tool) FromFileSearchTool(v FileSearchTool) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"file_search"}`))
+	t.union = b
+	return err
+}
+
+// MergeFileSearchTool performs a merge with any union data inside the Tool, using the provided FileSearchTool
+func (t *Tool) MergeFileSearchTool(v FileSearchTool) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"file_search"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t Tool) Discriminator() (string, error) {
 	var discriminator struct {
 		Discriminator string `json:"type"`
@@ -27803,6 +28175,8 @@ func (t Tool) ValueByDiscriminator() (interface{}, error) {
 		return t.AsConnectorTool()
 	case "fetch_url":
 		return t.AsFetchUrlTool()
+	case "file_search":
+		return t.AsFileSearchTool()
 	case "finance_search":
 		return t.AsFinanceSearchTool()
 	case "function":

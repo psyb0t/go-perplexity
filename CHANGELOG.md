@@ -2,6 +2,17 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.8.5, 2026-12-15
+
+- Added the type `FileSearchTool` with the type `FileSearchToolType` and the constant `FileSearchToolTypeFileSearch`. It lets a request search files. Related types are `FileSearchNamespace`, `FileSearchNamespaceObject`, `FileSearchNamespace0`, `FileSearchRankingOptions`, `FileSearchHybridSearch` and `FileSearchPermission` (`FileSearchPermissionRead`, `FileSearchPermissionReadWrite`).
+- Added the methods `Tool.AsFileSearchTool`, `(*Tool).FromFileSearchTool` and `(*Tool).MergeFileSearchTool`. `Tool.ValueByDiscriminator` now returns a `FileSearchTool` for the type `file_search`.
+- Added the type `FileSearchCallOutputItem` with `FileSearchCallAnswer`, `FileSearchCallError`, `FileSearchCallResult` and `FileSearchCallOutputItemType`, for file_search calls in response output.
+- Added the methods `OutputItem.AsFileSearchCallOutputItem`, `(*OutputItem).FromFileSearchCallOutputItem` and `(*OutputItem).MergeFileSearchCallOutputItem`. `OutputItem.ValueByDiscriminator` now returns a `FileSearchCallOutputItem` for the type `file_search_call`.
+- Added the type `ResponseIncludable` and the constant `ResponseIncludableFileSearchCallResults`, with a `Valid` method. Added the field `Include` to `ResponsesRequest`. Results and answers appear in a file search call only when it includes `file_search_call.results`.
+- Added the field `AllowBackfill` (`*bool`) to `CreateMonitorRequest` and `Monitor`. For Search targets, when true, the first run searches without a time window.
+- Updated the doc comment for `MaxResults` on `MonitorSearchTarget` and `MonitorSearchTargetRequest`: it is the most new results a run reports, from 1 to 100.
+- No exported identifier was removed or changed.
+
 ## v0.8.4, 2026-12-12
 
 - Added the field `ProjectNames` (`*map[string]string`) to `ComputerUsageResponse` and `ComputerUsageV2Response`. It maps each Project ID in the page's `Project ID` breakdowns to the Project's current name. It is an empty object when the page has no such breakdown or no names are available, and `__unattributed__` never has an entry.
