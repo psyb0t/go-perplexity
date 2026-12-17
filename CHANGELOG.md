@@ -2,6 +2,40 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.8.6, 2026-12-17
+
+- Regenerated the generated code (1 file changed, 396 insertions(+), 91 deletions(-)).
+- `(*ResponseStreamEvent).FromReasoningStartedEvent`: removed.
+- `(*ResponseStreamEvent).FromReasoningStoppedEvent`: removed.
+- `(*ResponseStreamEvent).MergeReasoningStartedEvent`: removed.
+- `(*ResponseStreamEvent).MergeReasoningStoppedEvent`: removed.
+- `EmbeddingsV1EmbeddingsPostResponse.GetJSON422`: removed.
+- `EmbeddingsV1EmbeddingsPostResponse.JSON422`: removed.
+- `EventTypeResponseReasoningStarted`: removed.
+- `EventTypeResponseReasoningStopped`: removed.
+- `FunctionTool.Description`: changed from *string to string.
+- `ReasoningStartedEvent`: removed.
+- `ReasoningStoppedEvent`: removed.
+- `ResponseStreamEvent.AsReasoningStartedEvent`: removed.
+- `ResponseStreamEvent.AsReasoningStoppedEvent`: removed.
+- `(*ResponseStreamEvent).FromResponseCancelledEvent`: added.
+- `(*ResponseStreamEvent).FromResponseIncompleteEvent`: added.
+- `(*ResponseStreamEvent).FromResponseSandboxCreatedEvent`: added.
+- `(*ResponseStreamEvent).FromResponseSandboxResultsEvent`: added.
+- `(*ResponseStreamEvent).MergeResponseCancelledEvent`: added.
+- `(*ResponseStreamEvent).MergeResponseIncompleteEvent`: added.
+- `(*ResponseStreamEvent).MergeResponseSandboxCreatedEvent`: added.
+- `(*ResponseStreamEvent).MergeResponseSandboxResultsEvent`: added.
+- `CreateBatchRequestEndpointV1decisions`: added.
+- `EmbeddingsV1EmbeddingsPostResponse.GetJSON400`: added.
+- `EmbeddingsV1EmbeddingsPostResponse.GetJSON401`: added.
+- `EmbeddingsV1EmbeddingsPostResponse.GetJSON429`: added.
+- `EmbeddingsV1EmbeddingsPostResponse.JSON400`: added.
+- `EmbeddingsV1EmbeddingsPostResponse.JSON401`: added.
+- `EmbeddingsV1EmbeddingsPostResponse.JSON429`: added.
+- `EventTypeResponseCancelled`: added.
+- `EventTypeResponseIncomplete`: added.
+
 ## v0.8.5, 2026-12-15
 
 - Added the type `FileSearchTool` with the type `FileSearchToolType` and the constant `FileSearchToolTypeFileSearch`. It lets a request search files. Related types are `FileSearchNamespace`, `FileSearchNamespaceObject`, `FileSearchNamespace0`, `FileSearchRankingOptions`, `FileSearchHybridSearch` and `FileSearchPermission` (`FileSearchPermissionRead`, `FileSearchPermissionReadWrite`).

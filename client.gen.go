@@ -823,12 +823,15 @@ func (e CreateBatchRequestCompletionWindow) Valid() bool {
 
 // Defines values for CreateBatchRequestEndpoint.
 const (
+	CreateBatchRequestEndpointV1decisions CreateBatchRequestEndpoint = "/v1/decisions"
 	CreateBatchRequestEndpointV1responses CreateBatchRequestEndpoint = "/v1/responses"
 )
 
 // Valid indicates whether the value is a known member of the CreateBatchRequestEndpoint enum.
 func (e CreateBatchRequestEndpoint) Valid() bool {
 	switch e {
+	case CreateBatchRequestEndpointV1decisions:
+		return true
 	case CreateBatchRequestEndpointV1responses:
 		return true
 	default:
@@ -1018,10 +1021,12 @@ func (e EmbeddingsUsageCostCurrency) Valid() bool {
 
 // Defines values for EventType.
 const (
+	EventTypeResponseCancelled                   EventType = "response.cancelled"
 	EventTypeResponseCompleted                   EventType = "response.completed"
 	EventTypeResponseCreated                     EventType = "response.created"
 	EventTypeResponseFailed                      EventType = "response.failed"
 	EventTypeResponseInProgress                  EventType = "response.in_progress"
+	EventTypeResponseIncomplete                  EventType = "response.incomplete"
 	EventTypeResponseOutputItemAdded             EventType = "response.output_item.added"
 	EventTypeResponseOutputItemDone              EventType = "response.output_item.done"
 	EventTypeResponseOutputTextDelta             EventType = "response.output_text.delta"
@@ -1032,13 +1037,15 @@ const (
 	EventTypeResponseReasoningImageSearchResults EventType = "response.reasoning.image_search_results"
 	EventTypeResponseReasoningSearchQueries      EventType = "response.reasoning.search_queries"
 	EventTypeResponseReasoningSearchResults      EventType = "response.reasoning.search_results"
-	EventTypeResponseReasoningStarted            EventType = "response.reasoning.started"
-	EventTypeResponseReasoningStopped            EventType = "response.reasoning.stopped"
+	EventTypeResponseSandboxCreated              EventType = "response.sandbox.created"
+	EventTypeResponseSandboxResults              EventType = "response.sandbox.results"
 )
 
 // Valid indicates whether the value is a known member of the EventType enum.
 func (e EventType) Valid() bool {
 	switch e {
+	case EventTypeResponseCancelled:
+		return true
 	case EventTypeResponseCompleted:
 		return true
 	case EventTypeResponseCreated:
@@ -1046,6 +1053,8 @@ func (e EventType) Valid() bool {
 	case EventTypeResponseFailed:
 		return true
 	case EventTypeResponseInProgress:
+		return true
+	case EventTypeResponseIncomplete:
 		return true
 	case EventTypeResponseOutputItemAdded:
 		return true
@@ -1067,9 +1076,9 @@ func (e EventType) Valid() bool {
 		return true
 	case EventTypeResponseReasoningSearchResults:
 		return true
-	case EventTypeResponseReasoningStarted:
+	case EventTypeResponseSandboxCreated:
 		return true
-	case EventTypeResponseReasoningStopped:
+	case EventTypeResponseSandboxResults:
 		return true
 	default:
 		return false
@@ -1640,6 +1649,21 @@ const (
 func (e ModelObject) Valid() bool {
 	switch e {
 	case ModelObjectModel:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ModelPricingUnit.
+const (
+	ModelPricingUnitUsdPer1mTokens ModelPricingUnit = "usd_per_1m_tokens"
+)
+
+// Valid indicates whether the value is a known member of the ModelPricingUnit enum.
+func (e ModelPricingUnit) Valid() bool {
+	switch e {
+	case ModelPricingUnitUsdPer1mTokens:
 		return true
 	default:
 		return false
@@ -5366,6 +5390,48 @@ func (e ResponseIncludable) Valid() bool {
 	}
 }
 
+// Defines values for ResponseSandboxResultsEventLanguage.
+const (
+	ResponseSandboxResultsEventLanguageBash   ResponseSandboxResultsEventLanguage = "bash"
+	ResponseSandboxResultsEventLanguagePython ResponseSandboxResultsEventLanguage = "python"
+)
+
+// Valid indicates whether the value is a known member of the ResponseSandboxResultsEventLanguage enum.
+func (e ResponseSandboxResultsEventLanguage) Valid() bool {
+	switch e {
+	case ResponseSandboxResultsEventLanguageBash:
+		return true
+	case ResponseSandboxResultsEventLanguagePython:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponseSandboxResultsEventStatus.
+const (
+	ResponseSandboxResultsEventStatusCompleted  ResponseSandboxResultsEventStatus = "completed"
+	ResponseSandboxResultsEventStatusFailed     ResponseSandboxResultsEventStatus = "failed"
+	ResponseSandboxResultsEventStatusInProgress ResponseSandboxResultsEventStatus = "in_progress"
+	ResponseSandboxResultsEventStatusTimedOut   ResponseSandboxResultsEventStatus = "timed_out"
+)
+
+// Valid indicates whether the value is a known member of the ResponseSandboxResultsEventStatus enum.
+func (e ResponseSandboxResultsEventStatus) Valid() bool {
+	switch e {
+	case ResponseSandboxResultsEventStatusCompleted:
+		return true
+	case ResponseSandboxResultsEventStatusFailed:
+		return true
+	case ResponseSandboxResultsEventStatusInProgress:
+		return true
+	case ResponseSandboxResultsEventStatusTimedOut:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ResponsesObjectType.
 const (
 	ResponsesObjectTypeResponse ResponsesObjectType = "response"
@@ -5405,6 +5471,30 @@ const (
 func (e SandboxReadFileOutputItemType) Valid() bool {
 	switch e {
 	case SandboxReadFileOutputItemTypeSandboxReadFile:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SandboxResultStatus.
+const (
+	SandboxResultStatusCompleted  SandboxResultStatus = "completed"
+	SandboxResultStatusFailed     SandboxResultStatus = "failed"
+	SandboxResultStatusInProgress SandboxResultStatus = "in_progress"
+	SandboxResultStatusTimedOut   SandboxResultStatus = "timed_out"
+)
+
+// Valid indicates whether the value is a known member of the SandboxResultStatus enum.
+func (e SandboxResultStatus) Valid() bool {
+	switch e {
+	case SandboxResultStatusCompleted:
+		return true
+	case SandboxResultStatusFailed:
+		return true
+	case SandboxResultStatusInProgress:
+		return true
+	case SandboxResultStatusTimedOut:
 		return true
 	default:
 		return false
@@ -7255,13 +7345,13 @@ type DecisionsRequest struct {
 	// Mode Set to `web_grounding` to search the web before the model answers. For a URL-only state, the API first fetches the page and replaces the URL with its text. It then runs one Fast Search per question, up to 100 questions, and adds the top results to `state`. The response lists search evidence in `search_results` and fetched page text in `fetched_results`. If no search returns a result, the model answers from `state`, including any fetched text. Each search costs $0.001 and each successful URL fetch costs $0.0005; fetched text and search evidence count as input tokens. Any other mode value, including an empty string or `null`, returns `400`. See [Web grounding](/docs/decisions/decisions#web-grounding).
 	Mode *DecisionsRequestMode `json:"mode,omitempty"`
 
-	// Model The decision model: `pplx-decider-v1.3` (27B, $0.02 per million input tokens), `pplx-decider-flash-v1.3` (4B, $0.01 per million input tokens), `pplx-decider-v1.2` (27B, $0.02 per million input tokens) or `pplx-decider-flash-v1.2` (4B, $0.01 per million input tokens). The aliases `pplx-decider-latest` and `perplexity/pplx-decider-latest` select `pplx-decider-v1.3`, and `pplx-decider-flash-latest` and `perplexity/pplx-decider-flash-latest` select `pplx-decider-flash-v1.3`; an alias can move to a newer model over time. `pplx-decider-v1-27b` (27B, $0.02 per million input tokens) remains accepted, and `pplx-decider-v1.1-27b` is an alias of it. Only the v1.3 models, by name or through the `-latest` aliases, serve `locate` questions. A missing or unknown model returns `400`.
+	// Model The decision model: `pplx-decider-v1.3` (27B, $0.02 per million input tokens), `pplx-decider-flash-v1.3` (4B, $0.01 per million input tokens), `pplx-decider-v1.2` (27B, $0.02 per million input tokens) or `pplx-decider-flash-v1.2` (4B, $0.01 per million input tokens). The aliases `pplx-decider-latest` and `perplexity/pplx-decider-latest` select `pplx-decider-v1.3`, and `pplx-decider-flash-latest` and `perplexity/pplx-decider-flash-latest` select `pplx-decider-flash-v1.3`; an alias can move to a newer model over time. `pplx-decider-v1-27b` (27B, $0.02 per million input tokens) remains accepted, and `pplx-decider-v1.1-27b` is an alias of it. `guardian-1-decider` ($0.02 per million input tokens) is Guardian 1 Decider, a decision model for cybersecurity; the alias `guardian-decider-latest` selects it, and `perplexity/guardian-1-decider` and `perplexity/guardian-decider-latest` are also accepted. Only the v1.3 models, by name or through the `-latest` aliases, serve `locate` questions. A missing or unknown model returns `400`.
 	Model string `json:"model"`
 
 	// Questions Questions keyed by a non-empty name you choose. The response uses the same names. At least one question. With `mode` `web_grounding`, at most 100; more returns `400` with `param` `questions`.
 	Questions map[string]Question `json:"questions"`
 
-	// State The content every question in the request refers to: a string, an object, or an array. Images can appear anywhere in `state` as OpenAI-style `image_url` parts with base64 PNG, JPEG, or WebP data URLs and are read in place. Up to 8 images per question. With `mode: "web_grounding"`, a single page URL is fetched and replaced with its text before web search.
+	// State The content every question in the request refers to: a string, an object, or an array. Images can appear anywhere in `state` as OpenAI-style `image_url` parts with base64 PNG, JPEG, or WebP data URLs and are read in place. `pplx-decider-v1.3`, `pplx-decider-v1.2`, and `guardian-1-decider` accept up to 8 images per request, and a request with more images returns HTTP 400. The Flash models accept more than 8 images. With `mode: "web_grounding"`, a single page URL is fetched and replaced with its text before web search.
 	State DecisionsRequest_State `json:"state"`
 }
 
@@ -7277,7 +7367,7 @@ type DecisionsRequestState1 map[string]interface{}
 // DecisionsRequestState2 defines model for DecisionsRequest.State.2.
 type DecisionsRequestState2 = []interface{}
 
-// DecisionsRequest_State The content every question in the request refers to: a string, an object, or an array. Images can appear anywhere in `state` as OpenAI-style `image_url` parts with base64 PNG, JPEG, or WebP data URLs and are read in place. Up to 8 images per question. With `mode: "web_grounding"`, a single page URL is fetched and replaced with its text before web search.
+// DecisionsRequest_State The content every question in the request refers to: a string, an object, or an array. Images can appear anywhere in `state` as OpenAI-style `image_url` parts with base64 PNG, JPEG, or WebP data URLs and are read in place. `pplx-decider-v1.3`, `pplx-decider-v1.2`, and `guardian-1-decider` accept up to 8 images per request, and a request with more images returns HTTP 400. The Flash models accept more than 8 images. With `mode: "web_grounding"`, a single page URL is fetched and replaced with its text before web search.
 type DecisionsRequest_State struct {
 	union json.RawMessage
 }
@@ -7473,6 +7563,8 @@ type EventType string
 // FetchUrlQueriesEvent URL fetch queries event (type: "response.reasoning.fetch_url_queries").
 // Contains URLs being fetched.
 type FetchUrlQueriesEvent struct {
+	CallId string `json:"call_id"`
+
 	// SequenceNumber Monotonically increasing sequence number for event ordering
 	SequenceNumber int64   `json:"sequence_number"`
 	Thought        *string `json:"thought,omitempty"`
@@ -7485,6 +7577,7 @@ type FetchUrlQueriesEvent struct {
 // FetchUrlResultsEvent URL fetch results event (type: "response.reasoning.fetch_url_results").
 // Contains fetched URL contents.
 type FetchUrlResultsEvent struct {
+	CallId   string       `json:"call_id"`
 	Contents []UrlContent `json:"contents"`
 
 	// SequenceNumber Monotonically increasing sequence number for event ordering
@@ -7852,8 +7945,8 @@ type FunctionTool struct {
 	// AllowedCallers How the model can call the tool. `direct` lets the model call the tool directly. `programmatic` lets a Code Mode program call the tool, and the request must also have the `programmatic_tool_calling` tool. When omitted, the model calls the tool directly.
 	AllowedCallers *AllowedToolCallers `json:"allowed_callers,omitempty"`
 
-	// Description A description of what the function does
-	Description *string `json:"description,omitempty"`
+	// Description A description of what the function does. A request that omits it, or sends an empty string or only spaces, returns HTTP 400 with the message `validation failed: tools[N]: function tool description is required`. `N` is the zero-based position of the tool in `tools`.
+	Description string `json:"description"`
 
 	// Name The name of the function
 	Name string `json:"name"`
@@ -7953,6 +8046,12 @@ type ImageSearchTool struct {
 
 // ImageSearchToolType defines model for ImageSearchTool.Type.
 type ImageSearchToolType string
+
+// IncompleteDetails Details about why a response stopped before it was complete.
+type IncompleteDetails struct {
+	// Reason The reason, for example `max_output_tokens` or `cancelled`.
+	Reason string `json:"reason"`
+}
 
 // InlineSkill defines model for InlineSkill.
 type InlineSkill struct {
@@ -8347,12 +8446,36 @@ type Model struct {
 	// Object The object type, which is always `model`.
 	Object ModelObject `json:"object"`
 
-	// OwnedBy The provider that owns the model (e.g. `openai`, `anthropic`, `google`, `perplexity`, `xai`, `z-ai`, `moonshotai`, `nvidia`).
+	// OwnedBy The provider prefix of the model ID (e.g. `openai`, `anthropic`, `google`, `perplexity`, `xai`).
 	OwnedBy string `json:"owned_by"`
+
+	// Pricing Base token prices for the model, in USD per 1 million tokens.
+	Pricing ModelPricing `json:"pricing"`
 }
 
 // ModelObject The object type, which is always `model`.
 type ModelObject string
+
+// ModelPricing Base token prices for the model, in USD per 1 million tokens.
+type ModelPricing struct {
+	// CacheRead Price of input tokens read from the cache.
+	CacheRead *float64 `json:"cache_read,omitempty"`
+
+	// CacheWrite Price of tokens written to the cache. Returned only for models that have a cache write price.
+	CacheWrite *float64 `json:"cache_write,omitempty"`
+
+	// Input Price of input tokens.
+	Input float64 `json:"input"`
+
+	// Output Price of output tokens.
+	Output float64 `json:"output"`
+
+	// Unit The price unit, which is always `usd_per_1m_tokens`.
+	Unit ModelPricingUnit `json:"unit"`
+}
+
+// ModelPricingUnit The price unit, which is always `usd_per_1m_tokens`.
+type ModelPricingUnit string
 
 // Monitor Fields that do not apply are omitted, never null: `webhook`,
 // `pause_reason`, `current_run_id`, `next_run_at` and `last_run`.
@@ -9646,7 +9769,7 @@ type OrchestratorChatCompletionUsage struct {
 
 // OrchestratorChatCreateChatCompletionRequest defines model for OrchestratorChatCreateChatCompletionRequest.
 type OrchestratorChatCreateChatCompletionRequest struct {
-	// MaxCompletionTokens Upper bound on generated tokens for this request, including reasoning tokens. Some Anthropic models with reasoning can report more completion tokens than this value.
+	// MaxCompletionTokens Upper bound on generated tokens for this request, including reasoning tokens. Some Anthropic models with reasoning can report more completion tokens than this value. When you omit this field and `max_tokens`, `perplexity/` models default to 32,000 and `anthropic/` models default to 64,000.
 	MaxCompletionTokens *int `json:"max_completion_tokens,omitempty"`
 
 	// MaxTokens Legacy alias of `max_completion_tokens`.
@@ -12557,28 +12680,6 @@ type ReasoningConfig struct {
 // ReasoningConfigEffort How much effort the model should spend on reasoning
 type ReasoningConfigEffort string
 
-// ReasoningStartedEvent Reasoning started event (type: "response.reasoning.started").
-// Signals the model has started reasoning/searching.
-type ReasoningStartedEvent struct {
-	// SequenceNumber Monotonically increasing sequence number for event ordering
-	SequenceNumber int64   `json:"sequence_number"`
-	Thought        *string `json:"thought,omitempty"`
-
-	// Type SSE event type discriminator
-	Type EventType `json:"type"`
-}
-
-// ReasoningStoppedEvent Reasoning stopped event (type: "response.reasoning.stopped").
-// Signals the model has finished reasoning/searching.
-type ReasoningStoppedEvent struct {
-	// SequenceNumber Monotonically increasing sequence number for event ordering
-	SequenceNumber int64   `json:"sequence_number"`
-	Thought        *string `json:"thought,omitempty"`
-
-	// Type SSE event type discriminator
-	Type EventType `json:"type"`
-}
-
 // RequireApproval Approval policy for an MCP server or connector. A call matching `always` requires approval; otherwise a call matching `never` runs automatically; otherwise approval is required. Omitted or null behaves like `"never"`.
 type RequireApproval struct {
 	union json.RawMessage
@@ -12586,6 +12687,19 @@ type RequireApproval struct {
 
 // RequireApproval0 defines model for RequireApproval.0.
 type RequireApproval0 string
+
+// ResponseCancelledEvent Response cancelled event (type: "response.cancelled").
+// The last event of the stream when you cancel the response with `POST /v1/agent/{id}/cancel`. The `code`, `message`, and `type` of `error` are `cancelled`.
+type ResponseCancelledEvent struct {
+	// Error Error information returned when a request fails
+	Error ErrorInfo `json:"error"`
+
+	// SequenceNumber Monotonically increasing sequence number for event ordering
+	SequenceNumber int64 `json:"sequence_number"`
+
+	// Type SSE event type discriminator
+	Type EventType `json:"type"`
+}
 
 // ResponseCompletedEvent Response event
 // Contains the full or partial response object.
@@ -12700,23 +12814,88 @@ type ResponseInProgressEvent struct {
 // ResponseIncludable Extra output data to include in the response. `file_search_call.results` adds `results`, and metadata `answers`, to each `file_search_call` output item; without it those fields are left out.
 type ResponseIncludable string
 
+// ResponseIncompleteEvent Response incomplete event (type: "response.incomplete").
+// The last event of the stream when the response stops before it is complete. The response has `status: "incomplete"`. When the response reaches `max_output_tokens`, `incomplete_details.reason` is `max_output_tokens`.
+type ResponseIncompleteEvent struct {
+	// Response Non-streaming response returned when stream is false
+	Response ResponsesResponse `json:"response"`
+
+	// SequenceNumber Monotonically increasing sequence number for event ordering
+	SequenceNumber int64 `json:"sequence_number"`
+
+	// Type SSE event type discriminator
+	Type EventType `json:"type"`
+}
+
+// ResponseSandboxCreatedEvent Sandbox created event (type: "response.sandbox.created").
+// Sent when the sandbox for the response is ready.
+type ResponseSandboxCreatedEvent struct {
+	// ContainerId Identifier of the sandbox container.
+	ContainerId string `json:"container_id"`
+
+	// Domain Host name of the sandbox service.
+	Domain string `json:"domain"`
+
+	// SequenceNumber Monotonically increasing sequence number for event ordering
+	SequenceNumber int64 `json:"sequence_number"`
+
+	// Type SSE event type discriminator
+	Type EventType `json:"type"`
+}
+
+// ResponseSandboxResultsEvent Sandbox results event (type: "response.sandbox.results").
+// Sent one time for each sandbox call.
+type ResponseSandboxResultsEvent struct {
+	// CallId Identifier of the tool call that ran the code.
+	CallId string `json:"call_id"`
+
+	// Code The code that the sandbox ran.
+	Code string `json:"code"`
+
+	// ContainerId Identifier of the sandbox container.
+	ContainerId *string `json:"container_id,omitempty"`
+
+	// Language Language of the code.
+	Language ResponseSandboxResultsEventLanguage `json:"language"`
+
+	// Results Results of the sandbox call.
+	Results []SandboxResult `json:"results"`
+
+	// SequenceNumber Monotonically increasing sequence number for event ordering
+	SequenceNumber int64 `json:"sequence_number"`
+
+	// Status Status of the sandbox call.
+	Status ResponseSandboxResultsEventStatus `json:"status"`
+
+	// Type SSE event type discriminator
+	Type EventType `json:"type"`
+}
+
+// ResponseSandboxResultsEventLanguage Language of the code.
+type ResponseSandboxResultsEventLanguage string
+
+// ResponseSandboxResultsEventStatus Status of the sandbox call.
+type ResponseSandboxResultsEventStatus string
+
 // ResponseStreamEvent SSE stream event. Discriminate by the `type` field:
 // - `response.created`: Initial response object
 // - `response.in_progress`: Response processing started
 // - `response.completed`: Final response with output
 // - `response.failed`: Error occurred
+// - `response.incomplete`: Response stopped before it was complete
+// - `response.cancelled`: Response was cancelled
 // - `response.output_item.added`: New output item started
 // - `response.output_item.done`: Output item completed
 // - `response.output_text.delta`: Streaming text delta
 // - `response.output_text.done`: Final text content
-// - `response.reasoning.started`: Reasoning phase started
 // - `response.reasoning.search_queries`: Search queries issued
 // - `response.reasoning.search_results`: Search results received
 // - `response.reasoning.image_search_queries`: Image queries issued
 // - `response.reasoning.image_search_results`: Image results received
 // - `response.reasoning.fetch_url_queries`: URL fetch queries issued
 // - `response.reasoning.fetch_url_results`: URL fetch results received
-// - `response.reasoning.stopped`: Reasoning phase complete
+// - `response.sandbox.created`: Sandbox ready
+// - `response.sandbox.results`: Result of a sandbox call
 type ResponseStreamEvent struct {
 	union json.RawMessage
 }
@@ -12856,6 +13035,9 @@ type ResponsesResponse struct {
 	// Id Unique identifier for the response
 	Id string `json:"id"`
 
+	// IncompleteDetails Details about why the response stopped before it was complete. Set when `status` is `incomplete` or `cancelled`. `null` when `status` is `in_progress` or `completed`.
+	IncompleteDetails *IncompleteDetails `json:"incomplete_details,omitempty"`
+
 	// Model Model used for generation
 	Model string `json:"model"`
 
@@ -12924,6 +13106,27 @@ type SandboxReadFileOutputItem struct {
 
 // SandboxReadFileOutputItemType defines model for SandboxReadFileOutputItem.Type.
 type SandboxReadFileOutputItemType string
+
+// SandboxResult One sandbox result. `status` shows if the sandbox run completed, failed, or timed out. `exit_code` is the exit code of the program, so a result with `status: completed` can have a non-zero `exit_code`.
+type SandboxResult struct {
+	// DurationMs Duration of the run, in milliseconds.
+	DurationMs int64 `json:"duration_ms"`
+
+	// ExitCode Exit code of the program.
+	ExitCode int32 `json:"exit_code"`
+
+	// Status Status of the sandbox run.
+	Status SandboxResultStatus `json:"status"`
+
+	// Stderr Standard error of the program.
+	Stderr string `json:"stderr"`
+
+	// Stdout Standard output of the program.
+	Stdout string `json:"stdout"`
+}
+
+// SandboxResultStatus Status of the sandbox run.
+type SandboxResultStatus string
 
 // SandboxResultsOutputItem Result of a sandbox tool invocation. Contains the executed code and its output.
 type SandboxResultsOutputItem struct {
@@ -13071,6 +13274,7 @@ type SearchDomainFilter struct {
 // SearchQueriesEvent Search queries event (type: "response.reasoning.search_queries").
 // Contains search queries being executed.
 type SearchQueriesEvent struct {
+	CallId  string   `json:"call_id"`
 	Queries []string `json:"queries"`
 
 	// SequenceNumber Monotonically increasing sequence number for event ordering
@@ -13111,6 +13315,7 @@ type SearchResult struct {
 // SearchResultsEvent Search results event (type: "response.reasoning.search_results").
 // Contains search results returned.
 type SearchResultsEvent struct {
+	CallId  string         `json:"call_id"`
 	Results []SearchResult `json:"results"`
 
 	// SequenceNumber Monotonically increasing sequence number for event ordering
@@ -13379,7 +13584,7 @@ type UrlContent struct {
 	Url string `json:"url"`
 }
 
-// Usage Token counts for the request and, with `mode: "web_grounding"`, billable grounding operations. Input tokens are billed per million at the rate of the selected model: $0.02 for `pplx-decider-v1.3` and `pplx-decider-v1.2`, and $0.01 for `pplx-decider-flash-v1.3` and `pplx-decider-flash-v1.2`. Output tokens are free.
+// Usage Token counts for the request and, with `mode: "web_grounding"`, billable grounding operations. Input tokens are billed per million at the rate of the selected model: $0.02 for `pplx-decider-v1.3`, `pplx-decider-v1.2`, and `guardian-1-decider`, and $0.01 for `pplx-decider-flash-v1.3` and `pplx-decider-flash-v1.2`. Output tokens are free.
 type Usage struct {
 	// InputTokens Input tokens processed for the request.
 	InputTokens int `json:"input_tokens"`
@@ -26877,6 +27082,74 @@ func (t *ResponseStreamEvent) MergeResponseFailedEvent(v ResponseFailedEvent) er
 	return err
 }
 
+// AsResponseIncompleteEvent returns the union data inside the ResponseStreamEvent as a ResponseIncompleteEvent
+func (t ResponseStreamEvent) AsResponseIncompleteEvent() (ResponseIncompleteEvent, error) {
+	var body ResponseIncompleteEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponseIncompleteEvent overwrites any union data inside the ResponseStreamEvent as the provided ResponseIncompleteEvent
+func (t *ResponseStreamEvent) FromResponseIncompleteEvent(v ResponseIncompleteEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"response.incomplete"}`))
+	t.union = b
+	return err
+}
+
+// MergeResponseIncompleteEvent performs a merge with any union data inside the ResponseStreamEvent, using the provided ResponseIncompleteEvent
+func (t *ResponseStreamEvent) MergeResponseIncompleteEvent(v ResponseIncompleteEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"response.incomplete"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponseCancelledEvent returns the union data inside the ResponseStreamEvent as a ResponseCancelledEvent
+func (t ResponseStreamEvent) AsResponseCancelledEvent() (ResponseCancelledEvent, error) {
+	var body ResponseCancelledEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponseCancelledEvent overwrites any union data inside the ResponseStreamEvent as the provided ResponseCancelledEvent
+func (t *ResponseStreamEvent) FromResponseCancelledEvent(v ResponseCancelledEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"response.cancelled"}`))
+	t.union = b
+	return err
+}
+
+// MergeResponseCancelledEvent performs a merge with any union data inside the ResponseStreamEvent, using the provided ResponseCancelledEvent
+func (t *ResponseStreamEvent) MergeResponseCancelledEvent(v ResponseCancelledEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"response.cancelled"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsOutputItemAddedEvent returns the union data inside the ResponseStreamEvent as a OutputItemAddedEvent
 func (t ResponseStreamEvent) AsOutputItemAddedEvent() (OutputItemAddedEvent, error) {
 	var body OutputItemAddedEvent
@@ -27004,40 +27277,6 @@ func (t *ResponseStreamEvent) MergeTextDoneEvent(v TextDoneEvent) error {
 		return err
 	}
 	b, err = runtime.JSONMerge(b, []byte(`{"type":"response.output_text.done"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsReasoningStartedEvent returns the union data inside the ResponseStreamEvent as a ReasoningStartedEvent
-func (t ResponseStreamEvent) AsReasoningStartedEvent() (ReasoningStartedEvent, error) {
-	var body ReasoningStartedEvent
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromReasoningStartedEvent overwrites any union data inside the ResponseStreamEvent as the provided ReasoningStartedEvent
-func (t *ResponseStreamEvent) FromReasoningStartedEvent(v ReasoningStartedEvent) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"response.reasoning.started"}`))
-	t.union = b
-	return err
-}
-
-// MergeReasoningStartedEvent performs a merge with any union data inside the ResponseStreamEvent, using the provided ReasoningStartedEvent
-func (t *ResponseStreamEvent) MergeReasoningStartedEvent(v ReasoningStartedEvent) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"response.reasoning.started"}`))
 	if err != nil {
 		return err
 	}
@@ -27251,31 +27490,65 @@ func (t *ResponseStreamEvent) MergeFetchUrlResultsEvent(v FetchUrlResultsEvent) 
 	return err
 }
 
-// AsReasoningStoppedEvent returns the union data inside the ResponseStreamEvent as a ReasoningStoppedEvent
-func (t ResponseStreamEvent) AsReasoningStoppedEvent() (ReasoningStoppedEvent, error) {
-	var body ReasoningStoppedEvent
+// AsResponseSandboxCreatedEvent returns the union data inside the ResponseStreamEvent as a ResponseSandboxCreatedEvent
+func (t ResponseStreamEvent) AsResponseSandboxCreatedEvent() (ResponseSandboxCreatedEvent, error) {
+	var body ResponseSandboxCreatedEvent
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromReasoningStoppedEvent overwrites any union data inside the ResponseStreamEvent as the provided ReasoningStoppedEvent
-func (t *ResponseStreamEvent) FromReasoningStoppedEvent(v ReasoningStoppedEvent) error {
+// FromResponseSandboxCreatedEvent overwrites any union data inside the ResponseStreamEvent as the provided ResponseSandboxCreatedEvent
+func (t *ResponseStreamEvent) FromResponseSandboxCreatedEvent(v ResponseSandboxCreatedEvent) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
 	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"response.reasoning.stopped"}`))
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"response.sandbox.created"}`))
 	t.union = b
 	return err
 }
 
-// MergeReasoningStoppedEvent performs a merge with any union data inside the ResponseStreamEvent, using the provided ReasoningStoppedEvent
-func (t *ResponseStreamEvent) MergeReasoningStoppedEvent(v ReasoningStoppedEvent) error {
+// MergeResponseSandboxCreatedEvent performs a merge with any union data inside the ResponseStreamEvent, using the provided ResponseSandboxCreatedEvent
+func (t *ResponseStreamEvent) MergeResponseSandboxCreatedEvent(v ResponseSandboxCreatedEvent) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
 	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"response.reasoning.stopped"}`))
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"response.sandbox.created"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponseSandboxResultsEvent returns the union data inside the ResponseStreamEvent as a ResponseSandboxResultsEvent
+func (t ResponseStreamEvent) AsResponseSandboxResultsEvent() (ResponseSandboxResultsEvent, error) {
+	var body ResponseSandboxResultsEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponseSandboxResultsEvent overwrites any union data inside the ResponseStreamEvent as the provided ResponseSandboxResultsEvent
+func (t *ResponseStreamEvent) FromResponseSandboxResultsEvent(v ResponseSandboxResultsEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"response.sandbox.results"}`))
+	t.union = b
+	return err
+}
+
+// MergeResponseSandboxResultsEvent performs a merge with any union data inside the ResponseStreamEvent, using the provided ResponseSandboxResultsEvent
+func (t *ResponseStreamEvent) MergeResponseSandboxResultsEvent(v ResponseSandboxResultsEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"response.sandbox.results"}`))
 	if err != nil {
 		return err
 	}
@@ -27299,6 +27572,8 @@ func (t ResponseStreamEvent) ValueByDiscriminator() (interface{}, error) {
 		return nil, err
 	}
 	switch discriminator {
+	case "response.cancelled":
+		return t.AsResponseCancelledEvent()
 	case "response.completed":
 		return t.AsResponseCompletedEvent()
 	case "response.created":
@@ -27307,6 +27582,8 @@ func (t ResponseStreamEvent) ValueByDiscriminator() (interface{}, error) {
 		return t.AsResponseFailedEvent()
 	case "response.in_progress":
 		return t.AsResponseInProgressEvent()
+	case "response.incomplete":
+		return t.AsResponseIncompleteEvent()
 	case "response.output_item.added":
 		return t.AsOutputItemAddedEvent()
 	case "response.output_item.done":
@@ -27327,10 +27604,10 @@ func (t ResponseStreamEvent) ValueByDiscriminator() (interface{}, error) {
 		return t.AsSearchQueriesEvent()
 	case "response.reasoning.search_results":
 		return t.AsSearchResultsEvent()
-	case "response.reasoning.started":
-		return t.AsReasoningStartedEvent()
-	case "response.reasoning.stopped":
-		return t.AsReasoningStoppedEvent()
+	case "response.sandbox.created":
+		return t.AsResponseSandboxCreatedEvent()
+	case "response.sandbox.results":
+		return t.AsResponseSandboxResultsEvent()
 	default:
 		return nil, errors.New("unknown discriminator value: " + discriminator)
 	}
@@ -34819,8 +35096,12 @@ type EmbeddingsV1EmbeddingsPostResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *EmbeddingsResponse
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ApiError
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ApiError
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ApiError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -34828,9 +35109,19 @@ func (r EmbeddingsV1EmbeddingsPostResponse) GetJSON200() *EmbeddingsResponse {
 	return r.JSON200
 }
 
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r EmbeddingsV1EmbeddingsPostResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EmbeddingsV1EmbeddingsPostResponse) GetJSON400() *ApiError {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EmbeddingsV1EmbeddingsPostResponse) GetJSON401() *ApiError {
+	return r.JSON401
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r EmbeddingsV1EmbeddingsPostResponse) GetJSON429() *ApiError {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -39131,12 +39422,26 @@ func ParseEmbeddingsV1EmbeddingsPostResponse(rsp *http.Response) (*EmbeddingsV1E
 		}
 		response.JSON200 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSON422 = &dest
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
 
 	}
 
