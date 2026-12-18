@@ -2,6 +2,19 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.9.0, 2026-12-18
+
+- Breaking: `ClientInterface` and `ClientWithResponsesInterface` gained methods, so custom implementations must add them: `CancelAgentChild`, `RetrieveAgentChild`, `CancelAgentChildWithResponse`, `RetrieveAgentChildWithResponse`.
+- Breaking: removed the type `OrchestratorResponsesJsonSchemaResponseFormatParamStrict`, its constant `OrchestratorResponsesJsonSchemaResponseFormatParamStrictTrue` and its `Valid` method.
+- Breaking: changed `JSONSchemaFormat.Name` and `OrchestratorResponsesFunctionToolParam.Description` from `string` to `*string`.
+- Breaking: changed `OrchestratorChatChatCompletionStreamResponseDelta.Refusal` from `nullable.Nullable[string]` to `*string`, and `OrchestratorResponsesInputTokensDetails.CacheWriteTokens` from `*int` to `int`.
+- Breaking: changed these fields from `json.RawMessage` types to `interface{}` or `map[string]interface{}`: `OrchestratorMessagesCreateMessageRequest` (`Container`, `ContextManagement`, `Fallbacks`, `McpServers`), `OrchestratorMessagesTool` (`InputSchema`, `AllowedCallers`, `InputExamples`), `OrchestratorMessagesToolUseBlock.Input`, `OrchestratorMessagesOutputConfigFormat.Schema`, `OrchestratorMessagesOutputConfig.TaskBudget` and `Citations` on the document and search result blocks.
+- Added the operations `(*Client).RetrieveAgentChild` and `(*Client).CancelAgentChild`, with `RetrieveAgentChildWithResponse`, `CancelAgentChildWithResponse`, `NewRetrieveAgentChildRequest`, `NewCancelAgentChildRequest`, the parsers `ParseRetrieveAgentChildResponse` and `ParseCancelAgentChildResponse`, and the types `RetrieveAgentChildParams`, `RetrieveAgentChildResponse` and `CancelAgentChildResponse`.
+- Added multi-agent types: `MultiAgentConfig`, `ChildAgentConfig` and `PredefinedAgent`, each with reasoning effort and tools enums. Added the field `ResponsesRequest.MultiAgent`, the type `ResponseAgentSpawnedEvent` and the constant `EventTypeResponseAgentSpawned`, with `ResponseStreamEvent.AsResponseAgentSpawnedEvent`, `FromResponseAgentSpawnedEvent` and `MergeResponseAgentSpawnedEvent`.
+- Added the fields `MaxToolCalls`, `StreamOptions` and `User` to `OrchestratorResponsesCreateResponseBody`, and `User` to `OrchestratorResponsesResponseResource`. Added the types `OrchestratorResponsesStreamOptionsParam`, `OrchestratorResponsesAllowedToolsParam` and `OrchestratorResponsesJsonObjectResponseFormat`, with the matching `As`, `From` and `Merge` methods on `OrchestratorResponsesToolChoiceParam` and `OrchestratorResponsesTextFormatParam`.
+- Added the fields `ReasoningMode` and `Verbosity` to `OrchestratorChatCreateChatCompletionRequest`, and the type `OrchestratorChatVerbosity`.
+- Added the fields `Container`, `Diagnostics` and `StopDetails` to `OrchestratorMessagesMessage`, `InferenceGeo` to `OrchestratorMessagesUsage` and `RequestId` to `OrchestratorMessagesErrorResponse`, with the types `OrchestratorMessagesContainer` and `OrchestratorMessagesStopDetails`.
+
 ## v0.8.6, 2026-12-17
 
 - Regenerated the generated code (1 file changed, 396 insertions(+), 91 deletions(-)).

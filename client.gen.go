@@ -15,7 +15,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/oapi-codegen/nullable"
 	"github.com/oapi-codegen/runtime"
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
@@ -491,6 +490,63 @@ func (e ChatMessageRole) Valid() bool {
 	case ChatMessageRoleTool:
 		return true
 	case ChatMessageRoleUser:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ChildAgentConfigReasoningEffort.
+const (
+	ChildAgentConfigReasoningEffortHigh    ChildAgentConfigReasoningEffort = "high"
+	ChildAgentConfigReasoningEffortLow     ChildAgentConfigReasoningEffort = "low"
+	ChildAgentConfigReasoningEffortMax     ChildAgentConfigReasoningEffort = "max"
+	ChildAgentConfigReasoningEffortMedium  ChildAgentConfigReasoningEffort = "medium"
+	ChildAgentConfigReasoningEffortMinimal ChildAgentConfigReasoningEffort = "minimal"
+	ChildAgentConfigReasoningEffortNone    ChildAgentConfigReasoningEffort = "none"
+	ChildAgentConfigReasoningEffortXhigh   ChildAgentConfigReasoningEffort = "xhigh"
+)
+
+// Valid indicates whether the value is a known member of the ChildAgentConfigReasoningEffort enum.
+func (e ChildAgentConfigReasoningEffort) Valid() bool {
+	switch e {
+	case ChildAgentConfigReasoningEffortHigh:
+		return true
+	case ChildAgentConfigReasoningEffortLow:
+		return true
+	case ChildAgentConfigReasoningEffortMax:
+		return true
+	case ChildAgentConfigReasoningEffortMedium:
+		return true
+	case ChildAgentConfigReasoningEffortMinimal:
+		return true
+	case ChildAgentConfigReasoningEffortNone:
+		return true
+	case ChildAgentConfigReasoningEffortXhigh:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ChildAgentConfigTools.
+const (
+	ChildAgentConfigToolsFetchUrl      ChildAgentConfigTools = "fetch_url"
+	ChildAgentConfigToolsFinanceSearch ChildAgentConfigTools = "finance_search"
+	ChildAgentConfigToolsSandbox       ChildAgentConfigTools = "sandbox"
+	ChildAgentConfigToolsWebSearch     ChildAgentConfigTools = "web_search"
+)
+
+// Valid indicates whether the value is a known member of the ChildAgentConfigTools enum.
+func (e ChildAgentConfigTools) Valid() bool {
+	switch e {
+	case ChildAgentConfigToolsFetchUrl:
+		return true
+	case ChildAgentConfigToolsFinanceSearch:
+		return true
+	case ChildAgentConfigToolsSandbox:
+		return true
+	case ChildAgentConfigToolsWebSearch:
 		return true
 	default:
 		return false
@@ -1021,6 +1077,7 @@ func (e EmbeddingsUsageCostCurrency) Valid() bool {
 
 // Defines values for EventType.
 const (
+	EventTypeResponseAgentSpawned                EventType = "response.agent.spawned"
 	EventTypeResponseCancelled                   EventType = "response.cancelled"
 	EventTypeResponseCompleted                   EventType = "response.completed"
 	EventTypeResponseCreated                     EventType = "response.created"
@@ -1044,6 +1101,8 @@ const (
 // Valid indicates whether the value is a known member of the EventType enum.
 func (e EventType) Valid() bool {
 	switch e {
+	case EventTypeResponseAgentSpawned:
+		return true
 	case EventTypeResponseCancelled:
 		return true
 	case EventTypeResponseCompleted:
@@ -2300,6 +2359,63 @@ func (e MonitorWebhookTestError) Valid() bool {
 	case MonitorWebhookTestErrorTimeout:
 		return true
 	case MonitorWebhookTestErrorTlsCertificate:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MultiAgentConfigReasoningEffort.
+const (
+	MultiAgentConfigReasoningEffortHigh    MultiAgentConfigReasoningEffort = "high"
+	MultiAgentConfigReasoningEffortLow     MultiAgentConfigReasoningEffort = "low"
+	MultiAgentConfigReasoningEffortMax     MultiAgentConfigReasoningEffort = "max"
+	MultiAgentConfigReasoningEffortMedium  MultiAgentConfigReasoningEffort = "medium"
+	MultiAgentConfigReasoningEffortMinimal MultiAgentConfigReasoningEffort = "minimal"
+	MultiAgentConfigReasoningEffortNone    MultiAgentConfigReasoningEffort = "none"
+	MultiAgentConfigReasoningEffortXhigh   MultiAgentConfigReasoningEffort = "xhigh"
+)
+
+// Valid indicates whether the value is a known member of the MultiAgentConfigReasoningEffort enum.
+func (e MultiAgentConfigReasoningEffort) Valid() bool {
+	switch e {
+	case MultiAgentConfigReasoningEffortHigh:
+		return true
+	case MultiAgentConfigReasoningEffortLow:
+		return true
+	case MultiAgentConfigReasoningEffortMax:
+		return true
+	case MultiAgentConfigReasoningEffortMedium:
+		return true
+	case MultiAgentConfigReasoningEffortMinimal:
+		return true
+	case MultiAgentConfigReasoningEffortNone:
+		return true
+	case MultiAgentConfigReasoningEffortXhigh:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MultiAgentConfigTools.
+const (
+	MultiAgentConfigToolsFetchUrl      MultiAgentConfigTools = "fetch_url"
+	MultiAgentConfigToolsFinanceSearch MultiAgentConfigTools = "finance_search"
+	MultiAgentConfigToolsSandbox       MultiAgentConfigTools = "sandbox"
+	MultiAgentConfigToolsWebSearch     MultiAgentConfigTools = "web_search"
+)
+
+// Valid indicates whether the value is a known member of the MultiAgentConfigTools enum.
+func (e MultiAgentConfigTools) Valid() bool {
+	switch e {
+	case MultiAgentConfigToolsFetchUrl:
+		return true
+	case MultiAgentConfigToolsFinanceSearch:
+		return true
+	case MultiAgentConfigToolsSandbox:
+		return true
+	case MultiAgentConfigToolsWebSearch:
 		return true
 	default:
 		return false
@@ -3773,6 +3889,21 @@ func (e OrchestratorResponsesAllowedToolChoiceType) Valid() bool {
 	}
 }
 
+// Defines values for OrchestratorResponsesAllowedToolsParamType.
+const (
+	OrchestratorResponsesAllowedToolsParamTypeAllowedTools OrchestratorResponsesAllowedToolsParamType = "allowed_tools"
+)
+
+// Valid indicates whether the value is a known member of the OrchestratorResponsesAllowedToolsParamType enum.
+func (e OrchestratorResponsesAllowedToolsParamType) Valid() bool {
+	switch e {
+	case OrchestratorResponsesAllowedToolsParamTypeAllowedTools:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for OrchestratorResponsesAssistantMessageItemParamPhase.
 const (
 	OrchestratorResponsesAssistantMessageItemParamPhaseCommentary  OrchestratorResponsesAssistantMessageItemParamPhase = "commentary"
@@ -4199,15 +4330,15 @@ func (e OrchestratorResponsesInputVideoContentType) Valid() bool {
 	}
 }
 
-// Defines values for OrchestratorResponsesJsonSchemaResponseFormatParamStrict.
+// Defines values for OrchestratorResponsesJsonObjectResponseFormatType.
 const (
-	OrchestratorResponsesJsonSchemaResponseFormatParamStrictTrue OrchestratorResponsesJsonSchemaResponseFormatParamStrict = true
+	OrchestratorResponsesJsonObjectResponseFormatTypeJsonObject OrchestratorResponsesJsonObjectResponseFormatType = "json_object"
 )
 
-// Valid indicates whether the value is a known member of the OrchestratorResponsesJsonSchemaResponseFormatParamStrict enum.
-func (e OrchestratorResponsesJsonSchemaResponseFormatParamStrict) Valid() bool {
+// Valid indicates whether the value is a known member of the OrchestratorResponsesJsonObjectResponseFormatType enum.
+func (e OrchestratorResponsesJsonObjectResponseFormatType) Valid() bool {
 	switch e {
-	case OrchestratorResponsesJsonSchemaResponseFormatParamStrictTrue:
+	case OrchestratorResponsesJsonObjectResponseFormatTypeJsonObject:
 		return true
 	default:
 		return false
@@ -4369,11 +4500,13 @@ func (e OrchestratorResponsesReasoningBodyType) Valid() bool {
 
 // Defines values for OrchestratorResponsesReasoningEffortEnum.
 const (
-	OrchestratorResponsesReasoningEffortEnumHigh   OrchestratorResponsesReasoningEffortEnum = "high"
-	OrchestratorResponsesReasoningEffortEnumLow    OrchestratorResponsesReasoningEffortEnum = "low"
-	OrchestratorResponsesReasoningEffortEnumMedium OrchestratorResponsesReasoningEffortEnum = "medium"
-	OrchestratorResponsesReasoningEffortEnumNone   OrchestratorResponsesReasoningEffortEnum = "none"
-	OrchestratorResponsesReasoningEffortEnumXhigh  OrchestratorResponsesReasoningEffortEnum = "xhigh"
+	OrchestratorResponsesReasoningEffortEnumHigh    OrchestratorResponsesReasoningEffortEnum = "high"
+	OrchestratorResponsesReasoningEffortEnumLow     OrchestratorResponsesReasoningEffortEnum = "low"
+	OrchestratorResponsesReasoningEffortEnumMax     OrchestratorResponsesReasoningEffortEnum = "max"
+	OrchestratorResponsesReasoningEffortEnumMedium  OrchestratorResponsesReasoningEffortEnum = "medium"
+	OrchestratorResponsesReasoningEffortEnumMinimal OrchestratorResponsesReasoningEffortEnum = "minimal"
+	OrchestratorResponsesReasoningEffortEnumNone    OrchestratorResponsesReasoningEffortEnum = "none"
+	OrchestratorResponsesReasoningEffortEnumXhigh   OrchestratorResponsesReasoningEffortEnum = "xhigh"
 )
 
 // Valid indicates whether the value is a known member of the OrchestratorResponsesReasoningEffortEnum enum.
@@ -4383,7 +4516,11 @@ func (e OrchestratorResponsesReasoningEffortEnum) Valid() bool {
 		return true
 	case OrchestratorResponsesReasoningEffortEnumLow:
 		return true
+	case OrchestratorResponsesReasoningEffortEnumMax:
+		return true
 	case OrchestratorResponsesReasoningEffortEnumMedium:
+		return true
+	case OrchestratorResponsesReasoningEffortEnumMinimal:
 		return true
 	case OrchestratorResponsesReasoningEffortEnumNone:
 		return true
@@ -4884,6 +5021,7 @@ func (e OrchestratorResponsesResponseResourceObject) Valid() bool {
 const (
 	OrchestratorResponsesServiceTierEnumAuto     OrchestratorResponsesServiceTierEnum = "auto"
 	OrchestratorResponsesServiceTierEnumDefault  OrchestratorResponsesServiceTierEnum = "default"
+	OrchestratorResponsesServiceTierEnumFast     OrchestratorResponsesServiceTierEnum = "fast"
 	OrchestratorResponsesServiceTierEnumFlex     OrchestratorResponsesServiceTierEnum = "flex"
 	OrchestratorResponsesServiceTierEnumPriority OrchestratorResponsesServiceTierEnum = "priority"
 )
@@ -4894,6 +5032,8 @@ func (e OrchestratorResponsesServiceTierEnum) Valid() bool {
 	case OrchestratorResponsesServiceTierEnumAuto:
 		return true
 	case OrchestratorResponsesServiceTierEnumDefault:
+		return true
+	case OrchestratorResponsesServiceTierEnumFast:
 		return true
 	case OrchestratorResponsesServiceTierEnumFlex:
 		return true
@@ -5017,12 +5157,15 @@ func (e OrchestratorResponsesToolChoiceValueEnum) Valid() bool {
 
 // Defines values for OrchestratorResponsesTruncationEnum.
 const (
+	OrchestratorResponsesTruncationEnumAuto     OrchestratorResponsesTruncationEnum = "auto"
 	OrchestratorResponsesTruncationEnumDisabled OrchestratorResponsesTruncationEnum = "disabled"
 )
 
 // Valid indicates whether the value is a known member of the OrchestratorResponsesTruncationEnum enum.
 func (e OrchestratorResponsesTruncationEnum) Valid() bool {
 	switch e {
+	case OrchestratorResponsesTruncationEnumAuto:
+		return true
 	case OrchestratorResponsesTruncationEnumDisabled:
 		return true
 	default:
@@ -5150,6 +5293,63 @@ const (
 func (e PeopleSearchToolType) Valid() bool {
 	switch e {
 	case PeopleSearchToolTypePeopleSearch:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PredefinedAgentReasoningEffort.
+const (
+	PredefinedAgentReasoningEffortHigh    PredefinedAgentReasoningEffort = "high"
+	PredefinedAgentReasoningEffortLow     PredefinedAgentReasoningEffort = "low"
+	PredefinedAgentReasoningEffortMax     PredefinedAgentReasoningEffort = "max"
+	PredefinedAgentReasoningEffortMedium  PredefinedAgentReasoningEffort = "medium"
+	PredefinedAgentReasoningEffortMinimal PredefinedAgentReasoningEffort = "minimal"
+	PredefinedAgentReasoningEffortNone    PredefinedAgentReasoningEffort = "none"
+	PredefinedAgentReasoningEffortXhigh   PredefinedAgentReasoningEffort = "xhigh"
+)
+
+// Valid indicates whether the value is a known member of the PredefinedAgentReasoningEffort enum.
+func (e PredefinedAgentReasoningEffort) Valid() bool {
+	switch e {
+	case PredefinedAgentReasoningEffortHigh:
+		return true
+	case PredefinedAgentReasoningEffortLow:
+		return true
+	case PredefinedAgentReasoningEffortMax:
+		return true
+	case PredefinedAgentReasoningEffortMedium:
+		return true
+	case PredefinedAgentReasoningEffortMinimal:
+		return true
+	case PredefinedAgentReasoningEffortNone:
+		return true
+	case PredefinedAgentReasoningEffortXhigh:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PredefinedAgentTools.
+const (
+	PredefinedAgentToolsFetchUrl      PredefinedAgentTools = "fetch_url"
+	PredefinedAgentToolsFinanceSearch PredefinedAgentTools = "finance_search"
+	PredefinedAgentToolsSandbox       PredefinedAgentTools = "sandbox"
+	PredefinedAgentToolsWebSearch     PredefinedAgentTools = "web_search"
+)
+
+// Valid indicates whether the value is a known member of the PredefinedAgentTools enum.
+func (e PredefinedAgentTools) Valid() bool {
+	switch e {
+	case PredefinedAgentToolsFetchUrl:
+		return true
+	case PredefinedAgentToolsFinanceSearch:
+		return true
+	case PredefinedAgentToolsSandbox:
+		return true
+	case PredefinedAgentToolsWebSearch:
 		return true
 	default:
 		return false
@@ -5819,6 +6019,21 @@ const (
 func (e WebSearchToolType) Valid() bool {
 	switch e {
 	case WebSearchToolTypeWebSearch:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CancelAgentChild200JSONResponseBodyStatus.
+const (
+	CancelAgentChild200JSONResponseBodyStatusCancelling CancelAgentChild200JSONResponseBodyStatus = "cancelling"
+)
+
+// Valid indicates whether the value is a known member of the CancelAgentChild200JSONResponseBodyStatus enum.
+func (e CancelAgentChild200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case CancelAgentChild200JSONResponseBodyStatusCancelling:
 		return true
 	default:
 		return false
@@ -6678,6 +6893,33 @@ type ChatMessageContentVideoChunk_VideoUrl struct {
 
 // ChatMessageRole Chat roles enum
 type ChatMessageRole string
+
+// ChildAgentConfig Model, tools, instructions, and budgets for child agents.
+type ChildAgentConfig struct {
+	// Instructions Instructions for children.
+	Instructions *string `json:"instructions,omitempty"`
+
+	// MaxOutputTokens Output token budget per child. With a direct parent model, omitting this field inherits the parent's max_output_tokens.
+	MaxOutputTokens *int32 `json:"max_output_tokens,omitempty"`
+
+	// MaxSteps Step budget per child. With a direct parent model, omitting this field inherits the parent's max_steps.
+	MaxSteps *int32 `json:"max_steps,omitempty"`
+
+	// Model Default child model. With a direct parent model, omitting this field uses the parent model. The parent can override this default in spawn_agent; use predefined_agents to prevent spawn-time model overrides.
+	Model *string `json:"model,omitempty"`
+
+	// ReasoningEffort Reasoning effort for children.
+	ReasoningEffort *ChildAgentConfigReasoningEffort `json:"reasoning_effort,omitempty"`
+
+	// Tools Hosted tools children may use. An empty array disables tools.
+	Tools *[]ChildAgentConfigTools `json:"tools,omitempty"`
+}
+
+// ChildAgentConfigReasoningEffort Reasoning effort for children.
+type ChildAgentConfigReasoningEffort string
+
+// ChildAgentConfigTools defines model for ChildAgentConfig.Tools.
+type ChildAgentConfigTools string
 
 // Choice A single completion choice
 type Choice struct {
@@ -8151,8 +8393,8 @@ type JSONSchemaFormat struct {
 	// Description Optional description of the schema
 	Description *string `json:"description,omitempty"`
 
-	// Name Name of the schema (1-64 alphanumeric chars)
-	Name string `json:"name"`
+	// Name Optional schema name. You can omit it or send an empty string.
+	Name *string `json:"name,omitempty"`
 
 	// Schema The JSON schema object
 	Schema map[string]interface{} `json:"schema"`
@@ -9216,6 +9458,45 @@ type MonitorWebhookTestObject string
 // followed). New values may be added.
 type MonitorWebhookTestError string
 
+// MultiAgentConfig defines model for MultiAgentConfig.
+type MultiAgentConfig struct {
+	// Enabled Enable delegation. `false` also disables children inherited from the effort level.
+	Enabled bool `json:"enabled"`
+
+	// Instructions Instructions for children.
+	Instructions *string `json:"instructions,omitempty"`
+
+	// MaxAgents Total child-agent limit.
+	MaxAgents *int32 `json:"max_agents,omitempty"`
+
+	// MaxConcurrentAgents Maximum children running at once. Must not exceed max_agents.
+	MaxConcurrentAgents *int32 `json:"max_concurrent_agents,omitempty"`
+
+	// MaxOutputTokens Output token budget per child. With a direct parent model, omitting this field inherits the parent's max_output_tokens.
+	MaxOutputTokens *int32 `json:"max_output_tokens,omitempty"`
+
+	// MaxSteps Step budget per child. With a direct parent model, omitting this field inherits the parent's max_steps.
+	MaxSteps *int32 `json:"max_steps,omitempty"`
+
+	// Model Default child model. With a direct parent model, omitting this field uses the parent model. The parent can override this default in spawn_agent; use predefined_agents to prevent spawn-time model overrides.
+	Model *string `json:"model,omitempty"`
+
+	// PredefinedAgents Named child configurations the parent selects with spawn_agent's agent_type. When this list is set, the parent cannot override a child's model or tools at spawn time. Names must be unique.
+	PredefinedAgents *[]PredefinedAgent `json:"predefined_agents,omitempty"`
+
+	// ReasoningEffort Reasoning effort for children.
+	ReasoningEffort *MultiAgentConfigReasoningEffort `json:"reasoning_effort,omitempty"`
+
+	// Tools Hosted tools children may use. An empty array disables tools.
+	Tools *[]MultiAgentConfigTools `json:"tools,omitempty"`
+}
+
+// MultiAgentConfigReasoningEffort Reasoning effort for children.
+type MultiAgentConfigReasoningEffort string
+
+// MultiAgentConfigTools defines model for MultiAgentConfig.Tools.
+type MultiAgentConfigTools string
+
 // NamespaceTool A response-only namespace containing complete external tool definitions.
 type NamespaceTool struct {
 	Description string             `json:"description"`
@@ -9707,7 +9988,7 @@ type OrchestratorChatChatCompletionStreamResponseDelta struct {
 		Name      *string `json:"name,omitempty"`
 	} `json:"function_call,omitempty"`
 	ReasoningContent *string                                                `json:"reasoning_content,omitempty"`
-	Refusal          nullable.Nullable[string]                              `json:"refusal,omitempty"`
+	Refusal          *string                                                `json:"refusal,omitempty"`
 	Role             *OrchestratorChatChatCompletionStreamResponseDeltaRole `json:"role,omitempty"`
 	ToolCalls        *[]OrchestratorChatChatCompletionMessageToolCallChunk  `json:"tool_calls,omitempty"`
 }
@@ -9797,6 +10078,9 @@ type OrchestratorChatCreateChatCompletionRequest struct {
 	// ReasoningEffort How much reasoning the model performs before answering, on models that support it. Supported values and the default vary by model, and an unsupported value returns a 400.
 	ReasoningEffort *OrchestratorChatReasoningEffort `json:"reasoning_effort,omitempty"`
 
+	// ReasoningMode Reasoning execution mode: `standard` or `pro`.
+	ReasoningMode *string `json:"reasoning_mode,omitempty"`
+
 	// ResponseFormat Output format. Use type `json_schema` for strict structured output or `json_object` for JSON mode.
 	ResponseFormat *OrchestratorChatCreateChatCompletionRequest_ResponseFormat `json:"response_format,omitempty"`
 
@@ -9833,6 +10117,9 @@ type OrchestratorChatCreateChatCompletionRequest struct {
 	// User Accepted for SDK compatibility; not forwarded to the model.
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	User *string `json:"user,omitempty"`
+
+	// Verbosity Response length guidance: `low`, `medium`, or `high`.
+	Verbosity *OrchestratorChatVerbosity `json:"verbosity,omitempty"`
 }
 
 // OrchestratorChatCreateChatCompletionRequest_ResponseFormat Output format. Use type `json_schema` for strict structured output or `json_object` for JSON mode.
@@ -10195,6 +10482,9 @@ type OrchestratorChatStopConfiguration0 = string
 // OrchestratorChatStopConfiguration1 defines model for OrchestratorChatStopConfiguration.1.
 type OrchestratorChatStopConfiguration1 = []string
 
+// OrchestratorChatVerbosity defines model for OrchestratorChatVerbosity.
+type OrchestratorChatVerbosity string
+
 // OrchestratorMessagesBase64DocumentSource defines model for OrchestratorMessagesBase64DocumentSource.
 type OrchestratorMessagesBase64DocumentSource struct {
 	Data      string                                            `json:"data"`
@@ -10240,6 +10530,9 @@ type OrchestratorMessagesCacheCreation struct {
 	Ephemeral5mInputTokens int `json:"ephemeral_5m_input_tokens"`
 }
 
+// OrchestratorMessagesContainer Code-execution container metadata. Returned as `null`.
+type OrchestratorMessagesContainer map[string]interface{}
+
 // OrchestratorMessagesContentBlock defines model for OrchestratorMessagesContentBlock.
 type OrchestratorMessagesContentBlock struct {
 	union json.RawMessage
@@ -10251,16 +10544,16 @@ type OrchestratorMessagesCreateMessageRequest struct {
 	CacheControl *OrchestratorMessagesCacheControl `json:"cache_control,omitempty"`
 
 	// Container Not supported. Requests that set it return a 400.
-	Container *json.RawMessage `json:"container,omitempty"`
+	Container interface{} `json:"container,omitempty"`
 
 	// ContextManagement Requires the `anthropic-beta: context-management-2025-06-27` request header; without it, the request returns a 400. On `anthropic/` models, edits are applied and reported in the response's `context_management.applied_edits`. Other models accept the field without applying it.
-	ContextManagement *json.RawMessage `json:"context_management,omitempty"`
+	ContextManagement *map[string]interface{} `json:"context_management,omitempty"`
 
 	// FallbackCreditToken Rejected by validation together with fallbacks.
 	FallbackCreditToken *string `json:"fallback_credit_token,omitempty"`
 
 	// Fallbacks Not supported. Requests that set it return a 400.
-	Fallbacks *json.RawMessage `json:"fallbacks,omitempty"`
+	Fallbacks interface{} `json:"fallbacks,omitempty"`
 
 	// InferenceGeo Not supported. Requests that set it return a 400.
 	InferenceGeo *string `json:"inference_geo,omitempty"`
@@ -10269,7 +10562,7 @@ type OrchestratorMessagesCreateMessageRequest struct {
 	MaxTokens int `json:"max_tokens"`
 
 	// McpServers Not supported. Requests that set it return a 400.
-	McpServers *json.RawMessage                     `json:"mcp_servers,omitempty"`
+	McpServers interface{}                          `json:"mcp_servers,omitempty"`
 	Messages   []OrchestratorMessagesInputMessage   `json:"messages"`
 	Metadata   *OrchestratorMessagesRequestMetadata `json:"metadata,omitempty"`
 
@@ -10333,7 +10626,7 @@ type OrchestratorMessagesDocumentBlock struct {
 	CacheControl *OrchestratorMessagesCacheControl `json:"cache_control,omitempty"`
 
 	// Citations Set `enabled: true` to receive citations for this document in the response. The citation type follows the source: `char_location` for plain text, `page_location` for PDFs, and `content_block_location` for content block lists. Requires an `anthropic/` model; other models return a 400.
-	Citations *json.RawMessage                      `json:"citations,omitempty"`
+	Citations interface{}                           `json:"citations,omitempty"`
 	Context   *string                               `json:"context,omitempty"`
 	Source    OrchestratorMessagesDocumentSource    `json:"source"`
 	Title     *string                               `json:"title,omitempty"`
@@ -10359,8 +10652,11 @@ type OrchestratorMessagesErrorObjectType string
 
 // OrchestratorMessagesErrorResponse Error envelope, as a JSON body and as the SSE error event payload.
 type OrchestratorMessagesErrorResponse struct {
-	Error OrchestratorMessagesErrorObject       `json:"error"`
-	Type  OrchestratorMessagesErrorResponseType `json:"type"`
+	Error OrchestratorMessagesErrorObject `json:"error"`
+
+	// RequestId Unique identifier for the API request; equal to the `request-id` response header.
+	RequestId string                                `json:"request_id"`
+	Type      OrchestratorMessagesErrorResponseType `json:"type"`
 }
 
 // OrchestratorMessagesErrorResponseType defines model for OrchestratorMessagesErrorResponse.Type.
@@ -10410,12 +10706,20 @@ type OrchestratorMessagesInputMessageRole string
 
 // OrchestratorMessagesMessage Non-streaming response body and the message_start payload.
 type OrchestratorMessagesMessage struct {
-	Content []OrchestratorMessagesContentBlock `json:"content"`
-	Id      string                             `json:"id"`
+	// Container Code-execution container metadata. Returned as `null`.
+	Container *OrchestratorMessagesContainer     `json:"container"`
+	Content   []OrchestratorMessagesContentBlock `json:"content"`
+
+	// Diagnostics Request diagnostics. Returned as `null`.
+	Diagnostics *map[string]interface{} `json:"diagnostics"`
+	Id          string                  `json:"id"`
 
 	// Model The model that served the request. With `perplexity/auto`, this is the selected model, not `perplexity/auto`. Billing uses the served model's rates.
-	Model        string                                 `json:"model"`
-	Role         OrchestratorMessagesMessageRole        `json:"role"`
+	Model string                          `json:"model"`
+	Role  OrchestratorMessagesMessageRole `json:"role"`
+
+	// StopDetails Structured stop metadata. `null` when the provider reports none.
+	StopDetails  *OrchestratorMessagesStopDetails       `json:"stop_details"`
 	StopReason   *OrchestratorMessagesMessageStopReason `json:"stop_reason"`
 	StopSequence *string                                `json:"stop_sequence"`
 	Type         OrchestratorMessagesMessageType        `json:"type"`
@@ -10437,7 +10741,7 @@ type OrchestratorMessagesOutputConfig struct {
 	Format *OrchestratorMessagesOutputConfigFormat `json:"format,omitempty"`
 
 	// TaskBudget Accepted and ignored.
-	TaskBudget *json.RawMessage `json:"task_budget,omitempty"`
+	TaskBudget interface{} `json:"task_budget,omitempty"`
 }
 
 // OrchestratorMessagesOutputConfigEffort defines model for OrchestratorMessagesOutputConfig.Effort.
@@ -10446,7 +10750,7 @@ type OrchestratorMessagesOutputConfigEffort string
 // OrchestratorMessagesOutputConfigFormat defines model for OrchestratorMessagesOutputConfigFormat.
 type OrchestratorMessagesOutputConfigFormat struct {
 	// Schema JSON Schema for the response, kept as raw JSON and forwarded verbatim.
-	Schema json.RawMessage                            `json:"schema"`
+	Schema map[string]interface{}                     `json:"schema"`
 	Type   OrchestratorMessagesOutputConfigFormatType `json:"type"`
 }
 
@@ -10486,7 +10790,7 @@ type OrchestratorMessagesSearchResultBlock struct {
 	CacheControl *OrchestratorMessagesCacheControl `json:"cache_control,omitempty"`
 
 	// Citations Set `enabled: true` to receive `search_result_location` citations in the response.
-	Citations *json.RawMessage                            `json:"citations,omitempty"`
+	Citations interface{}                                 `json:"citations,omitempty"`
 	Content   []OrchestratorMessagesSearchResultTextBlock `json:"content"`
 
 	// Source Source URL or identifier for the result.
@@ -10506,6 +10810,9 @@ type OrchestratorMessagesSearchResultTextBlock struct {
 
 // OrchestratorMessagesSearchResultTextBlockType defines model for OrchestratorMessagesSearchResultTextBlock.Type.
 type OrchestratorMessagesSearchResultTextBlockType string
+
+// OrchestratorMessagesStopDetails Structured stop metadata. `null` when the provider reports none.
+type OrchestratorMessagesStopDetails map[string]interface{}
 
 // OrchestratorMessagesTextBlock defines model for OrchestratorMessagesTextBlock.
 type OrchestratorMessagesTextBlock struct {
@@ -10566,7 +10873,7 @@ type OrchestratorMessagesThinkingDisplay string
 // OrchestratorMessagesTool defines model for OrchestratorMessagesTool.
 type OrchestratorMessagesTool struct {
 	// AllowedCallers Accepted and ignored. Code-execution tools are not supported.
-	AllowedCallers *json.RawMessage `json:"allowed_callers,omitempty"`
+	AllowedCallers interface{} `json:"allowed_callers,omitempty"`
 
 	// CacheControl Ephemeral cache breakpoint. Set `ttl` to `5m` or `1h`. Cache writes with a `1h` TTL are billed at 2x the base input rate.
 	CacheControl *OrchestratorMessagesCacheControl `json:"cache_control,omitempty"`
@@ -10579,11 +10886,11 @@ type OrchestratorMessagesTool struct {
 	EagerInputStreaming *bool `json:"eager_input_streaming,omitempty"`
 
 	// InputExamples Accepted and ignored.
-	InputExamples *json.RawMessage `json:"input_examples,omitempty"`
+	InputExamples interface{} `json:"input_examples,omitempty"`
 
 	// InputSchema JSON Schema for the tool input, kept as raw JSON and forwarded verbatim.
-	InputSchema json.RawMessage `json:"input_schema"`
-	Name        string          `json:"name"`
+	InputSchema map[string]interface{} `json:"input_schema"`
+	Name        string                 `json:"name"`
 
 	// Strict Forwarded to the provider. Where the provider supports it, tool input is constrained to the schema.
 	Strict *bool `json:"strict,omitempty"`
@@ -10674,7 +10981,7 @@ type OrchestratorMessagesToolUseBlock struct {
 	Id           string                            `json:"id"`
 
 	// Input Kept as raw JSON so caller bytes (e.g. int64 ids) pass through verbatim.
-	Input json.RawMessage                      `json:"input"`
+	Input map[string]interface{}               `json:"input"`
 	Name  string                               `json:"name"`
 	Type  OrchestratorMessagesToolUseBlockType `json:"type"`
 }
@@ -10706,9 +11013,12 @@ type OrchestratorMessagesUsage struct {
 	CacheCreation            *OrchestratorMessagesCacheCreation `json:"cache_creation,omitempty"`
 	CacheCreationInputTokens *int                               `json:"cache_creation_input_tokens"`
 	CacheReadInputTokens     *int                               `json:"cache_read_input_tokens"`
-	InputTokens              int                                `json:"input_tokens"`
-	OutputTokens             int                                `json:"output_tokens"`
-	ServiceTier              *string                            `json:"service_tier,omitempty"`
+
+	// InferenceGeo Geography the request was served in, for example `global`.
+	InferenceGeo *string `json:"inference_geo,omitempty"`
+	InputTokens  int     `json:"input_tokens"`
+	OutputTokens int     `json:"output_tokens"`
+	ServiceTier  *string `json:"service_tier,omitempty"`
 }
 
 // OrchestratorResponsesAdditionalToolsItemParam A Codex-compatible input item that supplies additional tools for the request.
@@ -10740,6 +11050,20 @@ type OrchestratorResponsesAllowedToolChoice_Tools_Item struct {
 
 // OrchestratorResponsesAllowedToolChoiceType defines model for OrchestratorResponsesAllowedToolChoice.Type.
 type OrchestratorResponsesAllowedToolChoiceType string
+
+// OrchestratorResponsesAllowedToolsParam defines model for OrchestratorResponsesAllowedToolsParam.
+type OrchestratorResponsesAllowedToolsParam struct {
+	Mode *OrchestratorResponsesToolChoiceValueEnum `json:"mode,omitempty"`
+
+	// Tools The list of tools that are permitted for this request.
+	Tools []OrchestratorResponsesSpecificFunctionParam `json:"tools"`
+
+	// Type The tool choice type. Always `allowed_tools`.
+	Type OrchestratorResponsesAllowedToolsParamType `json:"type"`
+}
+
+// OrchestratorResponsesAllowedToolsParamType The tool choice type. Always `allowed_tools`.
+type OrchestratorResponsesAllowedToolsParamType string
 
 // OrchestratorResponsesAnnotation An annotation that applies to a span of output text.
 type OrchestratorResponsesAnnotation struct {
@@ -10805,6 +11129,9 @@ type OrchestratorResponsesCreateResponseBody struct {
 	// MaxOutputTokens The maximum number of tokens the model may generate for this response.
 	MaxOutputTokens *int `json:"max_output_tokens,omitempty"`
 
+	// MaxToolCalls The maximum number of function and custom tool call items returned in this response.
+	MaxToolCalls *int `json:"max_tool_calls,omitempty"`
+
 	// Metadata Set of 16 key-value pairs that can be attached to an object. This can be         useful for storing additional information about the object in a structured         format, and querying for objects via API or the dashboard.
 	//         Keys are strings with a maximum length of 64 characters. Values are strings         with a maximum length of 512 characters.
 	Metadata *OrchestratorResponsesMetadataParam `json:"metadata,omitempty"`
@@ -10831,6 +11158,9 @@ type OrchestratorResponsesCreateResponseBody struct {
 	// Stream Whether to stream response events as server-sent events.
 	Stream *bool `json:"stream,omitempty"`
 
+	// StreamOptions Options that control streamed response behavior.
+	StreamOptions *OrchestratorResponsesStreamOptionsParam `json:"stream_options,omitempty"`
+
 	// Temperature Sampling temperature to use, between 0 and 2. Higher values make the output more random.
 	Temperature *float64                        `json:"temperature,omitempty"`
 	Text        *OrchestratorResponsesTextParam `json:"text,omitempty"`
@@ -10844,6 +11174,9 @@ type OrchestratorResponsesCreateResponseBody struct {
 	// TopP Nucleus sampling parameter, between 0 and 1. The model considers only the tokens with the top cumulative probability.
 	TopP       *float64                             `json:"top_p,omitempty"`
 	Truncation *OrchestratorResponsesTruncationEnum `json:"truncation,omitempty"`
+
+	// User Deprecated end-user identifier. Echoed on the response.
+	User *string `json:"user,omitempty"`
 }
 
 // OrchestratorResponsesCreateResponseBodyInput0 defines model for OrchestratorResponsesCreateResponseBody.Input.0.
@@ -11209,8 +11542,8 @@ type OrchestratorResponsesFunctionToolChoiceType string
 
 // OrchestratorResponsesFunctionToolParam defines model for OrchestratorResponsesFunctionToolParam.
 type OrchestratorResponsesFunctionToolParam struct {
-	Description string `json:"description"`
-	Name        string `json:"name"`
+	Description *string `json:"description,omitempty"`
+	Name        string  `json:"name"`
 
 	// Parameters JSON Schema for the function parameters, kept as raw JSON and forwarded verbatim.
 	Parameters *map[string]interface{}                    `json:"parameters,omitempty"`
@@ -11302,8 +11635,8 @@ type OrchestratorResponsesInputTextContentParamType string
 
 // OrchestratorResponsesInputTokensDetails A breakdown of input token usage that was recorded.
 type OrchestratorResponsesInputTokensDetails struct {
-	// CacheWriteTokens The number of input tokens written to the prompt cache. Present only when cache writes occur.
-	CacheWriteTokens *int `json:"cache_write_tokens,omitempty"`
+	// CacheWriteTokens The number of input tokens written to the prompt cache.
+	CacheWriteTokens int `json:"cache_write_tokens"`
 
 	// CachedTokens The number of input tokens that were served from cache.
 	CachedTokens int `json:"cached_tokens"`
@@ -11331,6 +11664,14 @@ type OrchestratorResponsesItemParam struct {
 	union json.RawMessage
 }
 
+// OrchestratorResponsesJsonObjectResponseFormat defines model for OrchestratorResponsesJsonObjectResponseFormat.
+type OrchestratorResponsesJsonObjectResponseFormat struct {
+	Type OrchestratorResponsesJsonObjectResponseFormatType `json:"type"`
+}
+
+// OrchestratorResponsesJsonObjectResponseFormatType defines model for OrchestratorResponsesJsonObjectResponseFormat.Type.
+type OrchestratorResponsesJsonObjectResponseFormatType string
+
 // OrchestratorResponsesJsonSchemaResponseFormatParam defines model for OrchestratorResponsesJsonSchemaResponseFormatParam.
 type OrchestratorResponsesJsonSchemaResponseFormatParam struct {
 	// Description A description of what the response format is for, used by the model to
@@ -11348,14 +11689,11 @@ type OrchestratorResponsesJsonSchemaResponseFormatParam struct {
 	// If set to true, the model will always follow the exact schema defined
 	// in the `schema` field. Only a subset of JSON Schema is supported when
 	// `strict` is `true`.
-	Strict *OrchestratorResponsesJsonSchemaResponseFormatParamStrict `json:"strict,omitempty"`
+	Strict *bool `json:"strict,omitempty"`
 
 	// Type The type of response format being defined. Always `json_schema`.
 	Type OrchestratorResponsesJsonSchemaResponseFormatParamType `json:"type"`
 }
-
-// OrchestratorResponsesJsonSchemaResponseFormatParamStrict defines model for OrchestratorResponsesJsonSchemaResponseFormatParam.Strict.
-type OrchestratorResponsesJsonSchemaResponseFormatParamStrict bool
 
 // OrchestratorResponsesJsonSchemaResponseFormatParamType The type of response format being defined. Always `json_schema`.
 type OrchestratorResponsesJsonSchemaResponseFormatParamType string
@@ -12235,6 +12573,9 @@ type OrchestratorResponsesResponseResource struct {
 
 	// Usage Token usage statistics that were recorded for the response, if available.
 	Usage *OrchestratorResponsesUsage `json:"usage"`
+
+	// User A deprecated stable end-user identifier, if one was provided.
+	User *string `json:"user"`
 }
 
 // OrchestratorResponsesResponseResourceInstructions0 defines model for OrchestratorResponsesResponseResource.Instructions.0.
@@ -12276,6 +12617,12 @@ type OrchestratorResponsesSpecificFunctionParamType string
 // OrchestratorResponsesSpecificToolChoiceParam defines model for OrchestratorResponsesSpecificToolChoiceParam.
 type OrchestratorResponsesSpecificToolChoiceParam struct {
 	union json.RawMessage
+}
+
+// OrchestratorResponsesStreamOptionsParam Options that control streamed response behavior.
+type OrchestratorResponsesStreamOptionsParam struct {
+	// IncludeObfuscation Whether to obfuscate sensitive information in streamed output. Defaults to `true`.
+	IncludeObfuscation *bool `json:"include_obfuscation,omitempty"`
 }
 
 // OrchestratorResponsesSummaryTextContent A summary text from the model.
@@ -12578,6 +12925,39 @@ type PeopleSearchTool struct {
 // PeopleSearchToolType Tool type identifier
 type PeopleSearchToolType string
 
+// PredefinedAgent defines model for PredefinedAgent.
+type PredefinedAgent struct {
+	// Description Tells the parent when to select this agent.
+	Description string `json:"description"`
+
+	// Instructions Instructions for children.
+	Instructions *string `json:"instructions,omitempty"`
+
+	// MaxOutputTokens Output token budget per child. With a direct parent model, omitting this field inherits the parent's max_output_tokens.
+	MaxOutputTokens *int32 `json:"max_output_tokens,omitempty"`
+
+	// MaxSteps Step budget per child. With a direct parent model, omitting this field inherits the parent's max_steps.
+	MaxSteps *int32 `json:"max_steps,omitempty"`
+
+	// Model Default child model. With a direct parent model, omitting this field uses the parent model. The parent can override this default in spawn_agent; use predefined_agents to prevent spawn-time model overrides.
+	Model *string `json:"model,omitempty"`
+
+	// Name Name the parent selects with spawn_agent's agent_type.
+	Name string `json:"name"`
+
+	// ReasoningEffort Reasoning effort for children.
+	ReasoningEffort *PredefinedAgentReasoningEffort `json:"reasoning_effort,omitempty"`
+
+	// Tools Hosted tools children may use. An empty array disables tools.
+	Tools *[]PredefinedAgentTools `json:"tools,omitempty"`
+}
+
+// PredefinedAgentReasoningEffort Reasoning effort for children.
+type PredefinedAgentReasoningEffort string
+
+// PredefinedAgentTools defines model for PredefinedAgent.Tools.
+type PredefinedAgentTools string
+
 // ProfileReference defines model for ProfileReference.
 type ProfileReference struct {
 	Id   string               `json:"id"`
@@ -12687,6 +13067,29 @@ type RequireApproval struct {
 
 // RequireApproval0 defines model for RequireApproval.0.
 type RequireApproval0 string
+
+// ResponseAgentSpawnedEvent Child agent spawned event (type: "response.agent.spawned").
+// Fires when `spawn_agent` starts a child, or when the parent gives a finished child a follow-up assignment. `agent_id` is the stable child identity; follow-up assignments repeat it with a new `response_id` and `turn_index`. Pass either id as `{agent}` to `GET /v1/agent/{id}/agents/{agent}`.
+type ResponseAgentSpawnedEvent struct {
+	// AgentId Child id (`sub_<...>`).
+	AgentId string `json:"agent_id"`
+
+	// AgentType Child type: `default`, or the `predefined_agents` entry name the parent chose.
+	AgentType string `json:"agent_type"`
+
+	// ResponseId Id of this assignment. Present on follow-up assignments.
+	ResponseId *string `json:"response_id,omitempty"`
+
+	// SequenceNumber Monotonically increasing sequence number for event ordering
+	SequenceNumber int64  `json:"sequence_number"`
+	TaskName       string `json:"task_name"`
+
+	// TurnIndex Zero-based assignment index within this child.
+	TurnIndex *int32 `json:"turn_index,omitempty"`
+
+	// Type SSE event type discriminator
+	Type EventType `json:"type"`
+}
 
 // ResponseCancelledEvent Response cancelled event (type: "response.cancelled").
 // The last event of the stream when you cancel the response with `POST /v1/agent/{id}/cancel`. The `code`, `message`, and `type` of `error` are `cancelled`.
@@ -12976,6 +13379,9 @@ type ResponsesRequest struct {
 	// Max 5 models allowed. If set, takes precedence over single model field.
 	// The response.model will reflect the model that actually succeeded.
 	Models *[]string `json:"models,omitempty"`
+
+	// MultiAgent Server-hosted delegation. Set `enabled` to `true` and the agent gets a `spawn_agent` tool that starts child agents with their own model, tools, and budgets. Children cannot delegate. Omit to keep the effort level's behavior; `enabled: false` also turns off children that an effort level adds. Cannot be combined with `tool_choice.allowed_tools`.
+	MultiAgent *MultiAgentConfig `json:"multi_agent,omitempty"`
 
 	// PreviousResponseId OpenAI-compatible previous response id for multi-turn response chains. When set, the new response continues from the completed prior response's saved state. The prior response must belong to the same account and have completed.
 	PreviousResponseId *string `json:"previous_response_id,omitempty"`
@@ -13856,6 +14262,18 @@ type ListAdminAuditEventsV1AdminAuditEventsGetParams struct {
 	// BeforeId Opaque cursor. Return events newer than this cursor; pass a saved `first_id` to fetch only events that arrived since. Cannot be combined with `after_id`.
 	BeforeId *string `form:"before_id,omitempty" json:"before_id,omitempty"`
 }
+
+// RetrieveAgentChildParams defines parameters for RetrieveAgentChild.
+type RetrieveAgentChildParams struct {
+	// Stream If true, returns an SSE stream of the child's events with `sequence_number > starting_after`. Requires `starting_after`.
+	Stream *bool `form:"stream,omitempty" json:"stream,omitempty"`
+
+	// StartingAfter Last `sequence_number` you received. Required with `stream=true`; ignored without it.
+	StartingAfter *int64 `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+}
+
+// CancelAgentChild200JSONResponseBodyStatus defines parameters for CancelAgentChild.
+type CancelAgentChild200JSONResponseBodyStatus string
 
 // CancelAgentResponse200JSONResponseBodyStatus defines parameters for CancelAgentResponse.
 type CancelAgentResponse200JSONResponseBodyStatus string
@@ -25672,6 +26090,32 @@ func (t *OrchestratorResponsesTextFormatParam) MergeOrchestratorResponsesTextRes
 	return err
 }
 
+// AsOrchestratorResponsesJsonObjectResponseFormat returns the union data inside the OrchestratorResponsesTextFormatParam as a OrchestratorResponsesJsonObjectResponseFormat
+func (t OrchestratorResponsesTextFormatParam) AsOrchestratorResponsesJsonObjectResponseFormat() (OrchestratorResponsesJsonObjectResponseFormat, error) {
+	var body OrchestratorResponsesJsonObjectResponseFormat
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOrchestratorResponsesJsonObjectResponseFormat overwrites any union data inside the OrchestratorResponsesTextFormatParam as the provided OrchestratorResponsesJsonObjectResponseFormat
+func (t *OrchestratorResponsesTextFormatParam) FromOrchestratorResponsesJsonObjectResponseFormat(v OrchestratorResponsesJsonObjectResponseFormat) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeOrchestratorResponsesJsonObjectResponseFormat performs a merge with any union data inside the OrchestratorResponsesTextFormatParam, using the provided OrchestratorResponsesJsonObjectResponseFormat
+func (t *OrchestratorResponsesTextFormatParam) MergeOrchestratorResponsesJsonObjectResponseFormat(v OrchestratorResponsesJsonObjectResponseFormat) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsOrchestratorResponsesJsonSchemaResponseFormatParam returns the union data inside the OrchestratorResponsesTextFormatParam as a OrchestratorResponsesJsonSchemaResponseFormatParam
 func (t OrchestratorResponsesTextFormatParam) AsOrchestratorResponsesJsonSchemaResponseFormatParam() (OrchestratorResponsesJsonSchemaResponseFormatParam, error) {
 	var body OrchestratorResponsesJsonSchemaResponseFormatParam
@@ -25815,6 +26259,32 @@ func (t *OrchestratorResponsesToolChoiceParam) FromOrchestratorResponsesToolChoi
 
 // MergeOrchestratorResponsesToolChoiceValueEnum performs a merge with any union data inside the OrchestratorResponsesToolChoiceParam, using the provided OrchestratorResponsesToolChoiceValueEnum
 func (t *OrchestratorResponsesToolChoiceParam) MergeOrchestratorResponsesToolChoiceValueEnum(v OrchestratorResponsesToolChoiceValueEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsOrchestratorResponsesAllowedToolsParam returns the union data inside the OrchestratorResponsesToolChoiceParam as a OrchestratorResponsesAllowedToolsParam
+func (t OrchestratorResponsesToolChoiceParam) AsOrchestratorResponsesAllowedToolsParam() (OrchestratorResponsesAllowedToolsParam, error) {
+	var body OrchestratorResponsesAllowedToolsParam
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOrchestratorResponsesAllowedToolsParam overwrites any union data inside the OrchestratorResponsesToolChoiceParam as the provided OrchestratorResponsesAllowedToolsParam
+func (t *OrchestratorResponsesToolChoiceParam) FromOrchestratorResponsesAllowedToolsParam(v OrchestratorResponsesAllowedToolsParam) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeOrchestratorResponsesAllowedToolsParam performs a merge with any union data inside the OrchestratorResponsesToolChoiceParam, using the provided OrchestratorResponsesAllowedToolsParam
+func (t *OrchestratorResponsesToolChoiceParam) MergeOrchestratorResponsesAllowedToolsParam(v OrchestratorResponsesAllowedToolsParam) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -27558,6 +28028,40 @@ func (t *ResponseStreamEvent) MergeResponseSandboxResultsEvent(v ResponseSandbox
 	return err
 }
 
+// AsResponseAgentSpawnedEvent returns the union data inside the ResponseStreamEvent as a ResponseAgentSpawnedEvent
+func (t ResponseStreamEvent) AsResponseAgentSpawnedEvent() (ResponseAgentSpawnedEvent, error) {
+	var body ResponseAgentSpawnedEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponseAgentSpawnedEvent overwrites any union data inside the ResponseStreamEvent as the provided ResponseAgentSpawnedEvent
+func (t *ResponseStreamEvent) FromResponseAgentSpawnedEvent(v ResponseAgentSpawnedEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"response.agent.spawned"}`))
+	t.union = b
+	return err
+}
+
+// MergeResponseAgentSpawnedEvent performs a merge with any union data inside the ResponseStreamEvent, using the provided ResponseAgentSpawnedEvent
+func (t *ResponseStreamEvent) MergeResponseAgentSpawnedEvent(v ResponseAgentSpawnedEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"response.agent.spawned"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t ResponseStreamEvent) Discriminator() (string, error) {
 	var discriminator struct {
 		Discriminator string `json:"type"`
@@ -27572,6 +28076,8 @@ func (t ResponseStreamEvent) ValueByDiscriminator() (interface{}, error) {
 		return nil, err
 	}
 	switch discriminator {
+	case "response.agent.spawned":
+		return t.AsResponseAgentSpawnedEvent()
 	case "response.cancelled":
 		return t.AsResponseCancelledEvent()
 	case "response.completed":
@@ -28925,6 +29431,20 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/agent/{id} (the `RetrieveAgent` operationId).
 	RetrieveAgent(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// RetrieveAgentChild Retrieve Child Agent
+	//
+	// Retrieve child agent `{agent}` of response `{id}`. Returns a JSON snapshot by default, or an SSE reconnect with `?stream=true&starting_after=<N>`. An unknown child or a child belonging to a different parent returns `404`.
+	//
+	// Corresponds with GET /v1/agent/{id}/agents/{agent} (the `RetrieveAgentChild` operationId).
+	RetrieveAgentChild(ctx context.Context, id string, agent string, params *RetrieveAgentChildParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CancelAgentChild Cancel Child Agent
+	//
+	// Requests cancellation of child `{agent}` under parent `{id}`. Cancellation is asynchronous: a `200` acknowledges the request (`status: cancelling`) and the child stops shortly after - poll `GET /v1/agent/{id}/agents/{agent}` for its terminal status. Cancelling a child that is already terminal returns `400`. An unknown child or a child belonging to a different parent returns `404`.
+	//
+	// Corresponds with POST /v1/agent/{id}/agents/{agent}/cancel (the `CancelAgentChild` operationId).
+	CancelAgentChild(ctx context.Context, id string, agent string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CancelAgentResponse Cancel Agent Response
 	//
 	// Requests cancellation of response `{id}`. Acts on durable state, so it works for background runs that outlive the client connection. Cancellation is asynchronous: a `200` acknowledges the request (`status: cancelling`) and the run stops shortly after - poll `GET /v1/agent/{id}` for its terminal status. Cancelling a run that is already terminal returns `400`. Ownership is enforced server side; a cross-tenant or unknown id surfaces as `404`.
@@ -29629,6 +30149,40 @@ func (c *Client) CreateAgent(ctx context.Context, body CreateAgentJSONRequestBod
 // Corresponds with GET /v1/agent/{id} (the `RetrieveAgent` operationId).
 func (c *Client) RetrieveAgent(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRetrieveAgentRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RetrieveAgentChild Retrieve Child Agent
+//
+// Retrieve child agent `{agent}` of response `{id}`. Returns a JSON snapshot by default, or an SSE reconnect with `?stream=true&starting_after=<N>`. An unknown child or a child belonging to a different parent returns `404`.
+//
+// Corresponds with GET /v1/agent/{id}/agents/{agent} (the `RetrieveAgentChild` operationId).
+func (c *Client) RetrieveAgentChild(ctx context.Context, id string, agent string, params *RetrieveAgentChildParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRetrieveAgentChildRequest(c.Server, id, agent, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CancelAgentChild Cancel Child Agent
+//
+// Requests cancellation of child `{agent}` under parent `{id}`. Cancellation is asynchronous: a `200` acknowledges the request (`status: cancelling`) and the child stops shortly after - poll `GET /v1/agent/{id}/agents/{agent}` for its terminal status. Cancelling a child that is already terminal returns `400`. An unknown child or a child belonging to a different parent returns `404`.
+//
+// Corresponds with POST /v1/agent/{id}/agents/{agent}/cancel (the `CancelAgentChild` operationId).
+func (c *Client) CancelAgentChild(ctx context.Context, id string, agent string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCancelAgentChildRequest(c.Server, id, agent)
 	if err != nil {
 		return nil, err
 	}
@@ -30996,6 +31550,127 @@ func NewRetrieveAgentRequest(server string, id string) (*http.Request, error) {
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRetrieveAgentChildRequest constructs an http.Request for the RetrieveAgentChild method
+func NewRetrieveAgentChildRequest(server string, id string, agent string, params *RetrieveAgentChildParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "agent", agent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/agent/%s/agents/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Stream != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "stream", *params.Stream, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int64"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCancelAgentChildRequest constructs an http.Request for the CancelAgentChild method
+func NewCancelAgentChildRequest(server string, id string, agent string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "agent", agent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/agent/%s/agents/%s/cancel", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -33132,6 +33807,24 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/agent/{id} (the `RetrieveAgent` operationId).
 	RetrieveAgentWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*RetrieveAgentResponse, error)
 
+	// RetrieveAgentChildWithResponse Retrieve Child Agent
+	//
+	// Retrieve child agent `{agent}` of response `{id}`. Returns a JSON snapshot by default, or an SSE reconnect with `?stream=true&starting_after=<N>`. An unknown child or a child belonging to a different parent returns `404`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/agent/{id}/agents/{agent} (the `RetrieveAgentChild` operationId).
+	RetrieveAgentChildWithResponse(ctx context.Context, id string, agent string, params *RetrieveAgentChildParams, reqEditors ...RequestEditorFn) (*RetrieveAgentChildResponse, error)
+
+	// CancelAgentChildWithResponse Cancel Child Agent
+	//
+	// Requests cancellation of child `{agent}` under parent `{id}`. Cancellation is asynchronous: a `200` acknowledges the request (`status: cancelling`) and the child stops shortly after - poll `GET /v1/agent/{id}/agents/{agent}` for its terminal status. Cancelling a child that is already terminal returns `400`. An unknown child or a child belonging to a different parent returns `404`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/agent/{id}/agents/{agent}/cancel (the `CancelAgentChild` operationId).
+	CancelAgentChildWithResponse(ctx context.Context, id string, agent string, reqEditors ...RequestEditorFn) (*CancelAgentChildResponse, error)
+
 	// CancelAgentResponseWithResponse Cancel Agent Response
 	//
 	// Requests cancellation of response `{id}`. Acts on durable state, so it works for background runs that outlive the client connection. Cancellation is asynchronous: a `200` acknowledges the request (`status: cancelling`) and the run stops shortly after - poll `GET /v1/agent/{id}` for its terminal status. Cancelling a run that is already terminal returns `400`. Ownership is enforced server side; a cross-tenant or unknown id surfaces as `404`.
@@ -34175,6 +34868,152 @@ func (r RetrieveAgentResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r RetrieveAgentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RetrieveAgentChildResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ResponsesResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *struct {
+		// Error Error information returned when a request fails
+		Error *ErrorInfo `json:"error,omitempty"`
+	}
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *struct {
+		// Error Error information returned when a request fails
+		Error *ErrorInfo `json:"error,omitempty"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RetrieveAgentChildResponse) GetJSON200() *ResponsesResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r RetrieveAgentChildResponse) GetJSON400() *struct {
+	// Error Error information returned when a request fails
+	Error *ErrorInfo `json:"error,omitempty"`
+} {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r RetrieveAgentChildResponse) GetJSON404() *struct {
+	// Error Error information returned when a request fails
+	Error *ErrorInfo `json:"error,omitempty"`
+} {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r RetrieveAgentChildResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RetrieveAgentChildResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RetrieveAgentChildResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RetrieveAgentChildResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CancelAgentChildResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// AgentId The child agent id (`sub_<...>`).
+		AgentId string `json:"agent_id"`
+
+		// Status Always `cancelling` - the cancel was accepted and the child stops asynchronously. An already-terminal child returns `400` instead, so no terminal status appears here.
+		Status CancelAgentChild200JSONResponseBodyStatus `json:"status"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *struct {
+		// Error Error information returned when a request fails
+		Error *ErrorInfo `json:"error,omitempty"`
+	}
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *struct {
+		// Error Error information returned when a request fails
+		Error *ErrorInfo `json:"error,omitempty"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CancelAgentChildResponse) GetJSON200() *struct {
+	// AgentId The child agent id (`sub_<...>`).
+	AgentId string `json:"agent_id"`
+
+	// Status Always `cancelling` - the cancel was accepted and the child stops asynchronously. An already-terminal child returns `400` instead, so no terminal status appears here.
+	Status CancelAgentChild200JSONResponseBodyStatus `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CancelAgentChildResponse) GetJSON400() *struct {
+	// Error Error information returned when a request fails
+	Error *ErrorInfo `json:"error,omitempty"`
+} {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CancelAgentChildResponse) GetJSON404() *struct {
+	// Error Error information returned when a request fails
+	Error *ErrorInfo `json:"error,omitempty"`
+} {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r CancelAgentChildResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CancelAgentChildResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CancelAgentChildResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CancelAgentChildResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -37416,6 +38255,36 @@ func (c *ClientWithResponses) RetrieveAgentWithResponse(ctx context.Context, id 
 	return ParseRetrieveAgentResponse(rsp)
 }
 
+// RetrieveAgentChildWithResponse Retrieve Child Agent
+//
+// Retrieve child agent `{agent}` of response `{id}`. Returns a JSON snapshot by default, or an SSE reconnect with `?stream=true&starting_after=<N>`. An unknown child or a child belonging to a different parent returns `404`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/agent/{id}/agents/{agent} (the `RetrieveAgentChild` operationId).
+func (c *ClientWithResponses) RetrieveAgentChildWithResponse(ctx context.Context, id string, agent string, params *RetrieveAgentChildParams, reqEditors ...RequestEditorFn) (*RetrieveAgentChildResponse, error) {
+	rsp, err := c.RetrieveAgentChild(ctx, id, agent, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRetrieveAgentChildResponse(rsp)
+}
+
+// CancelAgentChildWithResponse Cancel Child Agent
+//
+// Requests cancellation of child `{agent}` under parent `{id}`. Cancellation is asynchronous: a `200` acknowledges the request (`status: cancelling`) and the child stops shortly after - poll `GET /v1/agent/{id}/agents/{agent}` for its terminal status. Cancelling a child that is already terminal returns `400`. An unknown child or a child belonging to a different parent returns `404`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/agent/{id}/agents/{agent}/cancel (the `CancelAgentChild` operationId).
+func (c *ClientWithResponses) CancelAgentChildWithResponse(ctx context.Context, id string, agent string, reqEditors ...RequestEditorFn) (*CancelAgentChildResponse, error) {
+	rsp, err := c.CancelAgentChild(ctx, id, agent, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCancelAgentChildResponse(rsp)
+}
+
 // CancelAgentResponseWithResponse Cancel Agent Response
 //
 // Requests cancellation of response `{id}`. Acts on durable state, so it works for background runs that outlive the client connection. Cancellation is asynchronous: a `200` acknowledges the request (`status: cancelling`) and the run stops shortly after - poll `GET /v1/agent/{id}` for its terminal status. Cancelling a run that is already terminal returns `400`. Ownership is enforced server side; a cross-tenant or unknown id surfaces as `404`.
@@ -38641,6 +39510,107 @@ func ParseRetrieveAgentResponse(rsp *http.Response) (*RetrieveAgentResponse, err
 	return response, nil
 }
 
+// ParseRetrieveAgentChildResponse parses an HTTP response from a RetrieveAgentChildWithResponse call
+func ParseRetrieveAgentChildResponse(rsp *http.Response) (*RetrieveAgentChildResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RetrieveAgentChildResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ResponsesResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			// Error Error information returned when a request fails
+			Error *ErrorInfo `json:"error,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			// Error Error information returned when a request fails
+			Error *ErrorInfo `json:"error,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case rsp.StatusCode == 200:
+		// Content-type (text/event-stream) unsupported
+
+	}
+
+	return response, nil
+}
+
+// ParseCancelAgentChildResponse parses an HTTP response from a CancelAgentChildWithResponse call
+func ParseCancelAgentChildResponse(rsp *http.Response) (*CancelAgentChildResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CancelAgentChildResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// AgentId The child agent id (`sub_<...>`).
+			AgentId string `json:"agent_id"`
+
+			// Status Always `cancelling` - the cancel was accepted and the child stops asynchronously. An already-terminal child returns `400` instead, so no terminal status appears here.
+			Status CancelAgentChild200JSONResponseBodyStatus `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			// Error Error information returned when a request fails
+			Error *ErrorInfo `json:"error,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			// Error Error information returned when a request fails
+			Error *ErrorInfo `json:"error,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseCancelAgentResponseResponse parses an HTTP response from a CancelAgentResponseWithResponse call
 func ParseCancelAgentResponseResponse(rsp *http.Response) (*CancelAgentResponseResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -39654,6 +40624,9 @@ func ParseListModelsResponse2(rsp *http.Response) (*ListModelsResponse2, error) 
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case rsp.StatusCode == 401:
+		break // No content-type
 
 	}
 
