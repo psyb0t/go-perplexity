@@ -2,6 +2,11 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.9.1, 2026-12-22
+
+- Added the fields `Latitude` and `Longitude` (both `*float64`) to `ApiSearchRequest`. They set the user's location for searches such as `coffee shops near me`. Latitude is -90 to 90 and longitude is -180 to 180. Send them together.
+- No exported identifier was removed or changed.
+
 ## v0.9.0, 2026-12-18
 
 - Breaking: `ClientInterface` and `ClientWithResponsesInterface` gained methods, so custom implementations must add them: `CancelAgentChild`, `RetrieveAgentChild`, `CancelAgentChildWithResponse`, `RetrieveAgentChildWithResponse`.

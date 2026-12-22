@@ -6439,6 +6439,12 @@ type ApiSearchRequest struct {
 	// LastUpdatedBeforeFilter Return results updated before this date (MM/DD/YYYY)
 	LastUpdatedBeforeFilter *Date `json:"last_updated_before_filter,omitempty"`
 
+	// Latitude Latitude of the user's location, -90 to 90, such as `37.7749`. Returns results near that point, for example for a query such as `coffee shops near me`. Send it together with `longitude`.
+	Latitude *float64 `json:"latitude,omitempty"`
+
+	// Longitude Longitude of the user's location, -180 to 180, such as `-122.4194`. Send it together with `latitude`.
+	Longitude *float64 `json:"longitude,omitempty"`
+
 	// MaxResults Maximum number of results in the response, across all queries in the request. 1 to 20 for `web` and `fast`, 1 to 50 for `people`.
 	MaxResults *int `json:"max_results,omitempty"`
 
