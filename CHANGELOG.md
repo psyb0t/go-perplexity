@@ -2,6 +2,20 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.10.0, 2026-12-23
+
+- Breaking: `(*Client).RetrieveAgent`, `(*ClientWithResponses).RetrieveAgentWithResponse`, `NewRetrieveAgentRequest`, `ClientInterface.RetrieveAgent` and `ClientWithResponsesInterface.RetrieveAgentWithResponse` take a new `*RetrieveAgentParams` argument after the id. Pass `nil` for the old behavior.
+- Breaking: `ClientInterface` and `ClientWithResponsesInterface` gained `CreateAgentBrowserLiveView` and `CreateAgentBrowserLiveViewWithResponse`, so custom implementations must add them.
+- Breaking: renamed the field `AfterId` to `After` on `ListBatchesParams` and `ListFilesParams`. The query parameter is now `after`.
+- Breaking: the `Type` field of `OutputItemAddedEvent`, `OutputItemDoneEvent`, `ResponseCompletedEvent`, `ResponseCreatedEvent`, `ResponseInProgressEvent` and `ResponseIncompleteEvent` changed from `EventType` to its own enum type, for example `OutputItemAddedEventType`.
+- Breaking: changed the `Results` field of `SearchResultsEvent`, `SearchResultsOutputItem` and `PeopleSearchResultsOutputItem` from `[]SearchResult` to `*[]SearchResult`.
+- Added the operation `(*Client).CreateAgentBrowserLiveView` (POST `/v1/agent/{id}/browser/live_view`), with `(*ClientWithResponses).CreateAgentBrowserLiveViewWithResponse`, `NewCreateAgentBrowserLiveViewRequest`, `ParseCreateAgentBrowserLiveViewResponse` and `CreateAgentBrowserLiveViewResponse`.
+- Added the type `RetrieveAgentParams` and the field `JSON400` (with `GetJSON400`) on `RetrieveAgentResponse`.
+- Added the constants `OutputItemAddedEventTypeResponseOutputItemAdded`, `OutputItemDoneEventTypeResponseOutputItemDone`, `ResponseCompletedEventTypeResponseCompleted`, `ResponseCreatedEventTypeResponseCreated`, `ResponseInProgressEventTypeResponseInProgress` and `ResponseIncompleteEventTypeResponseIncomplete`, each with a `Valid` method.
+- Added the constant `ReasoningConfigEffortNone`.
+- Added the fields `Metadata`, `SafetyIdentifier`, `Truncation` and `User` to `ResponsesRequest`, with the type `ResponsesRequestTruncation` (`ResponsesRequestTruncationAuto`, `ResponsesRequestTruncationDisabled`).
+- Added request echo fields to `ResponsesResponse`: `Background`, `CompletedAt`, `FrequencyPenalty`, `Instructions`, `MaxOutputTokens`, `Metadata`, `PresencePenalty`, `Preset`, `PromptCacheOptions`, `Reasoning`, `SafetyIdentifier`, `ServiceTier`, `Store`, `Temperature`, `Tools`, `TopP`, `Truncation` and `User`. Added the types `ResponsesResponsePromptCacheOptionsMode` (`...Explicit`, `...Implicit`) and `ResponsesResponse_Tools_Item`.
+
 ## v0.9.1, 2026-12-22
 
 - Added the fields `Latitude` and `Longitude` (both `*float64`) to `ApiSearchRequest`. They set the user's location for searches such as `coffee shops near me`. Latitude is -90 to 90 and longitude is -180 to 180. Send them together.

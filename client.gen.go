@@ -5269,6 +5269,36 @@ func (e OrchestratorRoutingReasoningEffort) Valid() bool {
 	}
 }
 
+// Defines values for OutputItemAddedEventType.
+const (
+	OutputItemAddedEventTypeResponseOutputItemAdded OutputItemAddedEventType = "response.output_item.added"
+)
+
+// Valid indicates whether the value is a known member of the OutputItemAddedEventType enum.
+func (e OutputItemAddedEventType) Valid() bool {
+	switch e {
+	case OutputItemAddedEventTypeResponseOutputItemAdded:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OutputItemDoneEventType.
+const (
+	OutputItemDoneEventTypeResponseOutputItemDone OutputItemDoneEventType = "response.output_item.done"
+)
+
+// Valid indicates whether the value is a known member of the OutputItemDoneEventType enum.
+func (e OutputItemDoneEventType) Valid() bool {
+	switch e {
+	case OutputItemDoneEventTypeResponseOutputItemDone:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PeopleSearchResultsOutputItemType.
 const (
 	PeopleSearchResultsOutputItemTypePeopleSearchResults PeopleSearchResultsOutputItemType = "people_search_results"
@@ -5489,6 +5519,7 @@ const (
 	ReasoningConfigEffortMax     ReasoningConfigEffort = "max"
 	ReasoningConfigEffortMedium  ReasoningConfigEffort = "medium"
 	ReasoningConfigEffortMinimal ReasoningConfigEffort = "minimal"
+	ReasoningConfigEffortNone    ReasoningConfigEffort = "none"
 	ReasoningConfigEffortXhigh   ReasoningConfigEffort = "xhigh"
 )
 
@@ -5504,6 +5535,8 @@ func (e ReasoningConfigEffort) Valid() bool {
 	case ReasoningConfigEffortMedium:
 		return true
 	case ReasoningConfigEffortMinimal:
+		return true
+	case ReasoningConfigEffortNone:
 		return true
 	case ReasoningConfigEffortXhigh:
 		return true
@@ -5524,6 +5557,36 @@ func (e RequireApproval0) Valid() bool {
 	case RequireApproval0Always:
 		return true
 	case RequireApproval0Never:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponseCompletedEventType.
+const (
+	ResponseCompletedEventTypeResponseCompleted ResponseCompletedEventType = "response.completed"
+)
+
+// Valid indicates whether the value is a known member of the ResponseCompletedEventType enum.
+func (e ResponseCompletedEventType) Valid() bool {
+	switch e {
+	case ResponseCompletedEventTypeResponseCompleted:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponseCreatedEventType.
+const (
+	ResponseCreatedEventTypeResponseCreated ResponseCreatedEventType = "response.created"
+)
+
+// Valid indicates whether the value is a known member of the ResponseCreatedEventType enum.
+func (e ResponseCreatedEventType) Valid() bool {
+	switch e {
+	case ResponseCreatedEventTypeResponseCreated:
 		return true
 	default:
 		return false
@@ -5575,6 +5638,21 @@ func (e ResponseFormatTextType) Valid() bool {
 	}
 }
 
+// Defines values for ResponseInProgressEventType.
+const (
+	ResponseInProgressEventTypeResponseInProgress ResponseInProgressEventType = "response.in_progress"
+)
+
+// Valid indicates whether the value is a known member of the ResponseInProgressEventType enum.
+func (e ResponseInProgressEventType) Valid() bool {
+	switch e {
+	case ResponseInProgressEventTypeResponseInProgress:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ResponseIncludable.
 const (
 	ResponseIncludableFileSearchCallResults ResponseIncludable = "file_search_call.results"
@@ -5584,6 +5662,21 @@ const (
 func (e ResponseIncludable) Valid() bool {
 	switch e {
 	case ResponseIncludableFileSearchCallResults:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponseIncompleteEventType.
+const (
+	ResponseIncompleteEventTypeResponseIncomplete ResponseIncompleteEventType = "response.incomplete"
+)
+
+// Valid indicates whether the value is a known member of the ResponseIncompleteEventType enum.
+func (e ResponseIncompleteEventType) Valid() bool {
+	switch e {
+	case ResponseIncompleteEventTypeResponseIncomplete:
 		return true
 	default:
 		return false
@@ -5641,6 +5734,42 @@ const (
 func (e ResponsesObjectType) Valid() bool {
 	switch e {
 	case ResponsesObjectTypeResponse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesRequestTruncation.
+const (
+	ResponsesRequestTruncationAuto     ResponsesRequestTruncation = "auto"
+	ResponsesRequestTruncationDisabled ResponsesRequestTruncation = "disabled"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesRequestTruncation enum.
+func (e ResponsesRequestTruncation) Valid() bool {
+	switch e {
+	case ResponsesRequestTruncationAuto:
+		return true
+	case ResponsesRequestTruncationDisabled:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesResponsePromptCacheOptionsMode.
+const (
+	ResponsesResponsePromptCacheOptionsModeExplicit ResponsesResponsePromptCacheOptionsMode = "explicit"
+	ResponsesResponsePromptCacheOptionsModeImplicit ResponsesResponsePromptCacheOptionsMode = "implicit"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesResponsePromptCacheOptionsMode enum.
+func (e ResponsesResponsePromptCacheOptionsMode) Valid() bool {
+	switch e {
+	case ResponsesResponsePromptCacheOptionsModeExplicit:
+		return true
+	case ResponsesResponsePromptCacheOptionsModeImplicit:
 		return true
 	default:
 		return false
@@ -10096,7 +10225,7 @@ type OrchestratorChatCreateChatCompletionRequest struct {
 	// SafetyIdentifier Accepted for SDK compatibility; not forwarded to the model.
 	SafetyIdentifier *string `json:"safety_identifier,omitempty"`
 
-	// ServiceTier Processing tier for the request. `flex` halves token rates on supported OpenAI models. Google Gemini Flash models accept `flex` at the listed rates, with no discount, and a `flex` request on these models can take longer than a default request. `auto` and `default` are equivalent.
+	// ServiceTier Processing tier for the request. OpenAI models accept `fast` as an alias for `priority`. Other models return HTTP 400 for either value. `flex` halves token rates on supported OpenAI models. Google Gemini Flash models accept `flex` at the listed rates, with no discount, and a `flex` request on these models can take longer than a default request. `auto` and `default` are equivalent.
 	ServiceTier *OrchestratorChatServiceTier `json:"service_tier,omitempty"`
 
 	// Stop One stop string, or an array of at most 4. On models that honor stop sequences, output ends at the first match. Some models accept the field without applying it.
@@ -10172,7 +10301,7 @@ type OrchestratorChatCreateChatCompletionResponse struct {
 	// Object Always `"chat.completion"`.
 	Object OrchestratorChatCreateChatCompletionResponseObject `json:"object"`
 
-	// ServiceTier The processing tier that served the request, or `null` when none is reported.
+	// ServiceTier The processing tier that served the request, or `null` when none is reported. For `fast` or `priority`, the `openai/gpt-6*` models report `fast` and `openai/gpt-5.4-nano` reports `default`. All other OpenAI models report `priority`.
 	ServiceTier *OrchestratorChatServiceTier `json:"service_tier,omitempty"`
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	SystemFingerprint *string `json:"system_fingerprint,omitempty"`
@@ -10250,7 +10379,7 @@ type OrchestratorChatCreateModelResponseProperties struct {
 	// SafetyIdentifier Accepted for SDK compatibility; not forwarded to the model.
 	SafetyIdentifier *string `json:"safety_identifier,omitempty"`
 
-	// ServiceTier Processing tier for the request. `flex` halves token rates on supported OpenAI models. Google Gemini Flash models accept `flex` at the listed rates, with no discount, and a `flex` request on these models can take longer than a default request. `auto` and `default` are equivalent.
+	// ServiceTier Processing tier for the request. OpenAI models accept `fast` as an alias for `priority`. Other models return HTTP 400 for either value. `flex` halves token rates on supported OpenAI models. Google Gemini Flash models accept `flex` at the listed rates, with no discount, and a `flex` request on these models can take longer than a default request. `auto` and `default` are equivalent.
 	ServiceTier *OrchestratorChatServiceTier `json:"service_tier,omitempty"`
 
 	// Temperature Controls randomness in token selection. Anthropic models accept 0 to 1; other models accept 0 to 2. Higher values produce more varied output. Some models reject requests that set both `temperature` and `top_p`.
@@ -10386,7 +10515,7 @@ type OrchestratorChatModelResponseProperties struct {
 	// SafetyIdentifier Accepted for SDK compatibility; not forwarded to the model.
 	SafetyIdentifier *string `json:"safety_identifier,omitempty"`
 
-	// ServiceTier Processing tier for the request. `flex` halves token rates on supported OpenAI models. Google Gemini Flash models accept `flex` at the listed rates, with no discount, and a `flex` request on these models can take longer than a default request. `auto` and `default` are equivalent.
+	// ServiceTier Processing tier for the request. OpenAI models accept `fast` as an alias for `priority`. Other models return HTTP 400 for either value. `flex` halves token rates on supported OpenAI models. Google Gemini Flash models accept `flex` at the listed rates, with no discount, and a `flex` request on these models can take longer than a default request. `auto` and `default` are equivalent.
 	ServiceTier *OrchestratorChatServiceTier `json:"service_tier,omitempty"`
 
 	// Temperature Controls randomness in token selection. Anthropic models accept 0 to 1; other models accept 0 to 2. Higher values produce more varied output. Some models reject requests that set both `temperature` and `top_p`.
@@ -11158,8 +11287,10 @@ type OrchestratorResponsesCreateResponseBody struct {
 	Routing *OrchestratorResponsesCreateResponseBody_Routing `json:"routing,omitempty"`
 
 	// SafetyIdentifier A stable identifier used for safety monitoring and abuse detection.
-	SafetyIdentifier *string                               `json:"safety_identifier,omitempty"`
-	ServiceTier      *OrchestratorResponsesServiceTierEnum `json:"service_tier,omitempty"`
+	SafetyIdentifier *string `json:"safety_identifier,omitempty"`
+
+	// ServiceTier Processing tier for the request. OpenAI models accept `fast` as an alias for `priority`. Other models return HTTP 200 for both values, but the response `service_tier` is not `fast` or `priority`.
+	ServiceTier *OrchestratorResponsesServiceTierEnum `json:"service_tier,omitempty"`
 
 	// Stream Whether to stream response events as server-sent events.
 	Stream *bool `json:"stream,omitempty"`
@@ -12551,7 +12682,7 @@ type OrchestratorResponsesResponseResource struct {
 	// SafetyIdentifier A stable identifier that was used for safety monitoring and abuse detection.
 	SafetyIdentifier *string `json:"safety_identifier"`
 
-	// ServiceTier The service tier that was used for this response.
+	// ServiceTier The processing tier that served the request. For `fast` or `priority`, the `openai/gpt-6*` models report `fast` and `openai/gpt-5.4-nano` reports `default`. All other OpenAI models report `priority`.
 	ServiceTier string `json:"service_tier"`
 
 	// Status The status that was set for the response.
@@ -12605,7 +12736,7 @@ type OrchestratorResponsesResponsesToolParam struct {
 	union json.RawMessage
 }
 
-// OrchestratorResponsesServiceTierEnum defines model for OrchestratorResponsesServiceTierEnum.
+// OrchestratorResponsesServiceTierEnum Processing tier for the request. OpenAI models accept `fast` as an alias for `priority`. Other models return HTTP 200 for both values, but the response `service_tier` is not `fast` or `priority`.
 type OrchestratorResponsesServiceTierEnum string
 
 // OrchestratorResponsesSpecificFunctionParam defines model for OrchestratorResponsesSpecificFunctionParam.
@@ -12876,11 +13007,12 @@ type OutputItemAddedEvent struct {
 	OutputIndex int64      `json:"output_index"`
 
 	// SequenceNumber Monotonically increasing sequence number for event ordering
-	SequenceNumber int64 `json:"sequence_number"`
-
-	// Type SSE event type discriminator
-	Type EventType `json:"type"`
+	SequenceNumber int64                    `json:"sequence_number"`
+	Type           OutputItemAddedEventType `json:"type"`
 }
+
+// OutputItemAddedEventType defines model for OutputItemAddedEvent.Type.
+type OutputItemAddedEventType string
 
 // OutputItemDoneEvent Output item done event (type: "response.output_item.done").
 // Emitted when an output item (message or tool call) completes.
@@ -12889,11 +13021,12 @@ type OutputItemDoneEvent struct {
 	OutputIndex int64      `json:"output_index"`
 
 	// SequenceNumber Monotonically increasing sequence number for event ordering
-	SequenceNumber int64 `json:"sequence_number"`
-
-	// Type SSE event type discriminator
-	Type EventType `json:"type"`
+	SequenceNumber int64                   `json:"sequence_number"`
+	Type           OutputItemDoneEventType `json:"type"`
 }
+
+// OutputItemDoneEventType defines model for OutputItemDoneEvent.Type.
+type OutputItemDoneEventType string
 
 // OutputTokensDetails defines model for OutputTokensDetails.
 type OutputTokensDetails struct {
@@ -12902,11 +13035,11 @@ type OutputTokensDetails struct {
 
 // PeopleSearchResultsOutputItem Intermediate output item emitted when the people_search tool runs. Mirrors the shape of search_results: the agent's generated queries plus a list of per-person result entries.
 type PeopleSearchResultsOutputItem struct {
-	// Queries Search queries the agent generated for this people_search invocation.
+	// Queries Search queries for this `people_search` call. The value is `null` in `response.output_item.added`.
 	Queries *[]string `json:"queries,omitempty"`
 
-	// Results Per-person result entries. Shape matches SearchResult (id, url, title, snippet, source, last_updated).
-	Results []SearchResult                    `json:"results"`
+	// Results Result entries for each person, using the `SearchResult` fields. The value is `null` when the search returns no results or in `response.output_item.added`.
+	Results *[]SearchResult                   `json:"results"`
 	Type    PeopleSearchResultsOutputItemType `json:"type"`
 }
 
@@ -13117,11 +13250,12 @@ type ResponseCompletedEvent struct {
 	Response *ResponsesResponse `json:"response,omitempty"`
 
 	// SequenceNumber Monotonically increasing sequence number for event ordering
-	SequenceNumber int64 `json:"sequence_number"`
-
-	// Type SSE event type discriminator
-	Type EventType `json:"type"`
+	SequenceNumber int64                      `json:"sequence_number"`
+	Type           ResponseCompletedEventType `json:"type"`
 }
+
+// ResponseCompletedEventType defines model for ResponseCompletedEvent.Type.
+type ResponseCompletedEventType string
 
 // ResponseCreatedEvent Response created event (type: "response.created").
 // Contains the initial response object.
@@ -13130,11 +13264,12 @@ type ResponseCreatedEvent struct {
 	Response *ResponsesResponse `json:"response,omitempty"`
 
 	// SequenceNumber Monotonically increasing sequence number for event ordering
-	SequenceNumber int64 `json:"sequence_number"`
-
-	// Type SSE event type discriminator
-	Type EventType `json:"type"`
+	SequenceNumber int64                    `json:"sequence_number"`
+	Type           ResponseCreatedEventType `json:"type"`
 }
+
+// ResponseCreatedEventType defines model for ResponseCreatedEvent.Type.
+type ResponseCreatedEventType string
 
 // ResponseFailedEvent Response failed event (type: "response.failed").
 // Contains error details when streaming fails.
@@ -13214,11 +13349,12 @@ type ResponseInProgressEvent struct {
 	Response *ResponsesResponse `json:"response,omitempty"`
 
 	// SequenceNumber Monotonically increasing sequence number for event ordering
-	SequenceNumber int64 `json:"sequence_number"`
-
-	// Type SSE event type discriminator
-	Type EventType `json:"type"`
+	SequenceNumber int64                       `json:"sequence_number"`
+	Type           ResponseInProgressEventType `json:"type"`
 }
+
+// ResponseInProgressEventType defines model for ResponseInProgressEvent.Type.
+type ResponseInProgressEventType string
 
 // ResponseIncludable Extra output data to include in the response. `file_search_call.results` adds `results`, and metadata `answers`, to each `file_search_call` output item; without it those fields are left out.
 type ResponseIncludable string
@@ -13230,11 +13366,12 @@ type ResponseIncompleteEvent struct {
 	Response ResponsesResponse `json:"response"`
 
 	// SequenceNumber Monotonically increasing sequence number for event ordering
-	SequenceNumber int64 `json:"sequence_number"`
-
-	// Type SSE event type discriminator
-	Type EventType `json:"type"`
+	SequenceNumber int64                       `json:"sequence_number"`
+	Type           ResponseIncompleteEventType `json:"type"`
 }
+
+// ResponseIncompleteEventType defines model for ResponseIncompleteEvent.Type.
+type ResponseIncompleteEventType string
 
 // ResponseSandboxCreatedEvent Sandbox created event (type: "response.sandbox.created").
 // Sent when the sandbox for the response is ready.
@@ -13375,6 +13512,9 @@ type ResponsesRequest struct {
 	// Must be >= 1 if specified. Maximum allowed is 500.
 	MaxSteps *int32 `json:"max_steps,omitempty"`
 
+	// Metadata Key-value pairs to attach to the request. You can send a maximum of 16 pairs. A key has a maximum of 64 characters. A value is a string with a maximum of 512 characters. The response returns the same pairs in `metadata`.
+	Metadata *map[string]string `json:"metadata,omitempty"`
+
 	// Model Model ID in provider/model format (e.g., "openai/gpt-5.6-terra", "anthropic/claude-sonnet-5-5").
 	// If models is also provided, models takes precedence.
 	// Required if neither models nor effort is provided.
@@ -13405,6 +13545,9 @@ type ResponsesRequest struct {
 	// ResponseFormat Specifies the desired output format for the model response
 	ResponseFormat *ResponseFormat `json:"response_format,omitempty"`
 
+	// SafetyIdentifier A stable identifier for your end user. It has a maximum of 64 characters. The response returns the same value in `safety_identifier`.
+	SafetyIdentifier *string `json:"safety_identifier,omitempty"`
+
 	// Skills Built-in, request-scoped inline, and organization-owned custom skills available to the model. Skill metadata is disclosed to the model up front; full instructions are loaded on demand through the load_skill tool. Selecting any skill enables the sandbox tool for the request. Requests with skills run on the durable backend and skills are not echoed back on Response objects.
 	Skills *[]Skill `json:"skills,omitempty"`
 
@@ -13425,10 +13568,25 @@ type ResponsesRequest struct {
 
 	// TopP OpenAI-compatible nucleus sampling parameter forwarded to generation.
 	TopP *float64 `json:"top_p,omitempty"`
+
+	// Truncation Set the truncation mode to `auto` or `disabled`. If you omit this field or send `null`, the response returns an empty string. An empty string is not a valid request value.
+	Truncation *ResponsesRequestTruncation `json:"truncation,omitempty"`
+
+	// User An identifier for your end user. The response returns the same value in `user`.
+	User *string `json:"user,omitempty"`
 }
+
+// ResponsesRequestTruncation defines model for ResponsesRequest.Truncation.
+type ResponsesRequestTruncation string
 
 // ResponsesResponse Non-streaming response returned when stream is false
 type ResponsesResponse struct {
+	// Background The `background` value from the request. `false` when the request does not set it.
+	Background *bool `json:"background,omitempty"`
+
+	// CompletedAt Unix timestamp. For a completed response, the value is equal to `created_at`. The value is `null` when the `status` is `queued`, `in_progress`, `incomplete`, or `cancelled`.
+	CompletedAt *int64 `json:"completed_at,omitempty"`
+
 	// CreatedAt Unix timestamp when the response was created
 	CreatedAt int64 `json:"created_at"`
 
@@ -13444,11 +13602,23 @@ type ResponsesResponse struct {
 	// Error Error details if the response failed
 	Error *ErrorInfo `json:"error,omitempty"`
 
+	// FrequencyPenalty The API returns `0`.
+	FrequencyPenalty *float64 `json:"frequency_penalty,omitempty"`
+
 	// Id Unique identifier for the response
 	Id string `json:"id"`
 
 	// IncompleteDetails Details about why the response stopped before it was complete. Set when `status` is `incomplete` or `cancelled`. `null` when `status` is `in_progress` or `completed`.
 	IncompleteDetails *IncompleteDetails `json:"incomplete_details,omitempty"`
+
+	// Instructions The `instructions` value from the request, or `null`.
+	Instructions *string `json:"instructions,omitempty"`
+
+	// MaxOutputTokens The `max_output_tokens` value from the request, or `null`.
+	MaxOutputTokens *int `json:"max_output_tokens,omitempty"`
+
+	// Metadata The `metadata` object from the request. An empty object when the request does not set it.
+	Metadata *map[string]interface{} `json:"metadata,omitempty"`
 
 	// Model Model used for generation
 	Model string `json:"model"`
@@ -13459,11 +13629,64 @@ type ResponsesResponse struct {
 	// Output Array of output items (messages, search results, tool calls)
 	Output []OutputItem `json:"output"`
 
+	// PresencePenalty The API returns `0`.
+	PresencePenalty *float64 `json:"presence_penalty,omitempty"`
+
+	// Preset Deprecated. The earlier name of `effort`. Present only when the request used an effort level. Has the same value as `effort`.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Preset *string `json:"preset,omitempty"`
+
+	// PromptCacheOptions An object with the `mode` value from `prompt_cache_options` in the request. The response does not return `ttl`. Present only when the request sets `prompt_cache_options.mode`.
+	PromptCacheOptions *struct {
+		// Mode The prompt cache mode from the request.
+		Mode ResponsesResponsePromptCacheOptionsMode `json:"mode"`
+	} `json:"prompt_cache_options,omitempty"`
+
+	// Reasoning Has the `effort` value from `reasoning` in the request. The value is `null` when the request does not have `reasoning`.
+	Reasoning *struct {
+		// Effort The `reasoning.effort` value from the request, or `null`.
+		Effort *string `json:"effort,omitempty"`
+	} `json:"reasoning,omitempty"`
+
+	// SafetyIdentifier The `safety_identifier` value from the request, or `null`.
+	SafetyIdentifier *string `json:"safety_identifier,omitempty"`
+
+	// ServiceTier The service tier of the response. See [Service tiers](/docs/agent-api/models#service-tiers).
+	ServiceTier *string `json:"service_tier,omitempty"`
+
 	// Status Status of the response
 	Status Status `json:"status"`
 
+	// Store The `store` setting applied to this response.
+	Store *bool `json:"store,omitempty"`
+
+	// Temperature The `temperature` value from the request. `1` when the request does not set it.
+	Temperature *float64 `json:"temperature,omitempty"`
+
+	// Tools The tools that the model can use for this response.
+	Tools *[]ResponsesResponse_Tools_Item `json:"tools,omitempty"`
+
+	// TopP The `top_p` value from the request. `1` when the request does not set it.
+	TopP *float64 `json:"top_p,omitempty"`
+
+	// Truncation The `truncation` value from the request, or an empty string if you omitted it or sent `null`.
+	Truncation *string `json:"truncation,omitempty"`
+
 	// Usage Token usage and cost information
 	Usage *ResponsesUsage `json:"usage,omitempty"`
+
+	// User The `user` value from the request, or `null`.
+	User *string `json:"user,omitempty"`
+}
+
+// ResponsesResponsePromptCacheOptionsMode The prompt cache mode from the request.
+type ResponsesResponsePromptCacheOptionsMode string
+
+// ResponsesResponse_Tools_Item defines model for ResponsesResponse.tools.Item.
+type ResponsesResponse_Tools_Item struct {
+	// Type The tool type, for example `web_search`.
+	Type                 string                 `json:"type"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 // ResponsesUsage Token usage and cost information for a Responses API request
@@ -13727,8 +13950,10 @@ type SearchResult struct {
 // SearchResultsEvent Search results event (type: "response.reasoning.search_results").
 // Contains search results returned.
 type SearchResultsEvent struct {
-	CallId  string         `json:"call_id"`
-	Results []SearchResult `json:"results"`
+	CallId string `json:"call_id"`
+
+	// Results Search results for the step. The value is `null` when the search returns no results.
+	Results *[]SearchResult `json:"results"`
 
 	// SequenceNumber Monotonically increasing sequence number for event ordering
 	SequenceNumber int64   `json:"sequence_number"`
@@ -13743,8 +13968,11 @@ type SearchResultsEvent struct {
 
 // SearchResultsOutputItem defines model for SearchResultsOutputItem.
 type SearchResultsOutputItem struct {
-	Queries *[]string                   `json:"queries,omitempty"`
-	Results []SearchResult              `json:"results"`
+	// Queries Search queries for this `web_search` call. The value is `null` in `response.output_item.added`.
+	Queries *[]string `json:"queries,omitempty"`
+
+	// Results Search results for this `web_search` call. The value is `null` when the search returns no results or in `response.output_item.added`.
+	Results *[]SearchResult             `json:"results"`
 	Type    SearchResultsOutputItemType `json:"type"`
 }
 
@@ -14269,6 +14497,15 @@ type ListAdminAuditEventsV1AdminAuditEventsGetParams struct {
 	BeforeId *string `form:"before_id,omitempty" json:"before_id,omitempty"`
 }
 
+// RetrieveAgentParams defines parameters for RetrieveAgent.
+type RetrieveAgentParams struct {
+	// Stream Set `stream=true` to reconnect. This requires `starting_after`. See [Stream and reconnect](/docs/agent-api/background-mode#stream-and-reconnect).
+	Stream *bool `form:"stream,omitempty" json:"stream,omitempty"`
+
+	// StartingAfter Use the last `sequence_number` you received. The API skips numbered events at or below this value. It ignores this parameter unless you set `stream=true`.
+	StartingAfter *int64 `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+}
+
 // RetrieveAgentChildParams defines parameters for RetrieveAgentChild.
 type RetrieveAgentChildParams struct {
 	// Stream If true, returns an SSE stream of the child's events with `sequence_number > starting_after`. Requires `starting_after`.
@@ -14319,8 +14556,8 @@ type ListBatchesParams struct {
 	// Limit Maximum number of batches to return
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
 
-	// AfterId Batch id to start after, the `last_id` of the previous page
-	AfterId *string `form:"after_id,omitempty" json:"after_id,omitempty"`
+	// After Batch id to start after, the `last_id` of the previous page
+	After *string `form:"after,omitempty" json:"after,omitempty"`
 }
 
 // CreateBatchParams defines parameters for CreateBatch.
@@ -14334,8 +14571,8 @@ type ListFilesParams struct {
 	// Limit Maximum number of files to return
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
 
-	// AfterId File id to start after, the `last_id` of the previous page
-	AfterId *string `form:"after_id,omitempty" json:"after_id,omitempty"`
+	// After File id to start after, the `last_id` of the previous page
+	After *string `form:"after,omitempty" json:"after,omitempty"`
 
 	// Order Sort order, `desc` for newest first
 	Order *ListFilesParamsOrder `form:"order,omitempty" json:"order,omitempty"`
@@ -14783,6 +15020,72 @@ func (a McpToolDef_Annotations) MarshalJSON() ([]byte, error) {
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'read_only': %w", err)
 		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for ResponsesResponse_Tools_Item. Returns the specified
+// element and whether it was found
+func (a ResponsesResponse_Tools_Item) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for ResponsesResponse_Tools_Item
+func (a *ResponsesResponse_Tools_Item) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for ResponsesResponse_Tools_Item to handle AdditionalProperties
+func (a *ResponsesResponse_Tools_Item) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["type"]; found {
+		err = json.Unmarshal(raw, &a.Type)
+		if err != nil {
+			return fmt.Errorf("error reading 'type': %w", err)
+		}
+		delete(object, "type")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for ResponsesResponse_Tools_Item to handle AdditionalProperties
+func (a ResponsesResponse_Tools_Item) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	object["type"], err = json.Marshal(a.Type)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'type': %w", err)
 	}
 
 	for fieldName, field := range a.AdditionalProperties {
@@ -29432,10 +29735,10 @@ type ClientInterface interface {
 
 	// RetrieveAgent Retrieve Agent Response
 	//
-	// Retrieve a response created earlier. Returns a JSON snapshot of the response. Only responses created with `store` omitted or `true` can be retrieved; `store: false` responses return a 404.
+	// Retrieve a response created earlier. Returns a JSON snapshot of the response. Only responses created with `store` omitted or `true` can be retrieved; `store: false` responses return a 404. With `stream=true` and a valid `starting_after`, the API returns an SSE stream.
 	//
 	// Corresponds with GET /v1/agent/{id} (the `RetrieveAgent` operationId).
-	RetrieveAgent(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	RetrieveAgent(ctx context.Context, id string, params *RetrieveAgentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RetrieveAgentChild Retrieve Child Agent
 	//
@@ -29450,6 +29753,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/agent/{id}/agents/{agent}/cancel (the `CancelAgentChild` operationId).
 	CancelAgentChild(ctx context.Context, id string, agent string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateAgentBrowserLiveView Create Browser Live View Link
+	//
+	// Returns a link to a viewer page. The viewer page shows the browser of response `{id}` while the request runs. Send your API key and no body. Each call returns a new link. The viewer page needs no API key, so a person who has the link can watch the browser. The API does not make sure that the response exists or that it has the `browser` tool. For such an `id`, the API returns a link, and the viewer page shows `Waiting for the browser…`. See [Watch the Browser](/docs/agent-api/tools/browser#watch-the-browser).
+	//
+	// Corresponds with POST /v1/agent/{id}/browser/live_view (the `CreateAgentBrowserLiveView` operationId).
+	CreateAgentBrowserLiveView(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CancelAgentResponse Cancel Agent Response
 	//
@@ -30150,11 +30460,11 @@ func (c *Client) CreateAgent(ctx context.Context, body CreateAgentJSONRequestBod
 
 // RetrieveAgent Retrieve Agent Response
 //
-// Retrieve a response created earlier. Returns a JSON snapshot of the response. Only responses created with `store` omitted or `true` can be retrieved; `store: false` responses return a 404.
+// Retrieve a response created earlier. Returns a JSON snapshot of the response. Only responses created with `store` omitted or `true` can be retrieved; `store: false` responses return a 404. With `stream=true` and a valid `starting_after`, the API returns an SSE stream.
 //
 // Corresponds with GET /v1/agent/{id} (the `RetrieveAgent` operationId).
-func (c *Client) RetrieveAgent(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRetrieveAgentRequest(c.Server, id)
+func (c *Client) RetrieveAgent(ctx context.Context, id string, params *RetrieveAgentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRetrieveAgentRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
 	}
@@ -30189,6 +30499,23 @@ func (c *Client) RetrieveAgentChild(ctx context.Context, id string, agent string
 // Corresponds with POST /v1/agent/{id}/agents/{agent}/cancel (the `CancelAgentChild` operationId).
 func (c *Client) CancelAgentChild(ctx context.Context, id string, agent string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCancelAgentChildRequest(c.Server, id, agent)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateAgentBrowserLiveView Create Browser Live View Link
+//
+// Returns a link to a viewer page. The viewer page shows the browser of response `{id}` while the request runs. Send your API key and no body. Each call returns a new link. The viewer page needs no API key, so a person who has the link can watch the browser. The API does not make sure that the response exists or that it has the `browser` tool. For such an `id`, the API returns a link, and the viewer page shows `Waiting for the browser…`. See [Watch the Browser](/docs/agent-api/tools/browser#watch-the-browser).
+//
+// Corresponds with POST /v1/agent/{id}/browser/live_view (the `CreateAgentBrowserLiveView` operationId).
+func (c *Client) CreateAgentBrowserLiveView(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateAgentBrowserLiveViewRequest(c.Server, id)
 	if err != nil {
 		return nil, err
 	}
@@ -31530,7 +31857,7 @@ func NewCreateAgentRequestWithBody(server string, contentType string, body io.Re
 }
 
 // NewRetrieveAgentRequest constructs an http.Request for the RetrieveAgent method
-func NewRetrieveAgentRequest(server string, id string) (*http.Request, error) {
+func NewRetrieveAgentRequest(server string, id string, params *RetrieveAgentParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -31553,6 +31880,45 @@ func NewRetrieveAgentRequest(server string, id string) (*http.Request, error) {
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Stream != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "stream", *params.Stream, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int64"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -31667,6 +32033,40 @@ func NewCancelAgentChildRequest(server string, id string, agent string) (*http.R
 	}
 
 	operationPath := fmt.Sprintf("/v1/agent/%s/agents/%s/cancel", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateAgentBrowserLiveViewRequest constructs an http.Request for the CreateAgentBrowserLiveView method
+func NewCreateAgentBrowserLiveViewRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/agent/%s/browser/live_view", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -32052,9 +32452,9 @@ func NewListBatchesRequest(server string, params *ListBatchesParams) (*http.Requ
 
 		}
 
-		if params.AfterId != nil {
+		if params.After != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "after_id", *params.AfterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "after", *params.After, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -32401,9 +32801,9 @@ func NewListFilesRequest(server string, params *ListFilesParams) (*http.Request,
 
 		}
 
-		if params.AfterId != nil {
+		if params.After != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "after_id", *params.AfterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "after", *params.After, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -33806,12 +34206,12 @@ type ClientWithResponsesInterface interface {
 
 	// RetrieveAgentWithResponse Retrieve Agent Response
 	//
-	// Retrieve a response created earlier. Returns a JSON snapshot of the response. Only responses created with `store` omitted or `true` can be retrieved; `store: false` responses return a 404.
+	// Retrieve a response created earlier. Returns a JSON snapshot of the response. Only responses created with `store` omitted or `true` can be retrieved; `store: false` responses return a 404. With `stream=true` and a valid `starting_after`, the API returns an SSE stream.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/agent/{id} (the `RetrieveAgent` operationId).
-	RetrieveAgentWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*RetrieveAgentResponse, error)
+	RetrieveAgentWithResponse(ctx context.Context, id string, params *RetrieveAgentParams, reqEditors ...RequestEditorFn) (*RetrieveAgentResponse, error)
 
 	// RetrieveAgentChildWithResponse Retrieve Child Agent
 	//
@@ -33830,6 +34230,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/agent/{id}/agents/{agent}/cancel (the `CancelAgentChild` operationId).
 	CancelAgentChildWithResponse(ctx context.Context, id string, agent string, reqEditors ...RequestEditorFn) (*CancelAgentChildResponse, error)
+
+	// CreateAgentBrowserLiveViewWithResponse Create Browser Live View Link
+	//
+	// Returns a link to a viewer page. The viewer page shows the browser of response `{id}` while the request runs. Send your API key and no body. Each call returns a new link. The viewer page needs no API key, so a person who has the link can watch the browser. The API does not make sure that the response exists or that it has the `browser` tool. For such an `id`, the API returns a link, and the viewer page shows `Waiting for the browser…`. See [Watch the Browser](/docs/agent-api/tools/browser#watch-the-browser).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/agent/{id}/browser/live_view (the `CreateAgentBrowserLiveView` operationId).
+	CreateAgentBrowserLiveViewWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*CreateAgentBrowserLiveViewResponse, error)
 
 	// CancelAgentResponseWithResponse Cancel Agent Response
 	//
@@ -34831,6 +35240,8 @@ type RetrieveAgentResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ResponsesResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ApiError
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *struct {
 		// Error Error information returned when a request fails
@@ -34841,6 +35252,11 @@ type RetrieveAgentResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r RetrieveAgentResponse) GetJSON200() *ResponsesResponse {
 	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r RetrieveAgentResponse) GetJSON400() *ApiError {
+	return r.JSON400
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -35020,6 +35436,72 @@ func (r CancelAgentChildResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CancelAgentChildResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateAgentBrowserLiveViewResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// ExpiresAt The time when the link expires, in Unix seconds. This time is one hour after the request for the link.
+		ExpiresAt int64 `json:"expires_at"`
+
+		// Url The link to the viewer page. The text after `#` is a token for this response.
+		Url string `json:"url"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *struct {
+		// Error Error information returned when a request fails
+		Error *ErrorInfo `json:"error,omitempty"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CreateAgentBrowserLiveViewResponse) GetJSON200() *struct {
+	// ExpiresAt The time when the link expires, in Unix seconds. This time is one hour after the request for the link.
+	ExpiresAt int64 `json:"expires_at"`
+
+	// Url The link to the viewer page. The text after `#` is a token for this response.
+	Url string `json:"url"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateAgentBrowserLiveViewResponse) GetJSON400() *struct {
+	// Error Error information returned when a request fails
+	Error *ErrorInfo `json:"error,omitempty"`
+} {
+	return r.JSON400
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateAgentBrowserLiveViewResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateAgentBrowserLiveViewResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateAgentBrowserLiveViewResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateAgentBrowserLiveViewResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -38248,13 +38730,13 @@ func (c *ClientWithResponses) CreateAgentWithResponse(ctx context.Context, body 
 
 // RetrieveAgentWithResponse Retrieve Agent Response
 //
-// Retrieve a response created earlier. Returns a JSON snapshot of the response. Only responses created with `store` omitted or `true` can be retrieved; `store: false` responses return a 404.
+// Retrieve a response created earlier. Returns a JSON snapshot of the response. Only responses created with `store` omitted or `true` can be retrieved; `store: false` responses return a 404. With `stream=true` and a valid `starting_after`, the API returns an SSE stream.
 //
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/agent/{id} (the `RetrieveAgent` operationId).
-func (c *ClientWithResponses) RetrieveAgentWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*RetrieveAgentResponse, error) {
-	rsp, err := c.RetrieveAgent(ctx, id, reqEditors...)
+func (c *ClientWithResponses) RetrieveAgentWithResponse(ctx context.Context, id string, params *RetrieveAgentParams, reqEditors ...RequestEditorFn) (*RetrieveAgentResponse, error) {
+	rsp, err := c.RetrieveAgent(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -38289,6 +38771,21 @@ func (c *ClientWithResponses) CancelAgentChildWithResponse(ctx context.Context, 
 		return nil, err
 	}
 	return ParseCancelAgentChildResponse(rsp)
+}
+
+// CreateAgentBrowserLiveViewWithResponse Create Browser Live View Link
+//
+// Returns a link to a viewer page. The viewer page shows the browser of response `{id}` while the request runs. Send your API key and no body. Each call returns a new link. The viewer page needs no API key, so a person who has the link can watch the browser. The API does not make sure that the response exists or that it has the `browser` tool. For such an `id`, the API returns a link, and the viewer page shows `Waiting for the browser…`. See [Watch the Browser](/docs/agent-api/tools/browser#watch-the-browser).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/agent/{id}/browser/live_view (the `CreateAgentBrowserLiveView` operationId).
+func (c *ClientWithResponses) CreateAgentBrowserLiveViewWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*CreateAgentBrowserLiveViewResponse, error) {
+	rsp, err := c.CreateAgentBrowserLiveView(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAgentBrowserLiveViewResponse(rsp)
 }
 
 // CancelAgentResponseWithResponse Cancel Agent Response
@@ -39501,6 +39998,13 @@ func ParseRetrieveAgentResponse(rsp *http.Response) (*RetrieveAgentResponse, err
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest struct {
 			// Error Error information returned when a request fails
@@ -39510,6 +40014,9 @@ func ParseRetrieveAgentResponse(rsp *http.Response) (*RetrieveAgentResponse, err
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case rsp.StatusCode == 200:
+		// Content-type (text/event-stream) unsupported
 
 	}
 
@@ -39611,6 +40118,48 @@ func ParseCancelAgentChildResponse(rsp *http.Response) (*CancelAgentChildRespons
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateAgentBrowserLiveViewResponse parses an HTTP response from a CreateAgentBrowserLiveViewWithResponse call
+func ParseCreateAgentBrowserLiveViewResponse(rsp *http.Response) (*CreateAgentBrowserLiveViewResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateAgentBrowserLiveViewResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// ExpiresAt The time when the link expires, in Unix seconds. This time is one hour after the request for the link.
+			ExpiresAt int64 `json:"expires_at"`
+
+			// Url The link to the viewer page. The text after `#` is a token for this response.
+			Url string `json:"url"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			// Error Error information returned when a request fails
+			Error *ErrorInfo `json:"error,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	}
 
