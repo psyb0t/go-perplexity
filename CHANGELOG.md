@@ -2,6 +2,15 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.11.0, 2026-12-24
+
+- Breaking: `ClientInterface` gained `SearchImages`, `SearchImagesWithBody`, `SearchVideos` and `SearchVideosWithBody`. `ClientWithResponsesInterface` gained `SearchImagesWithResponse`, `SearchImagesWithBodyWithResponse`, `SearchVideosWithResponse` and `SearchVideosWithBodyWithResponse`. Custom implementations must add them.
+- Added the operation `(*Client).SearchImages` (POST `/v1/search/images`) with `SearchImagesWithBody`, `(*ClientWithResponses).SearchImagesWithResponse`, `SearchImagesWithBodyWithResponse`, `NewSearchImagesRequest`, `NewSearchImagesRequestWithBody`, `ParseSearchImagesResponse`, `SearchImagesJSONRequestBody`, `SearchImagesResponse` and `SearchImagesResponse429Headers`.
+- Added the operation `(*Client).SearchVideos` (POST `/v1/search/videos`) with the matching `SearchVideosWithBody`, `SearchVideosWithResponse`, `SearchVideosWithBodyWithResponse`, `NewSearchVideosRequest`, `NewSearchVideosRequestWithBody`, `ParseSearchVideosResponse`, `SearchVideosJSONRequestBody`, `SearchVideosResponse` and `SearchVideosResponse429Headers`.
+- Added the types `MediaSearchRequest` (`Query`, `Size`, `Country`), `MediaSearchErrorResponse`, `ImageSearchResponse`, `ImageSearchHit`, `VideoSearchResponse` and `VideoSearchHit`.
+- Added the constant `OrchestratorMessagesThinkingDisplayUpdates`, which `Valid` now accepts.
+- Updated the doc comment for `ServiceTier`: `flex` halves token rates on Google Gemini models too.
+
 ## v0.10.0, 2026-12-23
 
 - Breaking: `(*Client).RetrieveAgent`, `(*ClientWithResponses).RetrieveAgentWithResponse`, `NewRetrieveAgentRequest`, `ClientInterface.RetrieveAgent` and `ClientWithResponsesInterface.RetrieveAgentWithResponse` take a new `*RetrieveAgentParams` argument after the id. Pass `nil` for the old behavior.

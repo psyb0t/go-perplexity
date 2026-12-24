@@ -3710,6 +3710,7 @@ func (e OrchestratorMessagesThinkingConfigEnabledType) Valid() bool {
 const (
 	OrchestratorMessagesThinkingDisplayOmitted    OrchestratorMessagesThinkingDisplay = "omitted"
 	OrchestratorMessagesThinkingDisplaySummarized OrchestratorMessagesThinkingDisplay = "summarized"
+	OrchestratorMessagesThinkingDisplayUpdates    OrchestratorMessagesThinkingDisplay = "updates"
 )
 
 // Valid indicates whether the value is a known member of the OrchestratorMessagesThinkingDisplay enum.
@@ -3718,6 +3719,8 @@ func (e OrchestratorMessagesThinkingDisplay) Valid() bool {
 	case OrchestratorMessagesThinkingDisplayOmitted:
 		return true
 	case OrchestratorMessagesThinkingDisplaySummarized:
+		return true
+	case OrchestratorMessagesThinkingDisplayUpdates:
 		return true
 	default:
 		return false
@@ -8375,6 +8378,27 @@ type ImageSearchFilters struct {
 // ImageSearchFiltersFormatFilter defines model for ImageSearchFilters.FormatFilter.
 type ImageSearchFiltersFormatFilter string
 
+// ImageSearchHit defines model for ImageSearchHit.
+type ImageSearchHit struct {
+	// Height The height of the image in pixels, when known. The preview at `thumbnail_url` can have a different height.
+	Height *int `json:"height,omitempty"`
+
+	// Source The name or the domain of the site that has the image, when known.
+	Source *string `json:"source,omitempty"`
+
+	// ThumbnailUrl The URL of a preview image, when one exists.
+	ThumbnailUrl *string `json:"thumbnail_url,omitempty"`
+
+	// Title The title of the result.
+	Title string `json:"title"`
+
+	// Url The URL of the page that contains the image.
+	Url string `json:"url"`
+
+	// Width The width of the image in pixels, when known. The preview at `thumbnail_url` can have a different width.
+	Width *int `json:"width,omitempty"`
+}
+
 // ImageSearchQueriesEvent defines model for ImageSearchQueriesEvent.
 type ImageSearchQueriesEvent struct {
 	CallId         string   `json:"call_id"`
@@ -8384,6 +8408,15 @@ type ImageSearchQueriesEvent struct {
 
 	// Type SSE event type discriminator
 	Type EventType `json:"type"`
+}
+
+// ImageSearchResponse defines model for ImageSearchResponse.
+type ImageSearchResponse struct {
+	// Hits The ranked image results. The array has no more than `size` items and no more than 10 items. It can be empty.
+	Hits []ImageSearchHit `json:"hits"`
+
+	// Total The number of hits in `hits`. It is not the number of matches on the web.
+	Total int `json:"total"`
 }
 
 // ImageSearchResultsEvent defines model for ImageSearchResultsEvent.
@@ -8794,6 +8827,35 @@ type McpToolDef struct {
 type McpToolDef_Annotations struct {
 	ReadOnly             *bool                  `json:"read_only,omitempty"`
 	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// MediaSearchErrorResponse Error body returned by `POST /v1/search/images` and `POST /v1/search/videos`.
+type MediaSearchErrorResponse struct {
+	Error struct {
+		// Code HTTP status code.
+		Code int `json:"code"`
+
+		// Message Human-readable error message.
+		Message string `json:"message"`
+
+		// RequestId The request ID. `400` and `429` errors include it. `401` errors do not.
+		RequestId *string `json:"request_id,omitempty"`
+
+		// Type Error category, such as `invalid_request`, `invalid_api_key`, `forbidden`, `request_rate_limit_exceeded`, `internal_error`, or `gateway_timeout`.
+		Type string `json:"type"`
+	} `json:"error"`
+}
+
+// MediaSearchRequest Request body for `POST /v1/search/images` and `POST /v1/search/videos`.
+type MediaSearchRequest struct {
+	// Country The country code for the search, such as `US`. The API accepts any string and does not return an error for a value that is not a country code.
+	Country *string `json:"country,omitempty"`
+
+	// Query The search query. It must have at least one character that is not whitespace.
+	Query string `json:"query"`
+
+	// Size The maximum number of hits to return. The API accepts values from 1 to 100. A response has no more than 10 hits, also when `size` is more than 10.
+	Size *int `json:"size,omitempty"`
 }
 
 // MessageOutputItem defines model for MessageOutputItem.
@@ -10225,7 +10287,7 @@ type OrchestratorChatCreateChatCompletionRequest struct {
 	// SafetyIdentifier Accepted for SDK compatibility; not forwarded to the model.
 	SafetyIdentifier *string `json:"safety_identifier,omitempty"`
 
-	// ServiceTier Processing tier for the request. OpenAI models accept `fast` as an alias for `priority`. Other models return HTTP 400 for either value. `flex` halves token rates on supported OpenAI models. Google Gemini Flash models accept `flex` at the listed rates, with no discount, and a `flex` request on these models can take longer than a default request. `auto` and `default` are equivalent.
+	// ServiceTier Processing tier for the request. OpenAI models accept `fast` as an alias for `priority`. Other models return HTTP 400 for either value. `flex` halves token rates on supported OpenAI models and on Google Gemini models. A `flex` request on a Google Gemini model can take longer than a default request. `auto` and `default` are equivalent.
 	ServiceTier *OrchestratorChatServiceTier `json:"service_tier,omitempty"`
 
 	// Stop One stop string, or an array of at most 4. On models that honor stop sequences, output ends at the first match. Some models accept the field without applying it.
@@ -10379,7 +10441,7 @@ type OrchestratorChatCreateModelResponseProperties struct {
 	// SafetyIdentifier Accepted for SDK compatibility; not forwarded to the model.
 	SafetyIdentifier *string `json:"safety_identifier,omitempty"`
 
-	// ServiceTier Processing tier for the request. OpenAI models accept `fast` as an alias for `priority`. Other models return HTTP 400 for either value. `flex` halves token rates on supported OpenAI models. Google Gemini Flash models accept `flex` at the listed rates, with no discount, and a `flex` request on these models can take longer than a default request. `auto` and `default` are equivalent.
+	// ServiceTier Processing tier for the request. OpenAI models accept `fast` as an alias for `priority`. Other models return HTTP 400 for either value. `flex` halves token rates on supported OpenAI models and on Google Gemini models. A `flex` request on a Google Gemini model can take longer than a default request. `auto` and `default` are equivalent.
 	ServiceTier *OrchestratorChatServiceTier `json:"service_tier,omitempty"`
 
 	// Temperature Controls randomness in token selection. Anthropic models accept 0 to 1; other models accept 0 to 2. Higher values produce more varied output. Some models reject requests that set both `temperature` and `top_p`.
@@ -10515,7 +10577,7 @@ type OrchestratorChatModelResponseProperties struct {
 	// SafetyIdentifier Accepted for SDK compatibility; not forwarded to the model.
 	SafetyIdentifier *string `json:"safety_identifier,omitempty"`
 
-	// ServiceTier Processing tier for the request. OpenAI models accept `fast` as an alias for `priority`. Other models return HTTP 400 for either value. `flex` halves token rates on supported OpenAI models. Google Gemini Flash models accept `flex` at the listed rates, with no discount, and a `flex` request on these models can take longer than a default request. `auto` and `default` are equivalent.
+	// ServiceTier Processing tier for the request. OpenAI models accept `fast` as an alias for `priority`. Other models return HTTP 400 for either value. `flex` halves token rates on supported OpenAI models and on Google Gemini models. A `flex` request on a Google Gemini model can take longer than a default request. `auto` and `default` are equivalent.
 	ServiceTier *OrchestratorChatServiceTier `json:"service_tier,omitempty"`
 
 	// Temperature Controls randomness in token selection. Anthropic models accept 0 to 1; other models accept 0 to 2. Higher values produce more varied output. Some models reject requests that set both `temperature` and `top_p`.
@@ -14299,6 +14361,36 @@ type ValidationError_Loc_Item struct {
 	union json.RawMessage
 }
 
+// VideoSearchHit defines model for VideoSearchHit.
+type VideoSearchHit struct {
+	// Channel The channel that published the video, when known.
+	Channel *string `json:"channel,omitempty"`
+
+	// Duration The length of the video as text, such as `9:53` or `1:28:44`, when known.
+	Duration *string `json:"duration,omitempty"`
+
+	// Snippet Text that describes the video, when it exists. The text can be several thousand characters long.
+	Snippet *string `json:"snippet,omitempty"`
+
+	// Source The platform that has the video, such as `YouTube`, when known.
+	Source *string `json:"source,omitempty"`
+
+	// Title The title of the result.
+	Title string `json:"title"`
+
+	// Url The URL of the video.
+	Url string `json:"url"`
+}
+
+// VideoSearchResponse defines model for VideoSearchResponse.
+type VideoSearchResponse struct {
+	// Hits The ranked video results. The array has no more than `size` items and no more than 10 items. It can be empty.
+	Hits []VideoSearchHit `json:"hits"`
+
+	// Total The number of hits in `hits`. It is not the number of matches on the web.
+	Total int `json:"total"`
+}
+
 // VideoURL defines model for VideoURL.
 type VideoURL struct {
 	FrameInterval *VideoURL_FrameInterval `json:"frame_interval,omitempty"`
@@ -14752,6 +14844,12 @@ type CreateMonitorJSONRequestBody = CreateMonitorRequest
 
 // UpdateMonitorJSONRequestBody defines body for UpdateMonitor for application/json ContentType.
 type UpdateMonitorJSONRequestBody = UpdateMonitorRequest
+
+// SearchImagesJSONRequestBody defines body for SearchImages for application/json ContentType.
+type SearchImagesJSONRequestBody = MediaSearchRequest
+
+// SearchVideosJSONRequestBody defines body for SearchVideos for application/json ContentType.
+type SearchVideosJSONRequestBody = MediaSearchRequest
 
 // CreateSkillMultipartRequestBody defines body for CreateSkill for multipart/form-data ContentType.
 type CreateSkillMultipartRequestBody CreateSkillMultipartBody
@@ -30129,6 +30227,42 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/monitors/{monitor_id}/webhook/test (the `TestMonitorWebhook` operationId).
 	TestMonitorWebhook(ctx context.Context, monitorId MonitorId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// SearchImagesWithBody Search images
+	//
+	// Returns ranked image results for one query. The response is a list of hits, not a generated answer. A successful request is billed as one standard Search API request, also when the response has no hits; see [Search API pricing](/docs/getting-started/pricing#search-api-pricing). A request that fails is not billed.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/search/images (the `SearchImages` operationId).
+	SearchImagesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SearchImages Search images
+	//
+	// Returns ranked image results for one query. The response is a list of hits, not a generated answer. A successful request is billed as one standard Search API request, also when the response has no hits; see [Search API pricing](/docs/getting-started/pricing#search-api-pricing). A request that fails is not billed.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/search/images (the `SearchImages` operationId).
+	SearchImages(ctx context.Context, body SearchImagesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SearchVideosWithBody Search videos
+	//
+	// Returns ranked video results for one query. The response is a list of hits, not a generated answer. A successful request is billed as one standard Search API request, also when the response has no hits; see [Search API pricing](/docs/getting-started/pricing#search-api-pricing). A request that fails is not billed.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/search/videos (the `SearchVideos` operationId).
+	SearchVideosWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SearchVideos Search videos
+	//
+	// Returns ranked video results for one query. The response is a list of hits, not a generated answer. A successful request is billed as one standard Search API request, also when the response has no hits; see [Search API pricing](/docs/getting-started/pricing#search-api-pricing). A request that fails is not billed.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/search/videos (the `SearchVideos` operationId).
+	SearchVideos(ctx context.Context, body SearchVideosJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListSkills List skills
 	//
 	// Lists the skills in your Project, newest first.
@@ -31284,6 +31418,82 @@ func (c *Client) GetMonitorRun(ctx context.Context, monitorId MonitorId, runId M
 // Corresponds with POST /v1/monitors/{monitor_id}/webhook/test (the `TestMonitorWebhook` operationId).
 func (c *Client) TestMonitorWebhook(ctx context.Context, monitorId MonitorId, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTestMonitorWebhookRequest(c.Server, monitorId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SearchImagesWithBody Search images
+//
+// Returns ranked image results for one query. The response is a list of hits, not a generated answer. A successful request is billed as one standard Search API request, also when the response has no hits; see [Search API pricing](/docs/getting-started/pricing#search-api-pricing). A request that fails is not billed.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/search/images (the `SearchImages` operationId).
+func (c *Client) SearchImagesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSearchImagesRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SearchImages Search images
+//
+// Returns ranked image results for one query. The response is a list of hits, not a generated answer. A successful request is billed as one standard Search API request, also when the response has no hits; see [Search API pricing](/docs/getting-started/pricing#search-api-pricing). A request that fails is not billed.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/search/images (the `SearchImages` operationId).
+func (c *Client) SearchImages(ctx context.Context, body SearchImagesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSearchImagesRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SearchVideosWithBody Search videos
+//
+// Returns ranked video results for one query. The response is a list of hits, not a generated answer. A successful request is billed as one standard Search API request, also when the response has no hits; see [Search API pricing](/docs/getting-started/pricing#search-api-pricing). A request that fails is not billed.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/search/videos (the `SearchVideos` operationId).
+func (c *Client) SearchVideosWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSearchVideosRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SearchVideos Search videos
+//
+// Returns ranked video results for one query. The response is a list of hits, not a generated answer. A successful request is billed as one standard Search API request, also when the response has no hits; see [Search API pricing](/docs/getting-started/pricing#search-api-pricing). A request that fails is not billed.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/search/videos (the `SearchVideos` operationId).
+func (c *Client) SearchVideos(ctx context.Context, body SearchVideosJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSearchVideosRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -33495,6 +33705,86 @@ func NewTestMonitorWebhookRequest(server string, monitorId MonitorId) (*http.Req
 	return req, nil
 }
 
+// NewSearchImagesRequest calls the generic SearchImages builder with application/json body
+func NewSearchImagesRequest(server string, body SearchImagesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSearchImagesRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewSearchImagesRequestWithBody constructs an http.Request for the SearchImages method, with any body, and a specified content type
+func NewSearchImagesRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/search/images")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewSearchVideosRequest calls the generic SearchVideos builder with application/json body
+func NewSearchVideosRequest(server string, body SearchVideosJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSearchVideosRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewSearchVideosRequestWithBody constructs an http.Request for the SearchVideos method, with any body, and a specified content type
+func NewSearchVideosRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/search/videos")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewListSkillsRequest constructs an http.Request for the ListSkills method
 func NewListSkillsRequest(server string, params *ListSkillsParams) (*http.Request, error) {
 	var err error
@@ -34653,6 +34943,42 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/monitors/{monitor_id}/webhook/test (the `TestMonitorWebhook` operationId).
 	TestMonitorWebhookWithResponse(ctx context.Context, monitorId MonitorId, reqEditors ...RequestEditorFn) (*TestMonitorWebhookResponse, error)
+
+	// SearchImagesWithBodyWithResponse Search images
+	//
+	// Returns ranked image results for one query. The response is a list of hits, not a generated answer. A successful request is billed as one standard Search API request, also when the response has no hits; see [Search API pricing](/docs/getting-started/pricing#search-api-pricing). A request that fails is not billed.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/search/images (the `SearchImages` operationId).
+	SearchImagesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SearchImagesResponse, error)
+
+	// SearchImagesWithResponse Search images
+	//
+	// Returns ranked image results for one query. The response is a list of hits, not a generated answer. A successful request is billed as one standard Search API request, also when the response has no hits; see [Search API pricing](/docs/getting-started/pricing#search-api-pricing). A request that fails is not billed.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/search/images (the `SearchImages` operationId).
+	SearchImagesWithResponse(ctx context.Context, body SearchImagesJSONRequestBody, reqEditors ...RequestEditorFn) (*SearchImagesResponse, error)
+
+	// SearchVideosWithBodyWithResponse Search videos
+	//
+	// Returns ranked video results for one query. The response is a list of hits, not a generated answer. A successful request is billed as one standard Search API request, also when the response has no hits; see [Search API pricing](/docs/getting-started/pricing#search-api-pricing). A request that fails is not billed.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/search/videos (the `SearchVideos` operationId).
+	SearchVideosWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SearchVideosResponse, error)
+
+	// SearchVideosWithResponse Search videos
+	//
+	// Returns ranked video results for one query. The response is a list of hits, not a generated answer. A successful request is billed as one standard Search API request, also when the response has no hits; see [Search API pricing](/docs/getting-started/pricing#search-api-pricing). A request that fails is not billed.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/search/videos (the `SearchVideos` operationId).
+	SearchVideosWithResponse(ctx context.Context, body SearchVideosJSONRequestBody, reqEditors ...RequestEditorFn) (*SearchVideosResponse, error)
 
 	// ListSkillsWithResponse List skills
 	//
@@ -37919,6 +38245,186 @@ func (r TestMonitorWebhookResponse) ContentType() string {
 	return ""
 }
 
+// SearchImagesResponse429Headers the declared response headers of an HTTP 429 response for SearchImages
+type SearchImagesResponse429Headers struct {
+	RetryAfter *int
+}
+
+type SearchImagesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ImageSearchResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *MediaSearchErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *MediaSearchErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *MediaSearchErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *MediaSearchErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *MediaSearchErrorResponse
+	// JSON504 the response for an HTTP 504 `application/json` response
+	JSON504 *MediaSearchErrorResponse
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *SearchImagesResponse429Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SearchImagesResponse) GetJSON200() *ImageSearchResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r SearchImagesResponse) GetJSON400() *MediaSearchErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r SearchImagesResponse) GetJSON401() *MediaSearchErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SearchImagesResponse) GetJSON403() *MediaSearchErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r SearchImagesResponse) GetJSON429() *MediaSearchErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r SearchImagesResponse) GetJSON500() *MediaSearchErrorResponse {
+	return r.JSON500
+}
+
+// GetJSON504 returns the response for an HTTP 504 `application/json` response
+func (r SearchImagesResponse) GetJSON504() *MediaSearchErrorResponse {
+	return r.JSON504
+}
+
+// GetBody returns the raw response body bytes
+func (r SearchImagesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SearchImagesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SearchImagesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SearchImagesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// SearchVideosResponse429Headers the declared response headers of an HTTP 429 response for SearchVideos
+type SearchVideosResponse429Headers struct {
+	RetryAfter *int
+}
+
+type SearchVideosResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *VideoSearchResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *MediaSearchErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *MediaSearchErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *MediaSearchErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *MediaSearchErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *MediaSearchErrorResponse
+	// JSON504 the response for an HTTP 504 `application/json` response
+	JSON504 *MediaSearchErrorResponse
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *SearchVideosResponse429Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SearchVideosResponse) GetJSON200() *VideoSearchResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r SearchVideosResponse) GetJSON400() *MediaSearchErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r SearchVideosResponse) GetJSON401() *MediaSearchErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SearchVideosResponse) GetJSON403() *MediaSearchErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r SearchVideosResponse) GetJSON429() *MediaSearchErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r SearchVideosResponse) GetJSON500() *MediaSearchErrorResponse {
+	return r.JSON500
+}
+
+// GetJSON504 returns the response for an HTTP 504 `application/json` response
+func (r SearchVideosResponse) GetJSON504() *MediaSearchErrorResponse {
+	return r.JSON504
+}
+
+// GetBody returns the raw response body bytes
+func (r SearchVideosResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SearchVideosResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SearchVideosResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SearchVideosResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListSkillsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -39440,6 +39946,66 @@ func (c *ClientWithResponses) TestMonitorWebhookWithResponse(ctx context.Context
 		return nil, err
 	}
 	return ParseTestMonitorWebhookResponse(rsp)
+}
+
+// SearchImagesWithBodyWithResponse Search images
+//
+// Returns ranked image results for one query. The response is a list of hits, not a generated answer. A successful request is billed as one standard Search API request, also when the response has no hits; see [Search API pricing](/docs/getting-started/pricing#search-api-pricing). A request that fails is not billed.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/search/images (the `SearchImages` operationId).
+func (c *ClientWithResponses) SearchImagesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SearchImagesResponse, error) {
+	rsp, err := c.SearchImagesWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSearchImagesResponse(rsp)
+}
+
+// SearchImagesWithResponse Search images
+//
+// Returns ranked image results for one query. The response is a list of hits, not a generated answer. A successful request is billed as one standard Search API request, also when the response has no hits; see [Search API pricing](/docs/getting-started/pricing#search-api-pricing). A request that fails is not billed.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/search/images (the `SearchImages` operationId).
+func (c *ClientWithResponses) SearchImagesWithResponse(ctx context.Context, body SearchImagesJSONRequestBody, reqEditors ...RequestEditorFn) (*SearchImagesResponse, error) {
+	rsp, err := c.SearchImages(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSearchImagesResponse(rsp)
+}
+
+// SearchVideosWithBodyWithResponse Search videos
+//
+// Returns ranked video results for one query. The response is a list of hits, not a generated answer. A successful request is billed as one standard Search API request, also when the response has no hits; see [Search API pricing](/docs/getting-started/pricing#search-api-pricing). A request that fails is not billed.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/search/videos (the `SearchVideos` operationId).
+func (c *ClientWithResponses) SearchVideosWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SearchVideosResponse, error) {
+	rsp, err := c.SearchVideosWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSearchVideosResponse(rsp)
+}
+
+// SearchVideosWithResponse Search videos
+//
+// Returns ranked video results for one query. The response is a list of hits, not a generated answer. A successful request is billed as one standard Search API request, also when the response has no hits; see [Search API pricing](/docs/getting-started/pricing#search-api-pricing). A request that fails is not billed.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/search/videos (the `SearchVideos` operationId).
+func (c *ClientWithResponses) SearchVideosWithResponse(ctx context.Context, body SearchVideosJSONRequestBody, reqEditors ...RequestEditorFn) (*SearchVideosResponse, error) {
+	rsp, err := c.SearchVideos(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSearchVideosResponse(rsp)
 }
 
 // ListSkillsWithResponse List skills
@@ -42213,6 +42779,168 @@ func ParseTestMonitorWebhookResponse(rsp *http.Response) (*TestMonitorWebhookRes
 	switch {
 	case rsp.StatusCode == 429:
 		var headers TestMonitorWebhookResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseSearchImagesResponse parses an HTTP response from a SearchImagesWithResponse call
+func ParseSearchImagesResponse(rsp *http.Response) (*SearchImagesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SearchImagesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ImageSearchResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest MediaSearchErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest MediaSearchErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest MediaSearchErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest MediaSearchErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest MediaSearchErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 504:
+		var dest MediaSearchErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON504 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers SearchImagesResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseSearchVideosResponse parses an HTTP response from a SearchVideosWithResponse call
+func ParseSearchVideosResponse(rsp *http.Response) (*SearchVideosResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SearchVideosResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VideoSearchResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest MediaSearchErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest MediaSearchErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest MediaSearchErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest MediaSearchErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest MediaSearchErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 504:
+		var dest MediaSearchErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON504 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers SearchVideosResponse429Headers
 		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
 			var value int
 			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
