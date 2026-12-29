@@ -7037,7 +7037,7 @@ type ChildAgentConfig struct {
 	// Instructions Instructions for children.
 	Instructions *string `json:"instructions,omitempty"`
 
-	// MaxOutputTokens Output token budget per child. With a direct parent model, omitting this field inherits the parent's max_output_tokens.
+	// MaxOutputTokens Output token budget per child. The first task of a child and its follow-up assignments share it. With a direct parent model, omitting this field in multi_agent inherits the parent's max_output_tokens, or gives each child 16,384 when the parent has none. A predefined agent that omits this field uses the multi_agent value.
 	MaxOutputTokens *int32 `json:"max_output_tokens,omitempty"`
 
 	// MaxSteps Step budget per child. With a direct parent model, omitting this field inherits the parent's max_steps.
@@ -7725,7 +7725,7 @@ type DecisionsRequest struct {
 	// Mode Set to `web_grounding` to search the web before the model answers. For a URL-only state, the API first fetches the page and replaces the URL with its text. It then runs one Fast Search per question, up to 100 questions, and adds the top results to `state`. The response lists search evidence in `search_results` and fetched page text in `fetched_results`. If no search returns a result, the model answers from `state`, including any fetched text. Each search costs $0.001 and each successful URL fetch costs $0.0005; fetched text and search evidence count as input tokens. Any other mode value, including an empty string or `null`, returns `400`. See [Web grounding](/docs/decisions/decisions#web-grounding).
 	Mode *DecisionsRequestMode `json:"mode,omitempty"`
 
-	// Model The decision model: `pplx-decider-v1.3` (27B, $0.02 per million input tokens), `pplx-decider-flash-v1.3` (4B, $0.01 per million input tokens), `pplx-decider-v1.2` (27B, $0.02 per million input tokens) or `pplx-decider-flash-v1.2` (4B, $0.01 per million input tokens). The aliases `pplx-decider-latest` and `perplexity/pplx-decider-latest` select `pplx-decider-v1.3`, and `pplx-decider-flash-latest` and `perplexity/pplx-decider-flash-latest` select `pplx-decider-flash-v1.3`; an alias can move to a newer model over time. `pplx-decider-v1-27b` (27B, $0.02 per million input tokens) remains accepted, and `pplx-decider-v1.1-27b` is an alias of it. `guardian-1-decider` ($0.02 per million input tokens) is Guardian 1 Decider, a decision model for cybersecurity; the alias `guardian-decider-latest` selects it, and `perplexity/guardian-1-decider` and `perplexity/guardian-decider-latest` are also accepted. Only the v1.3 models, by name or through the `-latest` aliases, serve `locate` questions. A missing or unknown model returns `400`.
+	// Model The decision model: `pplx-decider-v1.3` (27B, $0.02 per million input tokens), `pplx-decider-flash-v1.3` (4B, $0.01 per million input tokens) or `pplx-decider-v1.2` (27B, $0.02 per million input tokens). The aliases `pplx-decider-latest` and `perplexity/pplx-decider-latest` select `pplx-decider-v1.3`, and `pplx-decider-flash-latest` and `perplexity/pplx-decider-flash-latest` select `pplx-decider-flash-v1.3`; an alias can move to a newer model over time. `pplx-decider-v1-27b` (27B, $0.02 per million input tokens) remains accepted, and `pplx-decider-v1.1-27b` is an alias of it. `guardian-1-decider` ($0.02 per million input tokens) is Guardian 1 Decider, a decision model for cybersecurity; the alias `guardian-decider-latest` selects it, and `perplexity/guardian-1-decider` and `perplexity/guardian-decider-latest` are also accepted. Only the v1.3 models, by name or through the `-latest` aliases, serve `locate` questions. A missing or unknown model returns `400`.
 	Model string `json:"model"`
 
 	// Questions Questions keyed by a non-empty name you choose. The response uses the same names. At least one question. With `mode` `web_grounding`, at most 100; more returns `400` with `param` `questions`.
@@ -9669,7 +9669,7 @@ type MultiAgentConfig struct {
 	// MaxConcurrentAgents Maximum children running at once. Must not exceed max_agents.
 	MaxConcurrentAgents *int32 `json:"max_concurrent_agents,omitempty"`
 
-	// MaxOutputTokens Output token budget per child. With a direct parent model, omitting this field inherits the parent's max_output_tokens.
+	// MaxOutputTokens Output token budget per child. The first task of a child and its follow-up assignments share it. With a direct parent model, omitting this field in multi_agent inherits the parent's max_output_tokens, or gives each child 16,384 when the parent has none. A predefined agent that omits this field uses the multi_agent value.
 	MaxOutputTokens *int32 `json:"max_output_tokens,omitempty"`
 
 	// MaxSteps Step budget per child. With a direct parent model, omitting this field inherits the parent's max_steps.
@@ -13134,7 +13134,7 @@ type PredefinedAgent struct {
 	// Instructions Instructions for children.
 	Instructions *string `json:"instructions,omitempty"`
 
-	// MaxOutputTokens Output token budget per child. With a direct parent model, omitting this field inherits the parent's max_output_tokens.
+	// MaxOutputTokens Output token budget per child. The first task of a child and its follow-up assignments share it. With a direct parent model, omitting this field in multi_agent inherits the parent's max_output_tokens, or gives each child 16,384 when the parent has none. A predefined agent that omits this field uses the multi_agent value.
 	MaxOutputTokens *int32 `json:"max_output_tokens,omitempty"`
 
 	// MaxSteps Step budget per child. With a direct parent model, omitting this field inherits the parent's max_steps.
@@ -14286,7 +14286,7 @@ type UrlContent struct {
 	Url string `json:"url"`
 }
 
-// Usage Token counts for the request and, with `mode: "web_grounding"`, billable grounding operations. Input tokens are billed per million at the rate of the selected model: $0.02 for `pplx-decider-v1.3`, `pplx-decider-v1.2`, and `guardian-1-decider`, and $0.01 for `pplx-decider-flash-v1.3` and `pplx-decider-flash-v1.2`. Output tokens are free.
+// Usage Token counts for the request and, with `mode: "web_grounding"`, billable grounding operations. Input tokens are billed per million at the rate of the selected model: $0.02 for `pplx-decider-v1.3`, `pplx-decider-v1.2`, and `guardian-1-decider`, and $0.01 for `pplx-decider-flash-v1.3`. Output tokens are free.
 type Usage struct {
 	// InputTokens Input tokens processed for the request.
 	InputTokens int `json:"input_tokens"`
@@ -30004,7 +30004,7 @@ type ClientInterface interface {
 
 	// DecisionsV1DecisionsPostWithBody Answer questions
 	//
-	// Evaluate one or more named questions against the content in `state`. Mix `noul`, `choice`, `score`, and `locate` questions in one request; the response returns one answer per question under the same name, plus the model name and token usage. Set `model` to `pplx-decider-v1.3`, `pplx-decider-flash-v1.3`, `pplx-decider-v1.2` or `pplx-decider-flash-v1.2`, or to the alias `pplx-decider-latest` or `pplx-decider-flash-latest`; a missing or unknown model returns `400`. Set `mode` to `web_grounding` to fetch a URL-only state and search the web before the model answers. Each search or successful URL fetch is billed. Send the key as `Authorization: Bearer <key>`; an `x-api-key` header is not read and returns `401`.
+	// Evaluate one or more named questions against the content in `state`. Mix `noul`, `choice`, `score`, and `locate` questions in one request; the response returns one answer per question under the same name, plus the model name and token usage. Set `model` to `pplx-decider-v1.3`, `pplx-decider-flash-v1.3` or `pplx-decider-v1.2`, or to the alias `pplx-decider-latest` or `pplx-decider-flash-latest`; a missing or unknown model returns `400`. Set `mode` to `web_grounding` to fetch a URL-only state and search the web before the model answers. Each search or successful URL fetch is billed. Send the key as `Authorization: Bearer <key>`; an `x-api-key` header is not read and returns `401`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -30013,7 +30013,7 @@ type ClientInterface interface {
 
 	// DecisionsV1DecisionsPost Answer questions
 	//
-	// Evaluate one or more named questions against the content in `state`. Mix `noul`, `choice`, `score`, and `locate` questions in one request; the response returns one answer per question under the same name, plus the model name and token usage. Set `model` to `pplx-decider-v1.3`, `pplx-decider-flash-v1.3`, `pplx-decider-v1.2` or `pplx-decider-flash-v1.2`, or to the alias `pplx-decider-latest` or `pplx-decider-flash-latest`; a missing or unknown model returns `400`. Set `mode` to `web_grounding` to fetch a URL-only state and search the web before the model answers. Each search or successful URL fetch is billed. Send the key as `Authorization: Bearer <key>`; an `x-api-key` header is not read and returns `401`.
+	// Evaluate one or more named questions against the content in `state`. Mix `noul`, `choice`, `score`, and `locate` questions in one request; the response returns one answer per question under the same name, plus the model name and token usage. Set `model` to `pplx-decider-v1.3`, `pplx-decider-flash-v1.3` or `pplx-decider-v1.2`, or to the alias `pplx-decider-latest` or `pplx-decider-flash-latest`; a missing or unknown model returns `400`. Set `mode` to `web_grounding` to fetch a URL-only state and search the web before the model answers. Each search or successful URL fetch is billed. Send the key as `Authorization: Bearer <key>`; an `x-api-key` header is not read and returns `401`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -30975,7 +30975,7 @@ func (c *Client) ContextualizedEmbeddingsV1ContextualizedembeddingsPost(ctx cont
 
 // DecisionsV1DecisionsPostWithBody Answer questions
 //
-// Evaluate one or more named questions against the content in `state`. Mix `noul`, `choice`, `score`, and `locate` questions in one request; the response returns one answer per question under the same name, plus the model name and token usage. Set `model` to `pplx-decider-v1.3`, `pplx-decider-flash-v1.3`, `pplx-decider-v1.2` or `pplx-decider-flash-v1.2`, or to the alias `pplx-decider-latest` or `pplx-decider-flash-latest`; a missing or unknown model returns `400`. Set `mode` to `web_grounding` to fetch a URL-only state and search the web before the model answers. Each search or successful URL fetch is billed. Send the key as `Authorization: Bearer <key>`; an `x-api-key` header is not read and returns `401`.
+// Evaluate one or more named questions against the content in `state`. Mix `noul`, `choice`, `score`, and `locate` questions in one request; the response returns one answer per question under the same name, plus the model name and token usage. Set `model` to `pplx-decider-v1.3`, `pplx-decider-flash-v1.3` or `pplx-decider-v1.2`, or to the alias `pplx-decider-latest` or `pplx-decider-flash-latest`; a missing or unknown model returns `400`. Set `mode` to `web_grounding` to fetch a URL-only state and search the web before the model answers. Each search or successful URL fetch is billed. Send the key as `Authorization: Bearer <key>`; an `x-api-key` header is not read and returns `401`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -30994,7 +30994,7 @@ func (c *Client) DecisionsV1DecisionsPostWithBody(ctx context.Context, contentTy
 
 // DecisionsV1DecisionsPost Answer questions
 //
-// Evaluate one or more named questions against the content in `state`. Mix `noul`, `choice`, `score`, and `locate` questions in one request; the response returns one answer per question under the same name, plus the model name and token usage. Set `model` to `pplx-decider-v1.3`, `pplx-decider-flash-v1.3`, `pplx-decider-v1.2` or `pplx-decider-flash-v1.2`, or to the alias `pplx-decider-latest` or `pplx-decider-flash-latest`; a missing or unknown model returns `400`. Set `mode` to `web_grounding` to fetch a URL-only state and search the web before the model answers. Each search or successful URL fetch is billed. Send the key as `Authorization: Bearer <key>`; an `x-api-key` header is not read and returns `401`.
+// Evaluate one or more named questions against the content in `state`. Mix `noul`, `choice`, `score`, and `locate` questions in one request; the response returns one answer per question under the same name, plus the model name and token usage. Set `model` to `pplx-decider-v1.3`, `pplx-decider-flash-v1.3` or `pplx-decider-v1.2`, or to the alias `pplx-decider-latest` or `pplx-decider-flash-latest`; a missing or unknown model returns `400`. Set `mode` to `web_grounding` to fetch a URL-only state and search the web before the model answers. Each search or successful URL fetch is billed. Send the key as `Authorization: Bearer <key>`; an `x-api-key` header is not read and returns `401`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -34693,7 +34693,7 @@ type ClientWithResponsesInterface interface {
 
 	// DecisionsV1DecisionsPostWithBodyWithResponse Answer questions
 	//
-	// Evaluate one or more named questions against the content in `state`. Mix `noul`, `choice`, `score`, and `locate` questions in one request; the response returns one answer per question under the same name, plus the model name and token usage. Set `model` to `pplx-decider-v1.3`, `pplx-decider-flash-v1.3`, `pplx-decider-v1.2` or `pplx-decider-flash-v1.2`, or to the alias `pplx-decider-latest` or `pplx-decider-flash-latest`; a missing or unknown model returns `400`. Set `mode` to `web_grounding` to fetch a URL-only state and search the web before the model answers. Each search or successful URL fetch is billed. Send the key as `Authorization: Bearer <key>`; an `x-api-key` header is not read and returns `401`.
+	// Evaluate one or more named questions against the content in `state`. Mix `noul`, `choice`, `score`, and `locate` questions in one request; the response returns one answer per question under the same name, plus the model name and token usage. Set `model` to `pplx-decider-v1.3`, `pplx-decider-flash-v1.3` or `pplx-decider-v1.2`, or to the alias `pplx-decider-latest` or `pplx-decider-flash-latest`; a missing or unknown model returns `400`. Set `mode` to `web_grounding` to fetch a URL-only state and search the web before the model answers. Each search or successful URL fetch is billed. Send the key as `Authorization: Bearer <key>`; an `x-api-key` header is not read and returns `401`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34702,7 +34702,7 @@ type ClientWithResponsesInterface interface {
 
 	// DecisionsV1DecisionsPostWithResponse Answer questions
 	//
-	// Evaluate one or more named questions against the content in `state`. Mix `noul`, `choice`, `score`, and `locate` questions in one request; the response returns one answer per question under the same name, plus the model name and token usage. Set `model` to `pplx-decider-v1.3`, `pplx-decider-flash-v1.3`, `pplx-decider-v1.2` or `pplx-decider-flash-v1.2`, or to the alias `pplx-decider-latest` or `pplx-decider-flash-latest`; a missing or unknown model returns `400`. Set `mode` to `web_grounding` to fetch a URL-only state and search the web before the model answers. Each search or successful URL fetch is billed. Send the key as `Authorization: Bearer <key>`; an `x-api-key` header is not read and returns `401`.
+	// Evaluate one or more named questions against the content in `state`. Mix `noul`, `choice`, `score`, and `locate` questions in one request; the response returns one answer per question under the same name, plus the model name and token usage. Set `model` to `pplx-decider-v1.3`, `pplx-decider-flash-v1.3` or `pplx-decider-v1.2`, or to the alias `pplx-decider-latest` or `pplx-decider-flash-latest`; a missing or unknown model returns `400`. Set `mode` to `web_grounding` to fetch a URL-only state and search the web before the model answers. Each search or successful URL fetch is billed. Send the key as `Authorization: Bearer <key>`; an `x-api-key` header is not read and returns `401`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -39559,7 +39559,7 @@ func (c *ClientWithResponses) ContextualizedEmbeddingsV1Contextualizedembeddings
 
 // DecisionsV1DecisionsPostWithBodyWithResponse Answer questions
 //
-// Evaluate one or more named questions against the content in `state`. Mix `noul`, `choice`, `score`, and `locate` questions in one request; the response returns one answer per question under the same name, plus the model name and token usage. Set `model` to `pplx-decider-v1.3`, `pplx-decider-flash-v1.3`, `pplx-decider-v1.2` or `pplx-decider-flash-v1.2`, or to the alias `pplx-decider-latest` or `pplx-decider-flash-latest`; a missing or unknown model returns `400`. Set `mode` to `web_grounding` to fetch a URL-only state and search the web before the model answers. Each search or successful URL fetch is billed. Send the key as `Authorization: Bearer <key>`; an `x-api-key` header is not read and returns `401`.
+// Evaluate one or more named questions against the content in `state`. Mix `noul`, `choice`, `score`, and `locate` questions in one request; the response returns one answer per question under the same name, plus the model name and token usage. Set `model` to `pplx-decider-v1.3`, `pplx-decider-flash-v1.3` or `pplx-decider-v1.2`, or to the alias `pplx-decider-latest` or `pplx-decider-flash-latest`; a missing or unknown model returns `400`. Set `mode` to `web_grounding` to fetch a URL-only state and search the web before the model answers. Each search or successful URL fetch is billed. Send the key as `Authorization: Bearer <key>`; an `x-api-key` header is not read and returns `401`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -39574,7 +39574,7 @@ func (c *ClientWithResponses) DecisionsV1DecisionsPostWithBodyWithResponse(ctx c
 
 // DecisionsV1DecisionsPostWithResponse Answer questions
 //
-// Evaluate one or more named questions against the content in `state`. Mix `noul`, `choice`, `score`, and `locate` questions in one request; the response returns one answer per question under the same name, plus the model name and token usage. Set `model` to `pplx-decider-v1.3`, `pplx-decider-flash-v1.3`, `pplx-decider-v1.2` or `pplx-decider-flash-v1.2`, or to the alias `pplx-decider-latest` or `pplx-decider-flash-latest`; a missing or unknown model returns `400`. Set `mode` to `web_grounding` to fetch a URL-only state and search the web before the model answers. Each search or successful URL fetch is billed. Send the key as `Authorization: Bearer <key>`; an `x-api-key` header is not read and returns `401`.
+// Evaluate one or more named questions against the content in `state`. Mix `noul`, `choice`, `score`, and `locate` questions in one request; the response returns one answer per question under the same name, plus the model name and token usage. Set `model` to `pplx-decider-v1.3`, `pplx-decider-flash-v1.3` or `pplx-decider-v1.2`, or to the alias `pplx-decider-latest` or `pplx-decider-flash-latest`; a missing or unknown model returns `400`. Set `mode` to `web_grounding` to fetch a URL-only state and search the web before the model answers. Each search or successful URL fetch is billed. Send the key as `Authorization: Bearer <key>`; an `x-api-key` header is not read and returns `401`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //

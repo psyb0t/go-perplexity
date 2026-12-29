@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.11.1, 2026-12-29
+
+- Updated the doc comment for `MaxOutputTokens` on `ChildAgentConfig`, `MultiAgentConfig` and `PredefinedAgent`: the first task of a child and its follow-up assignments share the budget, omitting it in `multi_agent` inherits the parent's `max_output_tokens` or gives each child 16,384 when the parent has none, and a predefined agent that omits it uses the `multi_agent` value.
+- Updated the doc comments for `DecisionsRequest.Model` and the decisions operations: `pplx-decider-flash-v1.2` is no longer listed as an accepted model.
+- Updated the doc comment for `Usage`: it now lists the per-million input rates for `pplx-decider-v1.3`, `pplx-decider-v1.2`, `guardian-1-decider` and `pplx-decider-flash-v1.3`.
+- No exported identifier was removed or changed.
+
 ## v0.11.0, 2026-12-24
 
 - Breaking: `ClientInterface` gained `SearchImages`, `SearchImagesWithBody`, `SearchVideos` and `SearchVideosWithBody`. `ClientWithResponsesInterface` gained `SearchImagesWithResponse`, `SearchImagesWithBodyWithResponse`, `SearchVideosWithResponse` and `SearchVideosWithBodyWithResponse`. Custom implementations must add them.
