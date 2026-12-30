@@ -3149,6 +3149,7 @@ func (e OrchestratorChatPromptCacheModeEnum) Valid() bool {
 const (
 	OrchestratorChatPromptCacheTTLEnumN1h  OrchestratorChatPromptCacheTTLEnum = "1h"
 	OrchestratorChatPromptCacheTTLEnumN30m OrchestratorChatPromptCacheTTLEnum = "30m"
+	OrchestratorChatPromptCacheTTLEnumN5m  OrchestratorChatPromptCacheTTLEnum = "5m"
 )
 
 // Valid indicates whether the value is a known member of the OrchestratorChatPromptCacheTTLEnum enum.
@@ -3157,6 +3158,8 @@ func (e OrchestratorChatPromptCacheTTLEnum) Valid() bool {
 	case OrchestratorChatPromptCacheTTLEnumN1h:
 		return true
 	case OrchestratorChatPromptCacheTTLEnumN30m:
+		return true
+	case OrchestratorChatPromptCacheTTLEnumN5m:
 		return true
 	default:
 		return false
@@ -10269,7 +10272,7 @@ type OrchestratorChatCreateChatCompletionRequest struct {
 	// PromptCacheKey Stable key grouping related requests to improve prompt-cache hit rates.
 	PromptCacheKey *string `json:"prompt_cache_key,omitempty"`
 
-	// PromptCacheOptions Prompt-cache settings. `ttl` accepts `30m` or `1h`; `1h` works on Anthropic models only.
+	// PromptCacheOptions Prompt-cache settings. `ttl` accepts `5m`, `30m`, or `1h`. `5m` and `1h` work on Anthropic models only. `30m` on Anthropic models is deprecated and applied as `5m`.
 	PromptCacheOptions *OrchestratorChatPromptCacheOptionsParam `json:"prompt_cache_options,omitempty"`
 
 	// ReasoningEffort How much reasoning the model performs before answering, on models that support it. Supported values and the default vary by model, and an unsupported value returns a 400.
@@ -10435,7 +10438,7 @@ type OrchestratorChatCreateModelResponseProperties struct {
 	// PromptCacheKey Stable key grouping related requests to improve prompt-cache hit rates.
 	PromptCacheKey *string `json:"prompt_cache_key,omitempty"`
 
-	// PromptCacheOptions Prompt-cache settings. `ttl` accepts `30m` or `1h`; `1h` works on Anthropic models only.
+	// PromptCacheOptions Prompt-cache settings. `ttl` accepts `5m`, `30m`, or `1h`. `5m` and `1h` work on Anthropic models only. `30m` on Anthropic models is deprecated and applied as `5m`.
 	PromptCacheOptions *OrchestratorChatPromptCacheOptionsParam `json:"prompt_cache_options,omitempty"`
 
 	// SafetyIdentifier Accepted for SDK compatibility; not forwarded to the model.

@@ -2,6 +2,11 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.11.2, 2026-12-30
+
+- Added the constant `OrchestratorChatPromptCacheTTLEnumN5m` (`5m`), which `OrchestratorChatPromptCacheTTLEnum.Valid` now accepts.
+- Updated the doc comment for `PromptCacheOptions` on `OrchestratorChatCreateChatCompletionRequest` and `OrchestratorChatCreateModelResponseProperties`: `ttl` accepts `5m`, `30m` or `1h`, `5m` and `1h` work on Anthropic models only, and `30m` on Anthropic models is deprecated and applied as `5m`.
+
 ## v0.11.1, 2026-12-29
 
 - Updated the doc comment for `MaxOutputTokens` on `ChildAgentConfig`, `MultiAgentConfig` and `PredefinedAgent`: the first task of a child and its follow-up assignments share the budget, omitting it in `multi_agent` inherits the parent's `max_output_tokens` or gives each child 16,384 when the parent has none, and a predefined agent that omits it uses the `multi_agent` value.
